@@ -1,5 +1,14 @@
 # Changelog
 
+## scorecraft 0.3.3
+
+- The test of
+  [`scr_cutoff()`](https://evandeilton.github.io/scorecraft/reference/scr_cutoff.md)
+  checks that the KS at any cut does not exceed the hold-out KS and that
+  a 50-point grid of cuts comes close to it, which holds for any bins
+  fitted by ‘OptimalBinningWoE’. No change to the functions of the
+  package.
+
 ## scorecraft 0.3.2
 
 CRAN release: 2026-10-10

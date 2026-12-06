@@ -87,11 +87,11 @@ sp
 #>      ds_band categorical      3                     B    NA    NA
 #>      ds_band categorical      4                     A    NA    NA
 #>  vl_score_01     numeric      1      (-Inf;33.360000]    NA 33.36
-#>  vl_score_01     numeric      2 (33.360000;38.150000] 33.36 38.15
-#>  vl_score_01     numeric      3 (38.150000;44.240000] 38.15 44.24
-#>  vl_score_01     numeric      4 (44.240000;48.060000] 44.24 48.06
-#>  vl_score_01     numeric      5 (48.060000;63.940000] 48.06 63.94
-#>  vl_score_01     numeric      6 (63.940000;72.610000] 63.94 72.61
+#>  vl_score_01     numeric      2 (33.360000;48.060000] 33.36 48.06
+#>  vl_score_01     numeric      3 (48.060000;53.880000] 48.06 53.88
+#>  vl_score_01     numeric      4 (53.880000;57.400000] 53.88 57.40
+#>  vl_score_01     numeric      5 (57.400000;59.750000] 57.40 59.75
+#>  vl_score_01     numeric      6 (59.750000;63.940000] 59.75 63.94
 #>            categories is_other  source                         reason
 #>         NORTH%;%SOUTH    FALSE  manual edge/core is what pricing uses
 #>  EAST%;%WEST%;%CENTRE    FALSE  manual edge/core is what pricing uses

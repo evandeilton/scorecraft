@@ -145,43 +145,43 @@ sc <- scr_scorecard(res)
 sc
 #> <scr_scorecard> target "default" | 12 variables | higher_is_safer
 #>   scale: 600 points at odds 50:1 (safe:event), PDO 20 | alignment regression
-#>   score = 491.1967 + -26.3189 * logit | base_points = 538
-#>   train    n 2,800   AUC 0.7856 [0.7662, 0.8070]  KS 0.4411  Gini 0.5713
-#>   holdout  n 1,400   AUC 0.7394 [0.7066, 0.7770]  KS 0.3889  Gini 0.4788
-#>   score PSI (hold-out): 0.0069 - fixed: stable | adjusted (0.0181): stable
+#>   score = 489.3836 + -27.4328 * logit | base_points = 539
+#>   train    n 2,800   AUC 0.7936 [0.7805, 0.8151]  KS 0.4456  Gini 0.5871
+#>   holdout  n 1,400   AUC 0.7320 [0.6987, 0.7704]  KS 0.3553  Gini 0.4640
+#>   score PSI (hold-out): 0.0191 - fixed: stable | adjusted (0.0181): shift
 #> 
 #> Points (first rows)
-#>   vl_score_01                  (-Inf;33.360000]             -2.063      61
-#>   vl_score_01                  (33.360000;38.150000]        -0.731      22
-#>   vl_score_01                  (38.150000;44.240000]        -0.658      20
-#>   vl_score_01                  (44.240000;48.060000]        -0.523      16
-#>   vl_score_01                  (48.060000;63.940000]         0.040      -1
-#>   vl_score_01                  (63.940000;72.610000]         0.704     -21
-#>   vl_score_01                  (72.610000;+Inf]              0.996     -30
-#>   vl_score_02                  (-Inf;40.880000]             -0.824      22
+#>   vl_score_01                  (-Inf;33.360000]             -2.063      65
+#>   vl_score_01                  (33.360000;48.060000]        -0.620      19
+#>   vl_score_01                  (48.060000;53.880000]        -0.430      13
+#>   vl_score_01                  (53.880000;57.400000]         0.152      -5
+#>   vl_score_01                  (57.400000;59.750000]         0.314     -10
+#>   vl_score_01                  (59.750000;63.940000]         0.373     -12
+#>   vl_score_01                  (63.940000;+Inf]              0.796     -25
+#>   vl_redundant                 (-Inf;42.780000]             -0.828      23
 #>   ... (+56 rows)
 head(sc$points[, c("variable", "bin", "woe", "points")])
-#>       variable                   bin         woe points
-#>         <char>                <char>       <num>  <num>
-#> 1: vl_score_01      (-Inf;33.360000] -2.06253559     61
-#> 2: vl_score_01 (33.360000;38.150000] -0.73104946     22
-#> 3: vl_score_01 (38.150000;44.240000] -0.65810792     20
-#> 4: vl_score_01 (44.240000;48.060000] -0.52261206     16
-#> 5: vl_score_01 (48.060000;63.940000]  0.03978629     -1
-#> 6: vl_score_01 (63.940000;72.610000]  0.70394095    -21
+#>       variable                   bin        woe points
+#>         <char>                <char>      <num>  <num>
+#> 1: vl_score_01      (-Inf;33.360000] -2.0625356     65
+#> 2: vl_score_01 (33.360000;48.060000] -0.6204465     19
+#> 3: vl_score_01 (48.060000;53.880000] -0.4304742     13
+#> 4: vl_score_01 (53.880000;57.400000]  0.1518430     -5
+#> 5: vl_score_01 (57.400000;59.750000]  0.3142715    -10
+#> 6: vl_score_01 (59.750000;63.940000]  0.3732935    -12
 sc$metrics
 #> Index: <sample>
 #>     sample       direction     n events       auc    auc_lo    auc_hi        ks
 #>     <char>          <char> <int>  <int>     <num>     <num>     <num>     <num>
-#> 1:   train higher_is_safer  2800    399 0.7856428 0.7662170 0.8069608 0.4411466
-#> 2: holdout higher_is_safer  1400    203 0.7394060 0.7066284 0.7770357 0.3889033
+#> 1:   train higher_is_safer  2800    399 0.7935697 0.7805241 0.8151222 0.4456476
+#> 2: holdout higher_is_safer  1400    203 0.7320065 0.6986775 0.7704350 0.3553136
 #>        ks_lo     ks_hi      gini   gini_lo   gini_hi n_boot level
 #>        <num>     <num>     <num>     <num>     <num>  <int> <num>
-#> 1: 0.4145334 0.4875854 0.5712856 0.5324341 0.6139216     20  0.95
-#> 2: 0.3381932 0.4654704 0.4788120 0.4132569 0.5540713     20  0.95
+#> 1: 0.4302473 0.4953561 0.5871394 0.5610483 0.6302445     20  0.95
+#> 2: 0.3340766 0.4408658 0.4640131 0.3973550 0.5408700     20  0.95
 sc$alignment
 #> <scr_align> 600 points at odds 50:1 (safe:event), PDO 20 | higher_is_safer
 #>   factor = 28.853901 | offset = 487.122876
-#>   calibration: ln(odds) = 0.141187 + -0.912143 * raw  (adj. R2 = 0.9668, 10 bands)
-#>   score = 491.196658 + -26.318891 * raw
+#>   calibration: ln(odds) = 0.078349 + -0.950748 * raw  (adj. R2 = 0.9751, 10 bands)
+#>   score = 489.383560 + -27.432782 * raw
 ```

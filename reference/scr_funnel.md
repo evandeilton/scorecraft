@@ -96,22 +96,22 @@ cfg <- scr_config(verbose = FALSE, nthread = 1, use_ranger = FALSE,
 res <- scr_select(scr_demo, "default", config = cfg, drop = "id",
                   date_col = "ref_date")
 head(scr_funnel(res, only_selected = TRUE))
-#>        feature derived_from        type approved  exit_stage consensus_rank
-#>         <char>       <char>      <char>   <lgcl>      <char>          <int>
-#> 1: vl_score_01         <NA>     numeric     TRUE 07.approved              1
-#> 2: vl_score_02         <NA>     numeric     TRUE 07.approved              2
-#> 3: vl_score_04         <NA>     numeric     TRUE 07.approved              3
-#> 4:     ds_band         <NA> categorical     TRUE 07.approved              4
-#> 5:     vl_late         <NA>     numeric     TRUE 07.approved              5
-#> 6:   ds_region         <NA> categorical     TRUE 07.approved              6
+#>         feature derived_from        type approved  exit_stage consensus_rank
+#>          <char>       <char>      <char>   <lgcl>      <char>          <int>
+#> 1:  vl_score_01         <NA>     numeric     TRUE 07.approved              1
+#> 2: vl_redundant         <NA>     numeric     TRUE 07.approved              2
+#> 3:  vl_score_04         <NA>     numeric     TRUE 07.approved              3
+#> 4:      ds_band         <NA> categorical     TRUE 07.approved              4
+#> 5:      vl_late         <NA>     numeric     TRUE 07.approved              5
+#> 6:    ds_region         <NA> categorical     TRUE 07.approved              6
 #>    consensus_score votes n_bins   total_iv iv_holdout        ks         psi
 #>              <num> <int>  <int>      <num>      <num>     <num>       <num>
-#> 1:       1.0000000     3      7 0.34639015 0.28772640 0.1981484 0.006635574
-#> 2:       0.9090909     3      7 0.17206972 0.12336796 0.1564626 0.005346830
-#> 3:       0.8181818     3      7 0.12430307 0.11773607 0.1199427 0.003216554
-#> 4:       0.6967027     3      4 0.08054551 0.07804157 0.1100565 0.001317467
-#> 5:       0.6065946     3      7 0.07109472 0.06384879 0.1201400 0.104196466
-#> 6:       0.6057936     3      5 0.08464808 0.09714339 0.1141337 0.006365199
+#> 1:       1.0000000     3      7 0.39649591 0.28622340 0.2669136 0.002979283
+#> 2:       0.9090909     3      7 0.18021640 0.11464995 0.1603279 0.006635318
+#> 3:       0.8181818     3      7 0.12758455 0.13524382 0.1314365 0.003063543
+#> 4:       0.6964578     3      4 0.08054551 0.07804157 0.1100565 0.001317467
+#> 5:       0.6367218     3      7 0.07110010 0.06407538 0.1201400 0.102676704
+#> 6:       0.5759113     3      5 0.08464808 0.09714339 0.1141337 0.006365199
 #>    psi_flag_adjusted iv_suspect triage_reason screen_reason holdout_reason
 #>               <char>     <lgcl>        <char>        <char>         <char>
 #> 1:            stable      FALSE            OK            OK             OK

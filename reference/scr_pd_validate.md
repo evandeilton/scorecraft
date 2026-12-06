@@ -174,25 +174,25 @@ v <- scr_pd_validate(pd, pnl, id = "id", date = "date", default = "default",
                      grade = "grade", score = "score", by = "quarter")
 v
 #> <scr_pd_validation> target "default" | 8 quarterly cohorts, 12-month window | overall light: RED
-#>   portfolio: N 4,568 | D 562 | DR 12.30% vs pd_final 10.54% | Jeffreys p 0.0001 | binomial p 0.0001 (critical 517) | HL chi2 51.00 (p 0.0000) | multi-period z 3.84
+#>   portfolio: N 4,568 | D 562 | DR 12.30% vs pd_final 11.17% | Jeffreys p 0.0082 | binomial p 0.0088 (critical 547) | HL chi2 17.49 (p 0.0015) | multi-period z 2.54
 #>   grade       n     d       dr       pd    p_jeff   p_binom light 
-#>   1        3373   234    6.94%    4.75%    0.0000    0.0000 red   
-#>   2         498   103   20.68%   15.26%    0.0006    0.0007 red   
-#>   3         475   125   26.32%   30.54%    0.9782    0.9808 green 
-#>   4         222   100   45.05%   45.23%    0.5217    0.5485 green 
-#>   discrimination (score): AUC 0.7682 [0.7567, 0.7855] vs initial 0.7394 | S -2.81, p 0.9976 | KS 0.4177
-#>   stability: grade PSI 0.7658 (shift, adjusted shift) at cohort 2024-10-01 | MWB up - / down - | CV 1.158 vs 0.462 (p 0.2213)
+#>   1        3331   227    6.81%    5.84%    0.0092    0.0101 red   
+#>   2         532   110   20.68%   15.53%    0.0008    0.0009 red   
+#>   3         483   125   25.88%   27.84%    0.8320    0.8446 green 
+#>   4         222   100   45.05%   44.50%    0.4338    0.4605 green 
+#>   discrimination (score): AUC 0.7682 [0.7567, 0.7855] vs initial 0.7320 | S -3.54, p 0.9998 | KS 0.4177
+#>   stability: grade PSI 0.6775 (shift, adjusted shift) at cohort 2024-10-01 | MWB up - / down - | CV 1.137 vs 0.431 (p 0.2108)
 v$summary
 #>                    test     level   statistic      p_value  light
 #>                  <char>    <char>       <num>        <num> <char>
-#>  1:            jeffreys portfolio   0.1230298 7.604480e-05    red
-#>  2: jeffreys_grades_red     grade   2.0000000 9.742426e-09    red
-#>  3:            binomial portfolio 517.0000000 8.340461e-05    red
-#>  4:              normal portfolio   3.8701036 5.439457e-05    red
-#>  5:     hosmer_lemeshow portfolio  51.0038064 2.228134e-10    red
-#>  6:        multi_period portfolio   3.8442315 6.046541e-05    red
-#>  7:      auc_vs_initial portfolio  -2.8144151 9.975567e-01  green
-#>  8:          psi_grades portfolio   0.7658293           NA    red
+#>  1:            jeffreys portfolio   0.1230298 0.0082335304    red
+#>  2: jeffreys_grades_red     grade   2.0000000 0.0007785527    red
+#>  3:            binomial portfolio 547.0000000 0.0087611629    red
+#>  4:              normal portfolio   2.4267455 0.0076174692    red
+#>  5:     hosmer_lemeshow portfolio  17.4937045 0.0015493685    red
+#>  6:        multi_period portfolio   2.5351099 0.0056206026    red
+#>  7:      auc_vs_initial portfolio  -3.5380895 0.9997984833  green
+#>  8:          psi_grades portfolio   0.6774666           NA    red
 #>  9: migration_mwb_upper portfolio          NA           NA   grey
-#> 10:    concentration_cv portfolio   1.1575073 2.213365e-01  green
+#> 10:    concentration_cv portfolio   1.1374651 0.2107767615  green
 ```

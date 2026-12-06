@@ -51,7 +51,7 @@ rs
 #> <scr_runset> 1 target(s): 1 succeeded, 0 failed
 #> 
 #>   target           rows approved      AUC       KS
-#>   default         4,200        5   0.7115   0.3376
+#>   default         4,200        5   0.7112   0.3330
 names(rs)
 #> [1] "default"
 DBI::dbDisconnect(con)

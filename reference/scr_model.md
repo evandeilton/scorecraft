@@ -64,11 +64,11 @@ sp <- scr_split(scr_demo, "default", date_col = "ref_date", drop = "id")
 md <- scr_model(scr_bin(scr_triage(sp, cfg), cfg), cfg)
 md
 #> <scr_models> 3 model(s) | pool 12 | approved 12 | relaxation: none
-#>   glmnet    AUC 0.7345 [0.7028, 0.7723]  KS 0.3842  votes 12
-#>   xgboost   AUC 0.7375 [0.7065, 0.7762]  KS 0.3695  votes 12
-#>   lightgbm  AUC 0.7342 [0.7028, 0.7750]  KS 0.3699  votes 12
+#>   glmnet    AUC 0.7267 [0.6893, 0.7663]  KS 0.3335  votes 12
+#>   xgboost   AUC 0.7294 [0.6859, 0.7716]  KS 0.3540  votes 12
+#>   lightgbm  AUC 0.7206 [0.6782, 0.7615]  KS 0.3410  votes 12
 md$consensus$selected
-#>  [1] "vl_score_01" "vl_score_02" "vl_score_04" "ds_band"     "vl_late"    
-#>  [6] "ds_region"   "vl_score_06" "vl_score_07" "vl_score_05" "ds_channel" 
-#> [11] "vl_hist_04"  "vl_score_10"
+#>  [1] "vl_score_01"  "vl_redundant" "vl_score_04"  "ds_band"      "vl_late"     
+#>  [6] "ds_region"    "vl_score_06"  "vl_score_05"  "vl_score_07"  "ds_channel"  
+#> [11] "vl_hist_04"   "vl_score_10" 
 ```

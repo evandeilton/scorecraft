@@ -287,13 +287,13 @@ the sign of the map from logit to points.
 sc_risk$alignment
 #> <scr_align> 600 points at odds 50:1 (safe:event), PDO 20 | higher_is_safer
 #>   factor = 28.853901 | offset = 487.122876
-#>   calibration: ln(odds) = 0.141187 + -0.912143 * raw  (adj. R2 = 0.9668, 10 bands)
-#>   score = 491.196658 + -26.318891 * raw
+#>   calibration: ln(odds) = 0.078349 + -0.950748 * raw  (adj. R2 = 0.9751, 10 bands)
+#>   score = 489.383560 + -27.432782 * raw
 sc_prop$alignment
 #> <scr_align> 600 points at odds 50:1 (event:safe), PDO 20 | higher_is_riskier
 #>   factor = 28.853901 | offset = 487.122876
-#>   calibration: ln(odds) = 0.004026 + 1.008929 * raw  (adj. R2 = 0.9904, 10 bands)
-#>   score = 487.239034 + 29.111532 * raw
+#>   calibration: ln(odds) = -0.003811 + 0.994038 * raw  (adj. R2 = 0.9945, 10 bands)
+#>   score = 487.012920 + 28.681881 * raw
 c(risk = sc_risk$odds_orientation, propensity = sc_prop$odds_orientation)
 #>         risk   propensity 
 #> "safe:event" "event:safe"
@@ -310,13 +310,13 @@ read.
 scr_score_metrics(sc_risk)[, .(sample, direction, auc, auc_lo, auc_hi, ks)]
 #>     sample       direction       auc    auc_lo    auc_hi        ks
 #>     <char>          <char>     <num>     <num>     <num>     <num>
-#> 1:   train higher_is_safer 0.7856428 0.7662170 0.8069608 0.4411466
-#> 2: holdout higher_is_safer 0.7394060 0.7066284 0.7770357 0.3889033
+#> 1:   train higher_is_safer 0.7935697 0.7805241 0.8151222 0.4456476
+#> 2: holdout higher_is_safer 0.7320065 0.6986775 0.7704350 0.3553136
 scr_score_metrics(sc_prop)[, .(sample, direction, auc, auc_lo, auc_hi, ks)]
 #>     sample         direction       auc    auc_lo    auc_hi        ks
 #>     <char>            <char>     <num>     <num>     <num>     <num>
-#> 1:   train higher_is_riskier 0.7404593 0.7218347 0.7547629 0.3715330
-#> 2: holdout higher_is_riskier 0.7285271 0.7107000 0.7557903 0.3276755
+#> 1:   train higher_is_riskier 0.7417108 0.7222526 0.7572175 0.3662643
+#> 2: holdout higher_is_riskier 0.7322654 0.7096959 0.7646937 0.3399513
 ```
 
 Compare the mean score by outcome on hold-out. Under risk, events score
@@ -331,10 +331,10 @@ rbind(
 )[order(scorecard, y)]
 #>        y          scorecard     n mean_score
 #>    <int>             <char> <int>      <num>
-#> 1:     0 churn (propensity)   976      449.0
-#> 2:     1 churn (propensity)   424      472.3
-#> 3:     0     default (risk)  1197      554.9
-#> 4:     1     default (risk)   203      529.6
+#> 1:     0 churn (propensity)   976      449.3
+#> 2:     1 churn (propensity)   424      472.7
+#> 3:     0     default (risk)  1197      556.6
+#> 4:     1     default (risk)   203      529.4
 ```
 
 Reading a risk score as if it were a propensity score is the same error
@@ -348,7 +348,7 @@ s <- sc_risk$samples$holdout
 c(read_as_safer  = scr_metrics(s$score, s$y, higher_is_event = FALSE, ci = FALSE)$auc,
   read_as_riskier = scr_metrics(s$score, s$y, higher_is_event = TRUE,  ci = FALSE)$auc)
 #>   read_as_safer read_as_riskier 
-#>        0.739406        0.260594
+#>       0.7320065       0.2679935
 ```
 
 ## 4. From logit to points
@@ -374,17 +374,17 @@ al <- sc_risk$alignment
 c(a = al$a, b = al$b, alpha = unname(sc_risk$coef["(Intercept)"]),
   base_exact = sc_risk$base_points_raw, base_points = sc_risk$base_points)
 #>           a           b       alpha  base_exact base_points 
-#>  491.196658  -26.318891   -1.789721  538.300127  538.000000
+#>  489.383560  -27.432782   -1.792104  538.545958  539.000000
 sc_risk$points[variable == "vl_score_01", .(bin, woe, coef, points_raw = round(points_raw, 2), points)]
-#>                      bin         woe     coef points_raw points
-#>                   <char>       <num>    <num>      <num>  <num>
-#> 1:      (-Inf;33.360000] -2.06253559 1.128507      61.26     61
-#> 2: (33.360000;38.150000] -0.73104946 1.128507      21.71     22
-#> 3: (38.150000;44.240000] -0.65810792 1.128507      19.55     20
-#> 4: (44.240000;48.060000] -0.52261206 1.128507      15.52     16
-#> 5: (48.060000;63.940000]  0.03978629 1.128507      -1.18     -1
-#> 6: (63.940000;72.610000]  0.70394095 1.128507     -20.91    -21
-#> 7:      (72.610000;+Inf]  0.99617148 1.128507     -29.59    -30
+#>                      bin        woe     coef points_raw points
+#>                   <char>      <num>    <num>      <num>  <num>
+#> 1:      (-Inf;33.360000] -2.0625356 1.142572      64.65     65
+#> 2: (33.360000;48.060000] -0.6204465 1.142572      19.45     19
+#> 3: (48.060000;53.880000] -0.4304742 1.142572      13.49     13
+#> 4: (53.880000;57.400000]  0.1518430 1.142572      -4.76     -5
+#> 5: (57.400000;59.750000]  0.3142715 1.142572      -9.85    -10
+#> 6: (59.750000;63.940000]  0.3732935 1.142572     -11.70    -12
+#> 7:      (63.940000;+Inf]  0.7957456 1.142572     -24.94    -25
 ```
 
 A risky bin has a positive WOE, the coefficient is positive and `b` is
@@ -404,11 +404,11 @@ sc_new[, .(score = round(score, 2), score_points,
            check = sc_risk$base_points + rowSums(var_pts), diff = round(score - score_points, 2))]
 #>     score score_points check  diff
 #>     <num>        <num> <num> <num>
-#> 1: 546.53          546   546  0.53
-#> 2: 562.33          562   562  0.33
-#> 3: 560.52          559   559  1.52
-#> 4: 507.06          507   507  0.06
-#> 5: 536.76          536   536  0.76
+#> 1: 547.90          549   549 -1.10
+#> 2: 563.50          563   563  0.50
+#> 3: 559.37          560   560 -0.63
+#> 4: 503.64          503   503  0.64
+#> 5: 527.71          528   528 -0.29
 ```
 
 ## 5. Do the odds double every PDO?
@@ -429,21 +429,21 @@ g[sample == "holdout", .(band, n, events, mean_score = round(mean_score, 1),
                          odds = round(odds, 2), scale_odds = round(scale_odds, 2))]
 #>           band     n events mean_score  odds scale_odds
 #>         <char> <int>  <int>      <num> <num>      <num>
-#>  1: [-Inf,510]   127     45      495.2  1.81       1.32
-#>  2:  (510,524]   128     35      517.0  2.63       2.81
-#>  3:  (524,533]   139     37      528.7  2.73       4.22
-#>  4:  (533,542]   149     26      537.7  4.66       5.77
-#>  5:  (542,550]   151     17      545.9  7.69       7.68
-#>  6:  (550,558]   148     18      554.0  7.05      10.15
-#>  7:  (558,567]   149     11      562.4 12.04      13.59
-#>  8:  (567,577]   128      5      571.0 22.45      18.32
-#>  9:  (577,590]   124      4      583.0 26.78      27.74
-#> 10: (590, Inf]   157      5      608.0 27.73      66.05
+#>  1: [-Inf,508]   138     49      492.5  1.81       1.21
+#>  2:  (508,522]   114     34      515.9  2.33       2.71
+#>  3:  (522,533]   164     31      527.8  4.24       4.09
+#>  4:  (533,543]   126     20      538.4  5.20       5.91
+#>  5:  (543,551]   156     24      547.2  5.41       8.01
+#>  6:  (551,561]   162     21      555.7  6.58      10.78
+#>  7:  (561,571]   127      9      565.7 12.47      15.21
+#>  8:  (571,580]   124      7      575.5 15.67      21.40
+#>  9:  (580,595]   121      3      587.1 33.86      31.98
+#> 10: (595, Inf]   168      5      612.6 29.73      77.35
 g[, .(pdo_implied = log(2) / coef(stats::lm(log_odds ~ mean_score, weights = n))[[2]]), by = sample]
 #>     sample pdo_implied
 #>     <char>       <num>
 #> 1:   train    20.00000
-#> 2: holdout    24.03442
+#> 2: holdout    26.12174
 ```
 
 On train the implied PDO is 20 by construction: the same deciles fed the
@@ -477,14 +477,14 @@ sc_x$challenger$points
 sc_x$challenger$alignment
 #> <scr_align> 600 points at odds 50:1 (safe:event), PDO 20 | higher_is_safer
 #>   factor = 28.853901 | offset = 487.122876
-#>   calibration: ln(odds) = -1.398883 + -1.883869 * raw  (adj. R2 = 0.9710, 10 bands)
-#>   score = 446.759642 + -54.356970 * raw
+#>   calibration: ln(odds) = -1.262235 + -1.801829 * raw  (adj. R2 = 0.9837, 10 bands)
+#>   score = 450.702481 + -51.989790 * raw
 rbind(sc_x$challenger$metrics[, .(model = "xgboost challenger", sample, auc, auc_lo, auc_hi, ks)],
       scr_score_metrics(sc_x)[sample == "holdout", .(model = "scorecard", sample, auc, auc_lo, auc_hi, ks)])
 #>                 model  sample       auc    auc_lo    auc_hi        ks
 #>                <char>  <char>     <num>     <num>     <num>     <num>
-#> 1: xgboost challenger holdout 0.7340725 0.7021223 0.7720179 0.3574453
-#> 2:          scorecard holdout 0.7394060 0.7066284 0.7770357 0.3889033
+#> 1: xgboost challenger holdout 0.7218950 0.6791022 0.7618634 0.3387492
+#> 2:          scorecard holdout 0.7320065 0.6986775 0.7704350 0.3553136
 ```
 
 The challenger’s alignment has its own intercept and slope: two engines,
@@ -506,14 +506,14 @@ approve and the other would not:
 sc_x$challenger$swapset
 #>    approval_rate n_swap_in n_swap_out event_rate_swap_in event_rate_swap_out
 #>            <num>     <int>      <int>              <num>               <num>
-#> 1:           0.5        96         96          0.1145833           0.1250000
-#> 2:           0.7        75         75          0.1866667           0.1866667
-#> 3:           0.9        36         36          0.4166667           0.3611111
+#> 1:           0.5        86         86          0.1627907           0.1046512
+#> 2:           0.7        72         72          0.1944444           0.2083333
+#> 3:           0.9        32         32          0.4062500           0.4062500
 #>    event_rate_champion event_rate_challenger
 #>                  <num>                 <num>
-#> 1:          0.06000000            0.05857143
-#> 2:          0.08367347            0.08367347
-#> 3:          0.12142857            0.12301587
+#> 1:          0.06142857            0.06857143
+#> 2:          0.09081633            0.08979592
+#> 3:          0.12222222            0.12222222
 ```
 
 How to read one row, say `approval_rate = 0.5`:
@@ -547,24 +547,24 @@ the variables approved on more than one target.
 
 runs <- list(default = res_risk, churn = res_prop)
 scr_compare(runs)[, .(target, rows, event_rate, approved, best_model, auc, ks, relaxation)]
-#>     target  rows event_rate approved best_model    auc     ks
-#>     <char> <int>      <num>    <int>     <char>  <num>  <num>
-#> 1: default  4200     0.1425       12    xgboost 0.7375 0.3695
-#> 2:   churn  4200     0.2846        9     glmnet 0.7262 0.3288
+#>     target  rows event_rate approved best_model    auc    ks
+#>     <char> <int>      <num>    <int>     <char>  <num> <num>
+#> 1: default  4200     0.1425       12    xgboost 0.7294 0.354
+#> 2:   churn  4200     0.2846        9     glmnet 0.7296 0.346
 #>                relaxation
 #>                    <char>
 #> 1:                   none
 #> 2: min_votes reduced to 1
 scr_core(runs, min_targets = 2)
-#>        feature n_targets mean_rank        targets
-#>         <char>     <int>     <num>         <char>
-#> 1: vl_score_02         2       2.0 churn, default
-#> 2: vl_score_04         2       3.5 churn, default
-#> 3:   ds_region         2       6.0 churn, default
-#> 4: vl_score_06         2       6.0 churn, default
-#> 5: vl_score_05         2       6.0 churn, default
-#> 6: vl_score_07         2       7.5 churn, default
-#> 7:  vl_hist_04         2      10.0 churn, default
+#>         feature n_targets mean_rank        targets
+#>          <char>     <int>     <num>         <char>
+#> 1: vl_redundant         2       2.0 churn, default
+#> 2:  vl_score_04         2       3.0 churn, default
+#> 3:  vl_score_06         2       6.0 churn, default
+#> 4:  vl_score_05         2       6.0 churn, default
+#> 5:    ds_region         2       6.5 churn, default
+#> 6:  vl_score_07         2       7.5 churn, default
+#> 7:   vl_hist_04         2      10.0 churn, default
 ```
 
 A variable approved on both targets is not an artifact of one target
@@ -593,13 +593,13 @@ sc_700 <- scr_scorecard(res_risk, base_score = 700, base_odds = 30, pdo = 25)
 sc_700$alignment
 #> <scr_align> 700 points at odds 30:1 (safe:event), PDO 25 | higher_is_safer
 #>   factor = 36.067376 | offset = 577.327735
-#>   calibration: ln(odds) = 0.141187 + -0.912143 * raw  (adj. R2 = 0.9668, 10 bands)
-#>   score = 582.419962 + -32.898614 * raw
+#>   calibration: ln(odds) = 0.078349 + -0.950748 * raw  (adj. R2 = 0.9751, 10 bands)
+#>   score = 580.153589 + -34.290978 * raw
 # the calibration is the same; only factor and offset change
 c(intercept_600 = sc_risk$alignment$calibration$intercept, intercept_700 = sc_700$alignment$calibration$intercept,
   slope_600 = sc_risk$alignment$calibration$slope, slope_700 = sc_700$alignment$calibration$slope)
 #> intercept_600 intercept_700     slope_600     slope_700 
-#>     0.1411865     0.1411865    -0.9121433    -0.9121433
+#>    0.07834931    0.07834931   -0.95074778   -0.95074778
 ```
 
 Ranking metrics are invariant to a monotone transformation, so AUC, KS
@@ -611,20 +611,20 @@ rbind(scr_score_metrics(sc_risk)[, .(scale = "600/50/20", sample, auc, ks, gini)
       scr_score_metrics(sc_700)[, .(scale = "700/30/25", sample, auc, ks, gini)])
 #>        scale  sample       auc        ks      gini
 #>       <char>  <char>     <num>     <num>     <num>
-#> 1: 600/50/20   train 0.7856428 0.4411466 0.5712856
-#> 2: 600/50/20 holdout 0.7394060 0.3889033 0.4788120
-#> 3: 700/30/25   train 0.7856428 0.4411466 0.5712856
-#> 4: 700/30/25 holdout 0.7394060 0.3889033 0.4788120
+#> 1: 600/50/20   train 0.7935697 0.4456476 0.5871394
+#> 2: 600/50/20 holdout 0.7320065 0.3553136 0.4640131
+#> 3: 700/30/25   train 0.7935697 0.4456476 0.5871394
+#> 4: 700/30/25 holdout 0.7320065 0.3553136 0.4640131
 merge(sc_risk$points[, .(variable, bin, points_600 = points)],
       sc_700$points[, .(variable, bin, points_700 = points)],
       by = c("variable", "bin"))[1:6]
 #> Key: <variable, bin>
 #>      variable    bin points_600 points_700
 #>        <char> <char>      <num>      <num>
-#> 1:    ds_band      A        -11        -14
+#> 1:    ds_band      A        -12        -15
 #> 2:    ds_band      B          0         -1
-#> 3:    ds_band      C          2          3
-#> 4:    ds_band      D         13         16
+#> 3:    ds_band      C          3          3
+#> 4:    ds_band      D         14         17
 #> 5: ds_channel    APP         -5         -6
 #> 6: ds_channel  STORE          9         11
 ```
@@ -670,17 +670,17 @@ data.table(field = keys, value = vapply(mc[keys], function(v) format(v, digits =
 #>  8:                        factor         28.8539
 #>  9:                        offset         487.123
 #> 10:                  align_method      regression
-#> 11:               align_intercept        0.141187
-#> 12:                   align_slope       -0.912143
-#> 13:                      align_r2        0.966774
+#> 11:               align_intercept       0.0783493
+#> 12:                   align_slope       -0.950748
+#> 13:                      align_r2        0.975121
 #> 14:                       n_train            2800
 #> 15:              event_rate_train          0.1425
 #> 16:                  split_method     out-of-time
 #> 17:                  split_cutoff      2026-05-01
 #> 18:                    challenger            none
 #> 19: challenger_supports_scorecard              NA
-#> 20:                   auc_holdout        0.739406
-#> 21:                    ks_holdout        0.388903
+#> 20:                   auc_holdout        0.732007
+#> 21:                    ks_holdout        0.355314
 #>                             field           value
 #>                            <char>          <char>
 ```

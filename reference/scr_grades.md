@@ -134,23 +134,23 @@ cal <- scr_calibrate(sc, target = 0.06)
 gr <- scr_grades(sc, cal, n_grades = 7, min_defaults = 10)
 gr
 #> <scr_grades> target "default" | 5 grades (geometric) on holdout | PD source: lra (sample default rate; pass `dr` for the series) | higher_is_safer
-#>   concentration: HHI 0.250 | CV 0.500 | HI 0.139 | repairs 2 | calibrated to CT 6.000%
+#>   concentration: HHI 0.246 | CV 0.481 | HI 0.129 | repairs 2 | calibrated to CT 6.000%
 #>   grade label    score_lo  score_hi      n  share   def       dr  pd_mean    pd_be
-#>   1     1+2+3      569.06       Inf    369  26.4%    13    3.52%    1.14%    3.52%
-#>   2     4          545.99    569.06    410  29.3%    39    9.51%    3.17%    9.51%
-#>   3     5          522.00    545.99    390  27.9%    76   19.49%    6.67%   19.49%
-#>   4     6          495.73    522.00    174  12.4%    55   31.61%   14.12%   31.61%
-#>   5     7            -Inf    495.73     57   4.1%    20   35.09%   28.40%   35.09%
-#>   repair (min_counts): 1 -> 2 | n 46, defaults 2 (minimum 30 / 10)
-#>   repair (min_counts): 1+2 -> 3 | n 148, defaults 4 (minimum 30 / 10)
+#>   1     1+2+3      571.25       Inf    402  28.7%    15    3.73%    0.99%    3.73%
+#>   2     4          546.87    571.25    384  27.4%    41   10.68%    2.99%   10.68%
+#>   3     5          521.54    546.87    369  26.4%    66   17.89%    6.51%   17.89%
+#>   4     6          493.68    521.54    183  13.1%    60   32.79%   14.19%   32.79%
+#>   5     7            -Inf    493.68     62   4.4%    21   33.87%   29.98%   33.87%
+#>   repair (min_counts): 1 -> 2 | n 51, defaults 3 (minimum 30 / 10)
+#>   repair (min_counts): 1+2 -> 3 | n 167, defaults 5 (minimum 30 / 10)
 gr$table[, c("grade", "score_lo", "score_hi", "n", "dr", "pd_be")]
 #>    grade score_lo score_hi     n         dr      pd_be
 #>    <int>    <num>    <num> <int>      <num>      <num>
-#> 1:     1 569.0615      Inf   369 0.03523035 0.03523035
-#> 2:     2 545.9895 569.0615   410 0.09512195 0.09512195
-#> 3:     3 522.0009 545.9895   390 0.19487179 0.19487179
-#> 4:     4 495.7314 522.0009   174 0.31609195 0.31609195
-#> 5:     5     -Inf 495.7314    57 0.35087719 0.35087719
+#> 1:     1 571.2480      Inf   402 0.03731343 0.03731343
+#> 2:     2 546.8731 571.2480   384 0.10677083 0.10677083
+#> 3:     3 521.5358 546.8731   369 0.17886179 0.17886179
+#> 4:     4 493.6784 521.5358   183 0.32786885 0.32786885
+#> 5:     5     -Inf 493.6784    62 0.33870968 0.33870968
 # grade a cohort panel with the score cut points (the panel score is a
 # different scale; the demo only shows the mechanics)
 head(predict(gr, score = scr_demo_panel$score))

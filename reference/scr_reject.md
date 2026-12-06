@@ -81,15 +81,15 @@ scr_reject(sc)
 #>   implied rate if the population without outcome is 2x worse: 14.50%
 #>   implied rate if the population without outcome is 4x worse: 14.50%
 #>   implied rate if the population without outcome is 8x worse: 14.50%
-#>   bands with weak coverage: (590, Inf] (few_events), (577,590] (few_events), (567,577] (few_events), (558,567] (few_events), (550,558] (few_events), (542,550] (few_events), (533,542] (few_events)
+#>   bands with weak coverage: (595, Inf] (few_events), (580,595] (few_events), (571,580] (few_events), (561,571] (few_events), (551,561] (few_events), (543,551] (few_events), (533,543] (few_events)
 # with a through-the-door population: rows with an outcome are the hold-out
 acc <- seq_len(nrow(scr_demo)) %in% res$split$holdout_idx
 scr_reject(sc, population = scr_demo, accepted = acc)
 #> <scr_reject> target "default" | multipliers 2x, 4x, 8x
 #>   The full population has 4,200 rows, of which 1,400 (33.3%) have an observed outcome. The rest enter only the sensitivity band, under declared multipliers.
 #>   observed event rate: 14.50%
-#>   implied rate if the population without outcome is 2x worse: 24.56%
-#>   implied rate if the population without outcome is 4x worse: 40.45%
-#>   implied rate if the population without outcome is 8x worse: 53.43%
-#>   bands with weak coverage: (590, Inf] (few_events), (577,590] (few_events), (567,577] (few_events), (558,567] (few_events), (550,558] (few_events), (542,550] (few_events), (533,542] (few_events)
+#>   implied rate if the population without outcome is 2x worse: 24.39%
+#>   implied rate if the population without outcome is 4x worse: 39.85%
+#>   implied rate if the population without outcome is 8x worse: 54.53%
+#>   bands with weak coverage: (595, Inf] (few_events), (580,595] (few_events), (571,580] (few_events), (561,571] (few_events), (551,561] (few_events), (543,551] (few_events), (533,543] (few_events)
 ```

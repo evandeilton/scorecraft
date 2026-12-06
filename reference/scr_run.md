@@ -108,8 +108,8 @@ rs
 #> <scr_runset> 2 target(s): 2 succeeded, 0 failed
 #> 
 #>   target           rows approved      AUC       KS
-#>   default         4,200       13   0.7523   0.3891
-#>   churn           4,200        8   0.7046   0.3048
+#>   default         4,200       13   0.7504   0.3881
+#>   churn           4,200        8   0.7136   0.3287
 scr_compare(rs)
 #>     target  rows train holdout event_rate candidates triage screening
 #>     <char> <int> <int>   <int>      <num>      <int>  <int>     <int>
@@ -117,11 +117,11 @@ scr_compare(rs)
 #> 2:   churn  4200  2939    1261     0.2906         37     35        13
 #>    holdout_ok  pool approved max_iv_approved n_iv_suspect best_model    auc
 #>         <int> <int>    <int>           <num>        <int>     <char>  <num>
-#> 1:         17    13       13           0.332            0     glmnet 0.7523
-#> 2:         10     8        8           0.378            0     glmnet 0.7046
+#> 1:         17    13       13           0.342            0     glmnet 0.7504
+#> 2:         10     8        8           0.371            0     glmnet 0.7136
 #>    auc_lo auc_hi     ks seconds             relaxation
 #>     <num>  <num>  <num>   <num>                 <char>
-#> 1: 0.7218 0.7852 0.3891       1                   none
-#> 2: 0.6710 0.7259 0.3048       1 min_votes reduced to 1
+#> 1: 0.7191 0.7803 0.3881       1                   none
+#> 2: 0.6843 0.7350 0.3287       1 min_votes reduced to 1
 DBI::dbDisconnect(con)
 ```

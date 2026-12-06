@@ -311,23 +311,24 @@ rg <- scr_rag(sc)
 rg
 #> <scr_rag> target "default" | objective risk | higher_is_safer | reference 'train'
 #>   sample     group        discrimination  calibration  stability  variables  overall 
-#>   holdout    all          amber           green        green      amber      AMBER   
+#>   holdout    all          red             green        green      amber      RED     
 #> 
 #> Not green
-#>   amber  holdout    all          gini_ratio      score                  0.8381  upper bound 0.936 below 0.95, not below 0.9
-#>   amber  holdout    all          auc_change_p    score                  0.0159  p = 0.0159 (red at or below 0.01, amber at or below 0.05)
-#>   amber  holdout    all          iv_ratio        vl_score_02            0.7535  value 0.753 below 0.8, not below 0.5
-#>   amber  holdout    all          woe_sign_flip   vl_score_02            1.0000  1 found (green at or below 0); bins (48.660000;64.440000]
-#>   amber  holdout    all          woe_sign_flip   vl_score_04            2.0000  2 found (green at or below 0); bins (-Inf;42.800000], (47.660000;50.750000]
+#>   amber  holdout    all          gini_ratio      score                  0.7903  upper bound 0.904 below 0.95, not below 0.9
+#>   red    holdout    all          auc_change_p    score                  0.0022  p = 0.00217 (red at or below 0.01, amber at or below 0.05)
+#>   amber  holdout    all          iv_ratio        vl_score_01            0.7532  value 0.753 below 0.8, not below 0.5
+#>   amber  holdout    all          woe_sign_flip   vl_score_01            2.0000  2 found (green at or below 0); bins (53.880000;57.400000], (57.400000;59.750000]
+#>   amber  holdout    all          iv_ratio        vl_redundant           0.6606  value 0.661 below 0.8, not below 0.5
+#>   amber  holdout    all          woe_sign_flip   vl_score_04            2.0000  2 found (green at or below 0); bins (47.660000;50.750000], (65.260000;67.590000]
 #>   amber  holdout    all          woe_sign_flip   ds_band                1.0000  1 found (green at or below 0); bins B
-#>   amber  holdout    all          csi             vl_late                0.1042  index 0.104 >= 0.1, above the n-adjusted critical value 0.0135
-#>   amber  holdout    all          woe_sign_flip   vl_score_06            1.0000  1 found (green at or below 0); bins (69.210000;77.560000]
+#>   amber  holdout    all          csi             vl_late                0.1027  index 0.103 >= 0.1, above the n-adjusted critical value 0.0135
 #>   amber  holdout    all          iv_ratio        vl_score_05            0.7359  value 0.736 below 0.8, not below 0.5
+#>   amber  holdout    all          woe_sign_flip   vl_score_06            1.0000  1 found (green at or below 0); bins (70.490000;77.560000]
 #>   amber  holdout    all          woe_sign_flip   vl_score_07            1.0000  1 found (green at or below 0); bins (74.330000;76.800000]
 rg$summary
 #>     sample  group discrimination calibration stability variables overall reason
 #>     <char> <char>         <char>      <char>    <char>    <char>  <char> <char>
-#> 1: holdout    all          amber       green     green     amber   amber       
+#> 1: holdout    all            red       green     green     amber     red       
 
 # a data.frame with a sample column and an expected probability
 d <- rbind(data.frame(sample = "dev", sc$samples$train[, c("score", "y", "prob")]),
@@ -335,5 +336,5 @@ d <- rbind(data.frame(sample = "dev", sc$samples$train[, c("score", "y", "prob")
 scr_rag(d, prob = "prob", sample = "sample", n_boot = 50)$summary
 #>    sample  group discrimination calibration stability variables overall reason
 #>    <char> <char>         <char>      <char>    <char>    <char>  <char> <char>
-#> 1:    new    all          amber       green     green      <NA>   amber       
+#> 1:    new    all            red       green     green      <NA>     red       
 ```

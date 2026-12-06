@@ -70,7 +70,7 @@ res <- scr_select(d, "default", config = cfg, date_col = "ref_date")
 sc <- scr_scorecard(res)
 pd <- scr_pd(scr_grades(sc, n_grades = 6, min_defaults = 10))
 predict(pd, score = c(480, 560, 640), type = "pd_final")
-#> [1] 0.29761905 0.12701613 0.05227273
+#> [1] 0.3176471 0.1239837 0.0501139
 head(predict(pd, newdata = scr_demo[1:10, ], type = "grade"))
 #> [1] 4 1 1 4 3 1
 ```

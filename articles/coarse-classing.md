@@ -45,9 +45,9 @@ cfg <- scr_config(verbose = FALSE, nthread = 1, use_glmnet = TRUE, use_ranger = 
 res <- scr_select(scr_demo, "default", config = cfg,
                   drop = c("id", "churn"), date_col = "ref_date")
 scr_selected(res)
-#>  [1] "vl_score_01" "vl_score_02" "vl_score_04" "ds_band"     "vl_late"    
-#>  [6] "ds_region"   "vl_score_06" "vl_score_07" "vl_score_05" "ds_channel" 
-#> [11] "vl_hist_04"  "vl_score_10"
+#>  [1] "vl_score_01"  "vl_redundant" "vl_score_04"  "ds_band"      "vl_late"     
+#>  [6] "ds_region"    "vl_score_06"  "vl_score_05"  "vl_score_07"  "ds_channel"  
+#> [11] "vl_hist_04"   "vl_score_10"
 ```
 
 ## Opening the lab
@@ -62,7 +62,7 @@ defaults to the system user.
 
 lab <- scr_coarse_classing(res, author = "analyst")
 lab
-#> <scr_classing> target "default" | opened 2026-10-10 22:49 by analyst | 37 variables | 0 proposals: 0 accepted, 0 discarded
+#> <scr_classing> target "default" | opened 2026-12-06 00:17 by analyst | 37 variables | 0 proposals: 0 accepted, 0 discarded
 #>   final choice: 12 variables | consensus 12 | force: (none) | drop: (none)
 ```
 
@@ -79,12 +79,12 @@ whether the variable is currently in the final shortlist (`yes`, or
 ov <- scr_classing_view(lab)
 #> <scr_classing> target "default" | 37 variables
 #>   variable                     source    bins  IV train   IV hold     PSI verdict     shortlist
-#>   vl_score_01                  optimal      7    0.3464    0.2877  0.0066 ACCEPTABLE  yes
-#>   vl_score_02                  optimal      7    0.1721    0.1234  0.0053 ACCEPTABLE  yes
+#>   vl_score_01                  optimal      7    0.3965    0.2862  0.0030 ACCEPTABLE  yes
+#>   vl_score_02                  optimal      7    0.1748    0.1111  0.0079 ACCEPTABLE  -
 #>   vl_score_03                  optimal      3    0.0576    0.0517  0.0003 REVIEW      -
-#>   vl_score_04                  optimal      7    0.1243    0.1177  0.0032 ACCEPTABLE  yes
+#>   vl_score_04                  optimal      7    0.1276    0.1352  0.0031 ACCEPTABLE  yes
 #>   vl_score_05                  optimal      5    0.0363    0.0289  0.0024 ACCEPTABLE  yes
-#>   vl_score_06                  optimal      7    0.0483    0.0794  0.0049 ACCEPTABLE  yes
+#>   vl_score_06                  optimal      7    0.0483    0.0754  0.0028 ACCEPTABLE  yes
 #>   vl_score_07                  optimal      6    0.0505    0.0705  0.0071 ACCEPTABLE  yes
 #>   vl_score_08                  optimal      3    0.0149    0.0055  0.0026 REVIEW      -
 #>   vl_score_09                  optimal      3    0.0072    0.0001  0.0012 REVIEW      -
@@ -103,14 +103,14 @@ ov <- scr_classing_view(lab)
 #>   vl_partial_01__sp            optimal      2    0.0020    0.0036  0.0002 REVIEW      -
 #>   vl_partial_02                optimal      4    0.0036    0.0111  0.0013 REVIEW      -
 #>   vl_partial_02__sp            optimal      2    0.0031    0.0062  0.0002 REVIEW      -
-#>   vl_late                      optimal      7    0.0711    0.0638  0.1042 ACCEPTABLE  yes
+#>   vl_late                      optimal      7    0.0711    0.0641  0.1027 ACCEPTABLE  yes
 #>   vl_noise_01                  optimal      3    0.0031    0.0079  0.0015 REVIEW      -
 #>   vl_noise_02                  optimal      6    0.0084    0.0231  0.0062 REVIEW      -
 #>   vl_noise_03                  optimal      5    0.0188    0.0173  0.0039 REVIEW      -
 #>   vl_noise_04                  optimal      3    0.0053    0.0192  0.0004 REVIEW      -
 #>   vl_noise_05                  optimal      3    0.0018    0.0020  0.0050 REVIEW      -
 #>   vl_noise_06                  optimal      6    0.0024    0.0501  0.0032 REVIEW      -
-#>   vl_redundant                 optimal      7    0.1743    0.1071  0.0065 ACCEPTABLE  -
+#>   vl_redundant                 optimal      7    0.1802    0.1146  0.0066 ACCEPTABLE  yes
 #>   ds_region                    optimal      5    0.0846    0.0971  0.0064 ACCEPTABLE  yes
 #>   ds_band                      optimal      4    0.0805    0.0780  0.0013 ACCEPTABLE  yes
 #>   ds_channel                   optimal      3    0.0279    0.0438  0.0003 ACCEPTABLE  yes
@@ -126,24 +126,24 @@ bin per state.
 ``` r
 
 scr_classing_view(lab, "vl_score_01")
-#> <scr_classing> vl_score_01 (numerical) | current: optimal (jedi) | 7 bins | train IV 0.3464, hold-out IV 0.2877 (ratio 0.86)
-#>   monotone: yes | min bin 5.2% | PSI 0.0066 (stable) | KS 0.198 | degenerate bins: 0 | verdict: ACCEPTABLE
+#> <scr_classing> vl_score_01 (numerical) | current: optimal (jedi) | 7 bins | train IV 0.3965, hold-out IV 0.2862 (ratio 0.74)
+#>   monotone: yes | min bin 5.2% | PSI 0.0030 (stable) | KS 0.267 | degenerate bins: 0 | verdict: ACCEPTABLE
 #>    id  bin                                  n      %  events   rate      WOE      IV |  n.hold      %    rate WOE.hold
 #>     1  (-Inf;33.360000]                   145   5.2%       3   2.1%   -2.063   0.106 |      69   4.9%    4.3%   -1.317
-#>     2  (33.360000;38.150000]              162   5.8%      12   7.4%   -0.731   0.024 |      76   5.4%    3.9%   -1.417
-#>     3  (38.150000;44.240000]              366  13.1%      29   7.9%   -0.658   0.045 |     171  12.2%    7.6%   -0.723
-#>     4  (44.240000;48.060000]              301  10.8%      27   9.0%   -0.523   0.024 |     158  11.3%   10.8%   -0.341
-#>     5  (48.060000;63.940000]            1,343  48.0%     198  14.7%    0.040   0.001 |     664  47.4%   15.2%    0.056
-#>     6  (63.940000;72.610000]              338  12.1%      85  25.1%    0.704   0.076 |     201  14.4%   22.4%    0.531
-#>     7  (72.610000;+Inf]                   145   5.2%      45  31.0%    0.996   0.071 |      61   4.4%   34.4%    1.130
+#>     2  (33.360000;48.060000]              829  29.6%      68   8.2%   -0.620   0.091 |     405  28.9%    8.1%   -0.648
+#>     3  (48.060000;53.880000]              523  18.7%      51   9.8%   -0.430   0.030 |     259  18.5%   13.5%   -0.082
+#>     4  (53.880000;57.400000]              327  11.7%      53  16.2%    0.152   0.003 |     153  10.9%   13.7%   -0.064
+#>     5  (57.400000;59.750000]              205   7.3%      38  18.5%    0.314   0.008 |      96   6.9%   11.5%   -0.270
+#>     6  (59.750000;63.940000]              288  10.3%      56  19.4%    0.373   0.016 |     156  11.1%   21.8%    0.497
+#>     7  (63.940000;+Inf]                   483  17.2%     130  26.9%    0.796   0.142 |     262  18.7%   25.2%    0.686
 #>   event rate by bin (train | hold-out)
-#>     1  #                    2.1% | ##                   4.3%
-#>     2  ####                 7.4% | ##                   3.9%
-#>     3  ####                 7.9% | ####                 7.6%
-#>     4  #####                9.0% | ######              10.8%
-#>     5  ########            14.7% | ########            15.2%
-#>     6  #############       25.1% | ############        22.4%
-#>     7  ################    31.0% | ##################  34.4%
+#>     1  #                    2.1% | ###                  4.3%
+#>     2  #####                8.2% | #####                8.1%
+#>     3  #######              9.8% | #########           13.5%
+#>     4  ###########         16.2% | #########           13.7%
+#>     5  ############        18.5% | ########            11.5%
+#>     6  #############       19.4% | ###############     21.8%
+#>     7  ##################  26.9% | #################   25.2%
 ```
 
 ``` r
@@ -185,16 +185,16 @@ Suppose underwriting quotes `vl_score_01` in the bands below 40, 40 to
 
 p_breaks <- scr_classing_propose(lab, "vl_score_01", breaks = c(40, 55, 70))
 p_breaks
-#> <scr_classing_proposal> P001 vl_score_01 | breaks = c(40, 55, 70) | 2026-10-10 22:49
+#> <scr_classing_proposal> P001 vl_score_01 | breaks = c(40, 55, 70) | 2026-12-06 00:17
 #>                         optimal     manual      delta
 #>   n_bins                      7          4         -3
-#>   iv_train               0.3464     0.2993    -0.0471
-#>   iv_holdout             0.2877     0.2740    -0.0137
-#>   iv_ratio               0.8649     0.9236     0.0587
-#>   ks                     0.1981     0.2472     0.0490
-#>   psi                    0.0066     0.0032    -0.0034
+#>   iv_train               0.3965     0.2993    -0.0972
+#>   iv_holdout             0.2862     0.2740    -0.0122
+#>   iv_ratio               0.7435     0.9236     0.1801
+#>   ks                     0.2669     0.2472    -0.0197
+#>   psi                    0.0030     0.0032     0.0002
 #>   min_bin_pct            0.0518     0.0786     0.0268
-#>   largest_bin_pct        0.4796     0.4307    -0.0489
+#>   largest_bin_pct        0.2961     0.4307     0.1346
 #>   n_degenerate                0          0          0
 #>   monotonic                   1          1          0
 #>   manual bins (train | hold-out)
@@ -221,31 +221,31 @@ and resolve to absolute cut points, which is what the header shows.
 
 p_merge <- scr_classing_propose(lab, "vl_score_01", merge = c(1, 2))
 p_merge$entry$cutpoints
-#> [1] 38.15 44.24 48.06 63.94 72.61
+#> [1] 48.06 53.88 57.40 59.75 63.94
 p_split <- scr_classing_propose(lab, "vl_score_01",
                                 split = c(1, res$fit$results$vl_score_01$cutpoints[1] - 5))
 p_split
-#> <scr_classing_proposal> P003 vl_score_01 | split = c(1, 28.36) | 2026-10-10 22:49
+#> <scr_classing_proposal> P003 vl_score_01 | split = c(1, 28.36) | 2026-12-06 00:17
 #>                         optimal     manual      delta
 #>   n_bins                      7          8          1
-#>   iv_train               0.3464     0.3561     0.0098
-#>   iv_holdout             0.2877     0.2895     0.0018
-#>   iv_ratio               0.8649     0.8745     0.0097
-#>   ks                     0.1981     0.1981     0.0000
-#>   psi                    0.0066     0.0067     0.0001
+#>   iv_train               0.3965     0.4063     0.0098
+#>   iv_holdout             0.2862     0.2880     0.0018
+#>   iv_ratio               0.7435     0.7514     0.0079
+#>   ks                     0.2669     0.2669     0.0000
+#>   psi                    0.0030     0.0030     0.0001
 #>   min_bin_pct            0.0518     0.0211    -0.0307
-#>   largest_bin_pct        0.4796     0.4796     0.0000
+#>   largest_bin_pct        0.2961     0.2961     0.0000
 #>   n_degenerate                0          0          0
 #>   monotonic                   1          0         -1
 #>   manual bins (train | hold-out)
 #>     1  (-Inf;28.360000]                    59   2.1%   3.4%  -1.555 |      27   1.9%   7.4%  -0.751
 #>     2  (28.360000;33.360000]               86   3.1%   1.2%  -2.648 |      42   3.0%   2.4%  -1.939
-#>     3  (33.360000;38.150000]              162   5.8%   7.4%  -0.731 |      76   5.4%   3.9%  -1.417
-#>     4  (38.150000;44.240000]              366  13.1%   7.9%  -0.658 |     171  12.2%   7.6%  -0.723
-#>     5  (44.240000;48.060000]              301  10.8%   9.0%  -0.523 |     158  11.3%  10.8%  -0.341
-#>     6  (48.060000;63.940000]            1,343  48.0%  14.7%   0.040 |     664  47.4%  15.2%   0.056
-#>     7  (63.940000;72.610000]              338  12.1%  25.1%   0.704 |     201  14.4%  22.4%   0.531
-#>     8  (72.610000;+Inf]                   145   5.2%  31.0%   0.996 |      61   4.4%  34.4%   1.130
+#>     3  (33.360000;48.060000]              829  29.6%   8.2%  -0.620 |     405  28.9%   8.1%  -0.648
+#>     4  (48.060000;53.880000]              523  18.7%   9.8%  -0.430 |     259  18.5%  13.5%  -0.082
+#>     5  (53.880000;57.400000]              327  11.7%  16.2%   0.152 |     153  10.9%  13.7%  -0.064
+#>     6  (57.400000;59.750000]              205   7.3%  18.5%   0.314 |      96   6.9%  11.5%  -0.270
+#>     7  (59.750000;63.940000]              288  10.3%  19.4%   0.373 |     156  11.1%  21.8%   0.497
+#>     8  (63.940000;+Inf]                   483  17.2%  26.9%   0.796 |     262  18.7%  25.2%   0.686
 #>   Warnings
 #>     - NOT_MONOTONIC
 #>     - TOO_MANY_BINS
@@ -275,7 +275,7 @@ p_groups <- scr_classing_propose(lab, "ds_region",
                                  groups = list(edge = c("NORTH", "SOUTH"),
                                                core = c("EAST", "WEST", "CENTRE")))
 p_groups
-#> <scr_classing_proposal> P004 ds_region | groups = list(edge = c("NORTH", "SOUTH"), core = c("EAST", "WEST", "CENTRE")) | 2026-10-10 22:49
+#> <scr_classing_proposal> P004 ds_region | groups = list(edge = c("NORTH", "SOUTH"), core = c("EAST", "WEST", "CENTRE")) | 2026-12-06 00:17
 #>                         optimal     manual      delta
 #>   n_bins                      5          2         -3
 #>   iv_train               0.0846     0.0739    -0.0107
@@ -468,9 +468,9 @@ final choice.
 ``` r
 
 lab
-#> <scr_classing> target "default" | opened 2026-10-10 22:49 by analyst | 37 variables | 7 proposals: 2 accepted, 1 discarded
+#> <scr_classing> target "default" | opened 2026-12-06 00:17 by analyst | 37 variables | 7 proposals: 2 accepted, 1 discarded
 #>   variable                   action      bins          IV train       IV hold-out verdict     reason
-#>   vl_score_01                accepted  7->4     0.3464->0.2993     0.2877->0.2740   ACCEPTABLE  policy bands 40/55/70 used by underwriti
+#>   vl_score_01                accepted  7->4     0.3965->0.2993     0.2862->0.2740   ACCEPTABLE  policy bands 40/55/70 used by underwriti
 #>   ds_region                  accepted  5->2     0.0846->0.0739     0.0971->0.0786   REVIEW      edge/core is what pricing uses
 #>   ds_optin                   discard  P006: folding MISSING into YES erases the sign
 #>   final choice: 12 variables | consensus 12 | force: vl_score_03 | drop: vl_score_10
@@ -523,13 +523,13 @@ spec
 #>  vl_score_01 numeric      2 (40.000000;55.000000] 40.00 55.00       <NA>
 #>  vl_score_01 numeric      3 (55.000000;70.000000] 55.00 70.00       <NA>
 #>  vl_score_01 numeric      4      (70.000000;+Inf] 70.00    NA       <NA>
-#>  vl_score_02 numeric      1      (-Inf;40.880000]    NA 40.88       <NA>
-#>  vl_score_02 numeric      2 (40.880000;42.700000] 40.88 42.70       <NA>
-#>  vl_score_02 numeric      3 (42.700000;48.660000] 42.70 48.66       <NA>
-#>  vl_score_02 numeric      4 (48.660000;64.440000] 48.66 64.44       <NA>
-#>  vl_score_02 numeric      5 (64.440000;70.580000] 64.44 70.58       <NA>
-#>  vl_score_02 numeric      6 (70.580000;75.170000] 70.58 75.17       <NA>
-#>  vl_score_02 numeric      7      (75.170000;+Inf] 75.17    NA       <NA>
+#>  vl_score_02 numeric      1      (-Inf;42.700000]    NA 42.70       <NA>
+#>  vl_score_02 numeric      2 (42.700000;45.600000] 42.70 45.60       <NA>
+#>  vl_score_02 numeric      3 (45.600000;48.660000] 45.60 48.66       <NA>
+#>  vl_score_02 numeric      4 (48.660000;58.030000] 48.66 58.03       <NA>
+#>  vl_score_02 numeric      5 (58.030000;64.440000] 58.03 64.44       <NA>
+#>  vl_score_02 numeric      6 (64.440000;70.580000] 64.44 70.58       <NA>
+#>  vl_score_02 numeric      7      (70.580000;+Inf] 70.58    NA       <NA>
 #>  vl_score_03 numeric      1      (-Inf;73.310000]    NA 73.31       <NA>
 #>  is_other  source                                     reason
 #>     FALSE  manual policy bands 40/55/70 used by underwriting
@@ -600,16 +600,16 @@ names(imported)
 imported$vl_score_01$imported_reason
 #> [1] "reviewer: first cut moved to 42 to match the bureau band"
 imported$vl_score_01
-#> <scr_classing_proposal> P008 vl_score_01 | breaks = c(42, 55, 70) | 2026-10-10 22:49
+#> <scr_classing_proposal> P008 vl_score_01 | breaks = c(42, 55, 70) | 2026-12-06 00:17
 #>                         optimal    current     manual      delta
 #>   n_bins                      7          4          4         -3
-#>   iv_train               0.3464     0.2993     0.2990    -0.0474
-#>   iv_holdout             0.2877     0.2740     0.2631    -0.0246
-#>   iv_ratio               0.8649     0.9236     0.8867     0.0218
-#>   ks                     0.1981     0.2472     0.2472     0.0490
-#>   psi                    0.0066     0.0032     0.0035    -0.0031
+#>   iv_train               0.3965     0.2993     0.2990    -0.0975
+#>   iv_holdout             0.2862     0.2740     0.2631    -0.0231
+#>   iv_ratio               0.7435     0.9236     0.8867     0.1432
+#>   ks                     0.2669     0.2472     0.2472    -0.0197
+#>   psi                    0.0030     0.0032     0.0035     0.0005
 #>   min_bin_pct            0.0518     0.0786     0.0786     0.0268
-#>   largest_bin_pct        0.4796     0.4307     0.3904    -0.0893
+#>   largest_bin_pct        0.2961     0.4307     0.3904     0.0943
 #>   n_degenerate                0          0          0          0
 #>   monotonic                   1          1          1          0
 #>   manual bins (train | hold-out)
@@ -665,15 +665,15 @@ res2
 #> 
 #> Approved: 12
 #>    1. vl_score_01                                  IV  0.299  KS 0.247
-#>    2. vl_score_02                                  IV  0.172  KS 0.156
-#>    3. vl_score_04                                  IV  0.124  KS 0.120
+#>    2. vl_redundant                                 IV  0.180  KS 0.160
+#>    3. vl_score_04                                  IV  0.128  KS 0.131
 #>    4. ds_band                                      IV  0.081  KS 0.110
 #>    5. vl_late                                      IV  0.071  KS 0.120
 #>   ... (+7) - scr_selected() for the list
 #> 
 #> Models (hold-out)
-#>   glmnet    AUC 0.7345 [0.7028, 0.7723]  KS 0.3842
-#>   xgboost   AUC 0.7375 [0.7065, 0.7762]  KS 0.3695
+#>   glmnet    AUC 0.7267 [0.6893, 0.7663]  KS 0.3335
+#>   xgboost   AUC 0.7294 [0.6859, 0.7716]  KS 0.3540
 #> 
 #> Warnings
 #>   - 3 derived flag(s) outside the deliverable by policy (allow_derived_final)
@@ -688,13 +688,13 @@ there under `which = "consensus"`.
 ``` r
 
 scr_selected(res2)
-#>  [1] "vl_score_01" "vl_score_02" "vl_score_04" "ds_band"     "vl_late"    
-#>  [6] "ds_region"   "vl_score_06" "vl_score_07" "vl_score_05" "ds_channel" 
-#> [11] "vl_hist_04"  "vl_score_03"
+#>  [1] "vl_score_01"  "vl_redundant" "vl_score_04"  "ds_band"      "vl_late"     
+#>  [6] "ds_region"    "vl_score_06"  "vl_score_05"  "vl_score_07"  "ds_channel"  
+#> [11] "vl_hist_04"   "vl_score_03"
 scr_selected(res2, "consensus")
-#>  [1] "vl_score_01" "vl_score_02" "vl_score_04" "ds_band"     "vl_late"    
-#>  [6] "ds_region"   "vl_score_06" "vl_score_07" "vl_score_05" "ds_channel" 
-#> [11] "vl_hist_04"  "vl_score_10"
+#>  [1] "vl_score_01"  "vl_redundant" "vl_score_04"  "ds_band"      "vl_late"     
+#>  [6] "ds_region"    "vl_score_06"  "vl_score_05"  "vl_score_07"  "ds_channel"  
+#> [11] "vl_hist_04"   "vl_score_10"
 setdiff(scr_selected(res2), scr_selected(res2, "consensus"))
 #> [1] "vl_score_03"
 setdiff(scr_selected(res2, "consensus"), scr_selected(res2))
@@ -734,7 +734,7 @@ lives.
 ``` r
 
 res2$fit_auto$results$vl_score_01$cutpoints
-#> [1] 33.36 38.15 44.24 48.06 63.94 72.61
+#> [1] 33.36 48.06 53.88 57.40 59.75 63.94
 res2$fit$results$vl_score_01$cutpoints
 #> [1] 42 55 70
 res2$fit$summary[res2$fit$summary$feature %in% c("vl_score_01", "ds_region"),
@@ -758,20 +758,20 @@ sc <- scr_scorecard(res2)
 sc
 #> <scr_scorecard> target "default" | 12 variables | higher_is_safer
 #>   scale: 600 points at odds 50:1 (safe:event), PDO 20 | alignment regression
-#>   score = 489.9126 + -27.0744 * logit | base_points = 539
-#>   train    n 2,800   AUC 0.7845 [0.7681, 0.8026]  KS 0.4390  Gini 0.5690
-#>   holdout  n 1,400   AUC 0.7348 [0.7007, 0.7736]  KS 0.3598  Gini 0.4697
-#>   score PSI (hold-out): 0.0070 - fixed: stable | adjusted (0.0181): stable
+#>   score = 489.4973 + -27.4006 * logit | base_points = 539
+#>   train    n 2,800   AUC 0.7857 [0.7699, 0.8038]  KS 0.4417  Gini 0.5714
+#>   holdout  n 1,400   AUC 0.7338 [0.6982, 0.7723]  KS 0.3488  Gini 0.4676
+#>   score PSI (hold-out): 0.0050 - fixed: stable | adjusted (0.0181): stable
 #> 
 #> Points (first rows)
 #>   vl_score_01                  (-Inf;42.000000]             -0.893      28
 #>   vl_score_01                  (42.000000;55.000000]        -0.375      12
 #>   vl_score_01                  (55.000000;70.000000]         0.384     -12
-#>   vl_score_01                  (70.000000;+Inf]              0.904     -28
-#>   vl_score_02                  (-Inf;40.880000]             -0.824      23
-#>   vl_score_02                  (40.880000;42.700000]        -0.770      21
-#>   vl_score_02                  (42.700000;48.660000]        -0.228       6
-#>   vl_score_02                  (48.660000;64.440000]        -0.093       3
+#>   vl_score_01                  (70.000000;+Inf]              0.904     -29
+#>   vl_redundant                 (-Inf;42.780000]             -0.828      23
+#>   vl_redundant                 (42.780000;48.420000]        -0.230       6
+#>   vl_redundant                 (48.420000;58.070000]        -0.161       5
+#>   vl_redundant                 (58.070000;64.480000]         0.030      -1
 #>   ... (+50 rows)
 sc$points[variable == "vl_score_01", .(variable, bin, woe, points)]
 #>       variable                   bin        woe points
@@ -779,7 +779,7 @@ sc$points[variable == "vl_score_01", .(variable, bin, woe, points)]
 #> 1: vl_score_01      (-Inf;42.000000] -0.8929622     28
 #> 2: vl_score_01 (42.000000;55.000000] -0.3753944     12
 #> 3: vl_score_01 (55.000000;70.000000]  0.3836922    -12
-#> 4: vl_score_01      (70.000000;+Inf]  0.9037063    -28
+#> 4: vl_score_01      (70.000000;+Inf]  0.9037063    -29
 sc$points[variable == "ds_region", .(variable, bin, woe, points)]
 #>     variable                  bin        woe points
 #>       <char>               <char>      <num>  <num>
@@ -798,10 +798,10 @@ rbind(scr_score_metrics(sc_auto)[, .(card = "optimal", sample, auc, auc_lo, auc_
       scr_score_metrics(sc)[, .(card = "manual", sample, auc, auc_lo, auc_hi, ks)])
 #>       card  sample       auc    auc_lo    auc_hi        ks
 #>     <char>  <char>     <num>     <num>     <num>     <num>
-#> 1: optimal   train 0.7856428 0.7662170 0.8069608 0.4411466
-#> 2: optimal holdout 0.7394060 0.7066284 0.7770357 0.3889033
-#> 3:  manual   train 0.7844919 0.7681230 0.8025513 0.4390349
-#> 4:  manual holdout 0.7348276 0.7007297 0.7736362 0.3598076
+#> 1: optimal   train 0.7935697 0.7805241 0.8151222 0.4456476
+#> 2: optimal holdout 0.7320065 0.6986775 0.7704350 0.3553136
+#> 3:  manual   train 0.7857054 0.7699202 0.8038158 0.4417238
+#> 4:  manual holdout 0.7338070 0.6982033 0.7723350 0.3488030
 ```
 
 On hold-out the manual card gives up about 0.005 of AUC and 0.03 of KS,
@@ -852,11 +852,11 @@ new[, c("vl_score_01", "ds_region")]
 scr_apply(sc, new, what = "points")[, .(score, score_points, vl_score_01_points, ds_region_points)]
 #>       score score_points vl_score_01_points ds_region_points
 #>       <num>        <num>              <num>            <num>
-#> 1: 544.1540          545                -28                5
-#> 2: 575.3205          576                 28                5
-#> 3: 519.6014          521                -12                5
-#> 4: 494.8139          495                -12              -15
-#> 5: 555.5494          557                 12                5
+#> 1: 547.6196          546                -29                5
+#> 2: 577.9444          578                 28                5
+#> 3: 521.1997          522                -12                5
+#> 4: 495.7344          495                -12              -15
+#> 5: 550.4952          551                 12                5
 ```
 
 [`scr_sql()`](https://evandeilton.github.io/scorecraft/reference/scr_sql.md)
@@ -891,10 +891,10 @@ cat(grep("WHEN (vl_score_01|ds_region) ", sql_lines, value = TRUE), sep = "\n")
 #>     WHEN ds_region IN ('NORTH', 'SOUTH') THEN 1
 #>     WHEN ds_region IN ('EAST', 'WEST', 'CENTRE') THEN 2
 cat(tail(sql, 8), sep = "\n")
-#>       CASE vl_score_06_idx WHEN 1 THEN 9 WHEN 2 THEN 4 WHEN 3 THEN -3 WHEN 4 THEN -4 WHEN 5 THEN -5 WHEN 6 THEN -10 WHEN 7 THEN -15 ELSE 0 END AS vl_score_06_points,
+#>       CASE vl_score_06_idx WHEN 1 THEN 9 WHEN 2 THEN 4 WHEN 3 THEN 0 WHEN 4 THEN -4 WHEN 5 THEN -4 WHEN 6 THEN -5 WHEN 7 THEN -13 ELSE 0 END AS vl_score_06_points,
+#>       CASE vl_score_05_idx WHEN 1 THEN 7 WHEN 2 THEN -3 WHEN 3 THEN -9 WHEN 4 THEN -10 WHEN 5 THEN -15 ELSE 0 END AS vl_score_05_points,
 #>       CASE vl_score_07_idx WHEN 1 THEN 15 WHEN 2 THEN 7 WHEN 3 THEN 6 WHEN 4 THEN 1 WHEN 5 THEN -2 WHEN 6 THEN -8 ELSE 0 END AS vl_score_07_points,
-#>       CASE vl_score_05_idx WHEN 1 THEN 7 WHEN 2 THEN -3 WHEN 3 THEN -9 WHEN 4 THEN -9 WHEN 5 THEN -15 ELSE 0 END AS vl_score_05_points,
-#>       CASE ds_channel_idx WHEN 1 THEN 9 WHEN 2 THEN 4 WHEN 3 THEN -5 ELSE 0 END AS ds_channel_points,
+#>       CASE ds_channel_idx WHEN 1 THEN 8 WHEN 2 THEN 4 WHEN 3 THEN -5 ELSE 0 END AS ds_channel_points,
 #>       CASE vl_hist_04_idx WHEN 1 THEN 19 WHEN 2 THEN 9 WHEN 3 THEN -3 ELSE 0 END AS vl_hist_04_points,
 #>       CASE vl_score_03_idx WHEN 1 THEN 3 WHEN 2 THEN -22 WHEN 3 THEN -19 ELSE 0 END AS vl_score_03_points
 #>   FROM woe_scr

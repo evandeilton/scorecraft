@@ -64,32 +64,32 @@ ct <- scr_cutoff(sc, n_cuts = 10)
 ct
 #> <scr_cutoff> target "default" | 10 cuts frozen on train | safe side: high score
 #>        cut     %safe    ev.safe   ev.risky   ev.avoid       KS
-#>      508.2     91.7%     12.54%     36.21%      20.7%    0.145
-#>      521.5     83.8%     10.91%     33.04%      36.9%    0.242
-#>      530.7     74.9%      9.06%     30.68%      53.2%    0.328
-#>      539.0     64.6%      7.29%     27.68%      67.5%    0.376
-#>      546.9     54.6%      6.41%     24.21%      75.9%    0.356
-#>      553.3     46.2%      5.41%     22.31%      82.8%    0.339
-#>      561.1     36.1%      3.56%     20.67%      91.1%    0.318
-#>      568.8     26.6%      3.49%     18.48%      93.6%    0.236
-#>      578.2     19.3%      2.96%     17.26%      96.1%    0.179
-#>      592.8     10.0%      2.86%     15.79%      98.0%    0.094
+#>      505.9     90.9%     12.26%     36.72%      23.2%    0.164
+#>      520.5     83.6%     10.85%     33.04%      37.4%    0.246
+#>      531.2     72.1%      9.11%     28.46%      54.7%    0.314
+#>      539.2     65.1%      8.23%     26.18%      63.1%    0.329
+#>      547.4     55.6%      7.19%     23.67%      72.4%    0.328
+#>      556.1     43.9%      5.21%     21.76%      84.2%    0.329
+#>      564.0     35.9%      4.38%     20.16%      89.2%    0.293
+#>      573.5     27.0%      3.17%     18.69%      94.1%    0.247
+#>      582.4     19.0%      2.63%     17.28%      96.6%    0.182
+#>      597.0     11.2%      3.18%     15.93%      97.5%    0.102
 st <- scr_strategy(sc, revenue_good = 1080, loss_bad = 4500)
 st
 #> <scr_strategy> target "default" | objective risk | rule breakeven | sample holdout
 #>   break-even event rate: 19.35% (revenue 1080, loss 4500)
 #>   band                       vol%    event log_odds decision     EP/acct       profit
-#>   (590, Inf]                11.2%    3.18%   -1.640 approve       902.29       141660
-#>   (577,590]                  8.9%    3.23%   -1.627 approve       900.00       111600
-#>   (567,577]                  9.1%    3.91%   -1.428 approve       862.03       110340
-#>   (558,567]                 10.6%    7.38%   -0.755 approve       668.05        99540
-#>   (550,558]                 10.6%   12.16%   -0.203 approve       401.35        59400
-#>   (542,550]                 10.8%   11.26%   -0.290 approve       451.79        68220
-#>   (533,542]                 10.6%   17.45%    0.220 approve       106.31        15840
-#>   (524,533]                  9.9%   26.62%    0.760 decline      -405.32       -56340
-#>   (510,524]                  9.1%   27.34%    0.797 decline      -445.78       -57060
-#>   [-Inf,510]                 9.1%   35.43%    1.174 decline      -897.17      -113940
-#>   event and non-event distributions cross at score 542.1 (KS 0.370)
+#>   (595, Inf]                12.0%    2.98%   -1.710 approve       913.93       153540
+#>   (580,595]                  8.6%    2.48%   -1.898 approve       941.65       113940
+#>   (571,580]                  8.9%    5.65%   -1.042 approve       765.00        94860
+#>   (561,571]                  9.1%    7.09%   -0.799 approve       684.57        86940
+#>   (551,561]                 11.6%   12.96%   -0.130 approve       356.67        57780
+#>   (543,551]                 11.1%   15.38%    0.070 approve       221.54        34560
+#>   (533,543]                  9.0%   15.87%    0.107 approve       194.29        24480
+#>   (522,533]                 11.7%   18.90%    0.318 approve        25.24         4140
+#>   (508,522]                  8.1%   29.82%    0.919 decline      -584.21       -66600
+#>   [-Inf,508]                 9.9%   35.51%    1.178 decline      -901.30      -124380
+#>   event and non-event distributions cross at score 551.5 (KS 0.327)
 rj <- scr_reject(sc)
 rj
 #> <scr_reject> target "default" | multipliers 2x, 4x, 8x
@@ -98,5 +98,5 @@ rj
 #>   implied rate if the population without outcome is 2x worse: 14.50%
 #>   implied rate if the population without outcome is 4x worse: 14.50%
 #>   implied rate if the population without outcome is 8x worse: 14.50%
-#>   bands with weak coverage: (590, Inf] (few_events), (577,590] (few_events), (567,577] (few_events), (558,567] (few_events), (550,558] (few_events), (542,550] (few_events), (533,542] (few_events)
+#>   bands with weak coverage: (595, Inf] (few_events), (580,595] (few_events), (571,580] (few_events), (561,571] (few_events), (551,561] (few_events), (543,551] (few_events), (533,543] (few_events)
 ```

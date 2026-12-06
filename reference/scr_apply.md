@@ -146,50 +146,50 @@ res <- scr_select(scr_demo, "default", config = cfg, drop = "id",
 new <- head(scr_demo, 50)
 str(scr_apply(res, new)[, 1:3])
 #> Classes ‘data.table’ and 'data.frame':   50 obs. of  3 variables:
-#>  $ vl_score_01_woe: num  0.7039 -0.6581 0.0398 0.0398 0.0398 ...
-#>  $ vl_score_02_woe: num  0.572 -0.77 -0.824 0.382 0.572 ...
-#>  $ vl_score_04_woe: num  -0.8932 0.304 -0.0558 -0.0558 -0.0558 ...
-#>  - attr(*, ".internal.selfref")=<pointer: 0x557155c54a30> 
+#>  $ vl_score_01_woe : num  0.796 -0.62 0.152 0.152 0.152 ...
+#>  $ vl_redundant_woe: num  0.495 -0.828 -0.828 0.347 0.792 ...
+#>  $ vl_score_04_woe : num  -0.9674 0.304 -0.0939 -0.0939 -0.0939 ...
+#>  - attr(*, ".internal.selfref")=<pointer: 0x5e66a8795570> 
 sc <- scr_scorecard(res)
 head(scr_apply(sc, new))
-#>         link       prob    score score_points
-#>        <num>      <num>    <num>        <num>
-#> 1: -2.102534 0.10885077 546.5330          546
-#> 2: -2.702712 0.06281350 562.3290          562
-#> 3: -2.634040 0.06697956 560.5217          559
-#> 4: -0.602874 0.35368644 507.0636          507
-#> 5: -1.731277 0.15042432 536.7619          536
-#> 6: -4.297105 0.01342521 604.2917          604
+#>          link       prob    score score_points
+#>         <num>      <num>    <num>        <num>
+#> 1: -2.1331758 0.10591388 547.9025          549
+#> 2: -2.7016816 0.06287420 563.4982          563
+#> 3: -2.5510239 0.07235773 559.3652          560
+#> 4: -0.5196749 0.37292826 503.6397          503
+#> 5: -1.3971419 0.19827003 527.7110          528
+#> 6: -4.5160373 0.01081404 613.2710          613
 head(scr_apply(sc, new, what = "points"))
-#>       score score_points vl_score_01_points vl_score_02_points
-#>       <num>        <num>              <num>              <num>
-#> 1: 546.5330          546                -21                -16
-#> 2: 562.3290          562                 20                 21
-#> 3: 560.5217          559                 -1                 22
-#> 4: 507.0636          507                 -1                -10
-#> 5: 536.7619          536                 -1                -16
-#> 6: 604.2917          604                 16                  6
+#>       score score_points vl_score_01_points vl_redundant_points
+#>       <num>        <num>              <num>               <num>
+#> 1: 547.9025          549                -25                 -14
+#> 2: 563.4982          563                 19                  23
+#> 3: 559.3652          560                 -5                  23
+#> 4: 503.6397          503                 -5                 -10
+#> 5: 527.7110          528                 -5                 -22
+#> 6: 613.2710          613                 19                   6
 #>    vl_score_04_points ds_band_points vl_late_points ds_region_points
 #>                 <num>          <num>          <num>            <num>
-#> 1:                 24              2              5                4
-#> 2:                 -8              0             -5                0
-#> 3:                  1              2            -13               10
-#> 4:                  1            -11             -5              -13
-#> 5:                  1              0              5                0
-#> 6:                  9             13              5                4
-#>    vl_score_06_points vl_score_07_points vl_score_05_points ds_channel_points
+#> 1:                 28              3              5                4
+#> 2:                 -9              0             -5                0
+#> 3:                  3              3            -14               10
+#> 4:                  3            -12             -5              -14
+#> 5:                  3              0              5                0
+#> 6:                 10             14              5                4
+#>    vl_score_06_points vl_score_05_points vl_score_07_points ds_channel_points
 #>                 <num>              <num>              <num>             <num>
-#> 1:                 -3                 14                 -9                 9
-#> 2:                  4                  1                 -3                -5
-#> 3:                  4                 -7                 -3                -5
-#> 4:                 -3                  6                 -3                 9
-#> 5:                  9                  6                 -9                 4
-#> 6:                -15                 14                  6                 9
+#> 1:                 -4                -10                 15                 9
+#> 2:                  4                 -3                  1                -5
+#> 3:                  4                 -3                 -7                -5
+#> 4:                 -4                 -3                  6                 9
+#> 5:                  9                -10                  6                 4
+#> 6:                -14                  7                 15                 9
 #>    vl_hist_04_points vl_score_10_points
 #>                <num>              <num>
 #> 1:                -3                  2
 #> 2:                -3                  2
-#> 3:                 9                  2
+#> 3:                10                  2
 #> 4:                -3                  2
 #> 5:                -3                  2
 #> 6:                -3                  2

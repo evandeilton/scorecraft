@@ -44,10 +44,10 @@ scr_score_metrics(sc)
 #> Index: <sample>
 #>     sample       direction     n events       auc    auc_lo    auc_hi        ks
 #>     <char>          <char> <int>  <int>     <num>     <num>     <num>     <num>
-#> 1:   train higher_is_safer  2800    399 0.7856428 0.7662170 0.8069608 0.4411466
-#> 2: holdout higher_is_safer  1400    203 0.7394060 0.7066284 0.7770357 0.3889033
+#> 1:   train higher_is_safer  2800    399 0.7935697 0.7805241 0.8151222 0.4456476
+#> 2: holdout higher_is_safer  1400    203 0.7320065 0.6986775 0.7704350 0.3553136
 #>        ks_lo     ks_hi      gini   gini_lo   gini_hi n_boot level
 #>        <num>     <num>     <num>     <num>     <num>  <int> <num>
-#> 1: 0.4145334 0.4875854 0.5712856 0.5324341 0.6139216     20  0.95
-#> 2: 0.3381932 0.4654704 0.4788120 0.4132569 0.5540713     20  0.95
+#> 1: 0.4302473 0.4953561 0.5871394 0.5610483 0.6302445     20  0.95
+#> 2: 0.3340766 0.4408658 0.4640131 0.3973550 0.5408700     20  0.95
 ```

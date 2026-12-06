@@ -129,41 +129,41 @@ res
 #>   6. consensus      12 #########
 #> 
 #> Approved: 12
-#>    1. vl_score_01                                  IV  0.346  KS 0.198
-#>    2. vl_score_02                                  IV  0.172  KS 0.156
-#>    3. vl_score_04                                  IV  0.124  KS 0.120
+#>    1. vl_score_01                                  IV  0.396  KS 0.267
+#>    2. vl_redundant                                 IV  0.180  KS 0.160
+#>    3. vl_score_04                                  IV  0.128  KS 0.131
 #>    4. ds_band                                      IV  0.081  KS 0.110
 #>    5. vl_late                                      IV  0.071  KS 0.120
 #>   ... (+7) - scr_selected() for the list
 #> 
 #> Models (hold-out)
-#>   glmnet    AUC 0.7345 [0.7028, 0.7723]  KS 0.3842
-#>   xgboost   AUC 0.7375 [0.7065, 0.7762]  KS 0.3695
-#>   lightgbm  AUC 0.7342 [0.7028, 0.7750]  KS 0.3699
+#>   glmnet    AUC 0.7267 [0.6893, 0.7663]  KS 0.3335
+#>   xgboost   AUC 0.7294 [0.6859, 0.7716]  KS 0.3540
+#>   lightgbm  AUC 0.7206 [0.6782, 0.7615]  KS 0.3410
 #> 
 #> Warnings
 #>   - 3 derived flag(s) outside the deliverable by policy (allow_derived_final)
 scr_selected(res)
-#>  [1] "vl_score_01" "vl_score_02" "vl_score_04" "ds_band"     "vl_late"    
-#>  [6] "ds_region"   "vl_score_06" "vl_score_07" "vl_score_05" "ds_channel" 
-#> [11] "vl_hist_04"  "vl_score_10"
+#>  [1] "vl_score_01"  "vl_redundant" "vl_score_04"  "ds_band"      "vl_late"     
+#>  [6] "ds_region"    "vl_score_06"  "vl_score_05"  "vl_score_07"  "ds_channel"  
+#> [11] "vl_hist_04"   "vl_score_10" 
 head(scr_funnel(res, only_selected = TRUE))
-#>        feature derived_from        type approved  exit_stage consensus_rank
-#>         <char>       <char>      <char>   <lgcl>      <char>          <int>
-#> 1: vl_score_01         <NA>     numeric     TRUE 07.approved              1
-#> 2: vl_score_02         <NA>     numeric     TRUE 07.approved              2
-#> 3: vl_score_04         <NA>     numeric     TRUE 07.approved              3
-#> 4:     ds_band         <NA> categorical     TRUE 07.approved              4
-#> 5:     vl_late         <NA>     numeric     TRUE 07.approved              5
-#> 6:   ds_region         <NA> categorical     TRUE 07.approved              6
+#>         feature derived_from        type approved  exit_stage consensus_rank
+#>          <char>       <char>      <char>   <lgcl>      <char>          <int>
+#> 1:  vl_score_01         <NA>     numeric     TRUE 07.approved              1
+#> 2: vl_redundant         <NA>     numeric     TRUE 07.approved              2
+#> 3:  vl_score_04         <NA>     numeric     TRUE 07.approved              3
+#> 4:      ds_band         <NA> categorical     TRUE 07.approved              4
+#> 5:      vl_late         <NA>     numeric     TRUE 07.approved              5
+#> 6:    ds_region         <NA> categorical     TRUE 07.approved              6
 #>    consensus_score votes n_bins   total_iv iv_holdout        ks         psi
 #>              <num> <int>  <int>      <num>      <num>     <num>       <num>
-#> 1:       1.0000000     3      7 0.34639015 0.28772640 0.1981484 0.006635574
-#> 2:       0.9090909     3      7 0.17206972 0.12336796 0.1564626 0.005346830
-#> 3:       0.8181818     3      7 0.12430307 0.11773607 0.1199427 0.003216554
-#> 4:       0.6967027     3      4 0.08054551 0.07804157 0.1100565 0.001317467
-#> 5:       0.6065946     3      7 0.07109472 0.06384879 0.1201400 0.104196466
-#> 6:       0.6057936     3      5 0.08464808 0.09714339 0.1141337 0.006365199
+#> 1:       1.0000000     3      7 0.39649591 0.28622340 0.2669136 0.002979283
+#> 2:       0.9090909     3      7 0.18021640 0.11464995 0.1603279 0.006635318
+#> 3:       0.8181818     3      7 0.12758455 0.13524382 0.1314365 0.003063543
+#> 4:       0.6964578     3      4 0.08054551 0.07804157 0.1100565 0.001317467
+#> 5:       0.6367218     3      7 0.07110010 0.06407538 0.1201400 0.102676704
+#> 6:       0.5759113     3      5 0.08464808 0.09714339 0.1141337 0.006365199
 #>    psi_flag_adjusted iv_suspect triage_reason screen_reason holdout_reason
 #>               <char>     <lgcl>        <char>        <char>         <char>
 #> 1:            stable      FALSE            OK            OK             OK

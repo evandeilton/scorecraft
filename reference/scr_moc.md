@@ -103,22 +103,22 @@ gr <- scr_moc(gr, "A", value = 0.002, reason = "missing unlikeliness-to-pay trig
 gr$moc
 #>       id category      method level grade      pd_be      value
 #>    <int>   <char>      <char> <num> <int>      <num>      <num>
-#> 1:     1        C ci_binomial  0.95     1 0.03382664 0.01367268
-#> 2:     1        C ci_binomial  0.95     2 0.12800000 0.02457568
-#> 3:     1        C ci_binomial  0.95     3 0.26567164 0.03969379
-#> 4:     1        C ci_binomial  0.95     4 0.36956522 0.08277496
-#> 5:     2        A      manual    NA     1 0.03382664 0.00200000
-#> 6:     2        A      manual    NA     2 0.12800000 0.00200000
-#> 7:     2        A      manual    NA     3 0.26567164 0.00200000
-#> 8:     2        A      manual    NA     4 0.36956522 0.00200000
+#> 1:     1        C ci_binomial  0.95     1 0.04320988 0.01517082
+#> 2:     1        C ci_binomial  0.95     2 0.12958963 0.02567343
+#> 3:     1        C ci_binomial  0.95     3 0.24057971 0.03785195
+#> 4:     1        C ci_binomial  0.95     4 0.36792453 0.07704388
+#> 5:     2        A      manual    NA     1 0.04320988 0.00200000
+#> 6:     2        A      manual    NA     2 0.12958963 0.00200000
+#> 7:     2        A      manual    NA     3 0.24057971 0.00200000
+#> 8:     2        A      manual    NA     4 0.36792453 0.00200000
 #>                                             reason active       date
 #>                                             <char> <lgcl>     <char>
-#> 1:  estimation error, ci_binomial at 95% one-sided   TRUE 2026-10-10
-#> 2:  estimation error, ci_binomial at 95% one-sided   TRUE 2026-10-10
-#> 3:  estimation error, ci_binomial at 95% one-sided   TRUE 2026-10-10
-#> 4:  estimation error, ci_binomial at 95% one-sided   TRUE 2026-10-10
-#> 5: missing unlikeliness-to-pay trigger before 2024   TRUE 2026-10-10
-#> 6: missing unlikeliness-to-pay trigger before 2024   TRUE 2026-10-10
-#> 7: missing unlikeliness-to-pay trigger before 2024   TRUE 2026-10-10
-#> 8: missing unlikeliness-to-pay trigger before 2024   TRUE 2026-10-10
+#> 1:  estimation error, ci_binomial at 95% one-sided   TRUE 2026-12-06
+#> 2:  estimation error, ci_binomial at 95% one-sided   TRUE 2026-12-06
+#> 3:  estimation error, ci_binomial at 95% one-sided   TRUE 2026-12-06
+#> 4:  estimation error, ci_binomial at 95% one-sided   TRUE 2026-12-06
+#> 5: missing unlikeliness-to-pay trigger before 2024   TRUE 2026-12-06
+#> 6: missing unlikeliness-to-pay trigger before 2024   TRUE 2026-12-06
+#> 7: missing unlikeliness-to-pay trigger before 2024   TRUE 2026-12-06
+#> 8: missing unlikeliness-to-pay trigger before 2024   TRUE 2026-12-06
 ```

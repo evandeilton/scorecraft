@@ -53,8 +53,8 @@ scr_classing_view(lab)
 #>   variable                     source    bins  IV train   IV hold     PSI verdict     shortlist
 #>   ds_region                    optimal      5    0.0846    0.0971  0.0064 ACCEPTABLE  yes
 #>   ds_band                      optimal      4    0.0805    0.0780  0.0013 ACCEPTABLE  yes
-#>   vl_score_01                  optimal      7    0.3464    0.2877  0.0066 ACCEPTABLE  yes
-#>   vl_score_02                  optimal      7    0.1721    0.1234  0.0053 ACCEPTABLE  yes
+#>   vl_score_01                  optimal      7    0.3965    0.2862  0.0030 ACCEPTABLE  yes
+#>   vl_score_02                  optimal      7    0.1748    0.1111  0.0079 ACCEPTABLE  yes
 #>   vl_score_05                  optimal      5    0.0363    0.0289  0.0024 ACCEPTABLE  yes
 #>   vl_score_10                  optimal      3    0.0282    0.0432  0.0024 ACCEPTABLE  yes
 #>   vl_hist_01                   optimal      3    0.0029    0.0158  0.0012 REVIEW      -

@@ -95,37 +95,37 @@ gr <- scr_moc(scr_grades(sc, n_grades = 6, min_defaults = 10), "C", method = "ci
 pd <- scr_pd(gr)
 pd
 #> <scr_pd> target "default" | bcb | retail_other | floor 0.05% | 4 grades | ttc
-#>   calibration: scorecard alignment | grades: geometric, PD source lra | HHI 0.303
+#>   calibration: scorecard alignment | grades: geometric, PD source lra | HHI 0.296
 #>   grade  score_lo  score_hi      n    pd_be   moc_a   moc_b   moc_c   pd_moc pd_final floor
-#>   1        562.85       Inf    473    3.38%     0.0     0.0   136.7    4.75%    4.75%      
-#>   2        535.61    562.85    500   12.80%     0.0     0.0   245.8   15.26%   15.26%      
-#>   3        503.12    535.61    335   26.57%     0.0     0.0   396.9   30.54%   30.54%      
-#>   4          -Inf    503.12     92   36.96%     0.0     0.0   827.7   45.23%   45.23%      
-#>   portfolio: PD_BE 14.500% | MoC 283.3 bp (A/B/C in bp) | PD_final 17.333% | 0.0% of obligors at the floor
+#>   1        565.01       Inf    486    4.32%     0.0     0.0   151.7    5.84%    5.84%      
+#>   2        536.40    565.01    463   12.96%     0.0     0.0   256.7   15.53%   15.53%      
+#>   3        502.03    536.40    345   24.06%     0.0     0.0   378.5   27.84%   27.84%      
+#>   4          -Inf    502.03    106   36.79%     0.0     0.0   770.4   44.50%   44.50%      
+#>   portfolio: PD_BE 14.500% | MoC 289.2 bp (A/B/C in bp) | PD_final 17.392% | 0.0% of obligors at the floor
 pd$table[, c("grade", "pd_be", "moc_c", "pd_final", "floor_applied")]
 #>    grade      pd_be      moc_c   pd_final floor_applied
 #>    <int>      <num>      <num>      <num>        <lgcl>
-#> 1:     1 0.03382664 0.01367268 0.04749932         FALSE
-#> 2:     2 0.12800000 0.02457568 0.15257568         FALSE
-#> 3:     3 0.26567164 0.03969379 0.30536544         FALSE
-#> 4:     4 0.36956522 0.08277496 0.45234018         FALSE
+#> 1:     1 0.04320988 0.01517082 0.05838069         FALSE
+#> 2:     2 0.12958963 0.02567343 0.15526306         FALSE
+#> 3:     3 0.24057971 0.03785195 0.27843166         FALSE
+#> 4:     4 0.36792453 0.07704388 0.44496841         FALSE
 head(predict(pd, score = c(480, 560, 640), type = "pd_final"))
-#> [1] 0.45234018 0.15257568 0.04749932
+#> [1] 0.44496841 0.15526306 0.05838069
 head(scr_apply(pd, head(scr_demo, 5)))
 #>       score score_points grade         pd     pd_be  pd_final
 #>       <num>        <num> <int>      <num>     <num>     <num>
-#> 1: 546.5330          546     2 0.11314626 0.1280000 0.1525757
-#> 2: 562.3290          562     2 0.06872463 0.1280000 0.1525757
-#> 3: 560.5217          559     2 0.07284358 0.1280000 0.1525757
-#> 4: 507.0636          507     3 0.33378976 0.2656716 0.3053654
-#> 5: 536.7619          536     2 0.15182491 0.1280000 0.1525757
+#> 1: 547.9025          549     2 0.10847038 0.1295896 0.1552631
+#> 2: 563.4982          563     2 0.06617619 0.1295896 0.1552631
+#> 3: 559.3652          560     2 0.07559713 0.1295896 0.1552631
+#> 4: 503.6397          503     3 0.36067653 0.2405797 0.2784317
+#> 5: 527.7110          528     3 0.19675841 0.2405797 0.2784317
 cat(tail(scr_sql(pd), 8), sep = "\n")
 #> )
 #> 
 #> -- Block 4: rating grade and final PD from the score cut points (4 grades, higher_is_safer)
 #> SELECT
 #>     s.*,
-#>     CASE WHEN score <= 503.11688107909112 THEN 4 WHEN score <= 535.6113744573629 THEN 3 WHEN score <= 562.8474695224495 THEN 2 ELSE 1 END AS grade,
-#>     CASE WHEN score <= 503.11688107909112 THEN 0.45234017577521279 WHEN score <= 535.6113744573629 THEN 0.3053654350250784 WHEN score <= 562.8474695224495 THEN 0.15257567651855442 ELSE 0.04749931808441589 END AS pd_final
+#>     CASE WHEN score <= 502.02773686228494 THEN 4 WHEN score <= 536.40262271618053 THEN 3 WHEN score <= 565.012610721408 THEN 2 ELSE 1 END AS grade,
+#>     CASE WHEN score <= 502.02773686228494 THEN 0.44496841142885324 WHEN score <= 536.40262271618053 THEN 0.27843166435348593 WHEN score <= 565.012610721408 THEN 0.15526306423246647 ELSE 0.058380693789931958 END AS pd_final
 #> FROM score_scr s;
 ```
