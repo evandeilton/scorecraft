@@ -59,6 +59,7 @@ cfg <- scr_config(verbose = FALSE, nthread = 1, use_ranger = FALSE,
 d <- scr_demo[, c("default", "ref_date", "ds_region", "ds_band", "vl_score_01",
                   "vl_score_02", "vl_score_05", "vl_score_10", "vl_hist_01")]
 res <- scr_select(d, "default", config = cfg, date_col = "ref_date")
+#> Warning: 1 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp.
 lab <- scr_coarse_classing(res)
 p <- scr_classing_propose(lab, "ds_region",
                           groups = list(edge = c("NORTH", "SOUTH"),
@@ -80,15 +81,15 @@ lab <- scr_classing_discard(lab, p2, reason = "no business rationale for this gr
 scr_decisions(lab)
 #>      seq                  at author  variable  action proposal_id
 #>    <int>              <POSc> <char>    <char>  <char>      <char>
-#> 1:     1 2026-12-06 00:15:53 runner ds_region  accept        P001
-#> 2:     2 2026-12-06 00:15:53 runner ds_region discard        P002
+#> 1:     1 2026-12-09 21:03:31 runner ds_region  accept        P001
+#> 2:     2 2026-12-09 21:03:31 runner ds_region discard        P002
 #>                                                                      instruction
 #>                                                                           <char>
 #> 1: groups = list(edge = c("NORTH", "SOUTH"), core = c("EAST", "WEST", "CENTRE"))
 #> 2:               groups = list(c("NORTH", "SOUTH", "EAST"), c("WEST", "CENTRE"))
 #>    n_bins_before n_bins_after iv_train_before iv_train_after iv_holdout_before
 #>            <int>        <int>           <num>          <num>             <num>
-#> 1:             5            2      0.08464808     0.07392963        0.09714339
+#> 1:             5            2      0.08497314     0.07392963        0.09714339
 #> 2:            NA            2              NA     0.01564687                NA
 #>    iv_holdout_after    psi_after verdict
 #>               <num>        <num>  <char>

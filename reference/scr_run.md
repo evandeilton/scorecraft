@@ -104,12 +104,14 @@ cfg <- scr_config(verbose = FALSE, nthread = 1, use_ranger = FALSE,
                   xgb_rounds = 60, n_boot = 20)
 rs <- scr_run(con, "dtm", targets = c("default", "churn"), config = cfg,
               drop = c("id", "ref_date", "default", "churn"))
+#> Warning: 8 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp, vl_partial_02__sp, vl_late__sp, vl_hist_05__sp.
+#> Warning: 5 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp.
 rs
 #> <scr_runset> 2 target(s): 2 succeeded, 0 failed
 #> 
 #>   target           rows approved      AUC       KS
-#>   default         4,200       13   0.7504   0.3881
-#>   churn           4,200        8   0.7136   0.3287
+#>   default         4,200       13   0.7505   0.3862
+#>   churn           4,200        8   0.7136   0.3266
 scr_compare(rs)
 #>     target  rows train holdout event_rate candidates triage screening
 #>     <char> <int> <int>   <int>      <num>      <int>  <int>     <int>
@@ -117,11 +119,11 @@ scr_compare(rs)
 #> 2:   churn  4200  2939    1261     0.2906         37     35        13
 #>    holdout_ok  pool approved max_iv_approved n_iv_suspect best_model    auc
 #>         <int> <int>    <int>           <num>        <int>     <char>  <num>
-#> 1:         17    13       13           0.342            0     glmnet 0.7504
-#> 2:         10     8        8           0.371            0     glmnet 0.7136
+#> 1:         17    13       13           0.335            0     glmnet 0.7505
+#> 2:         10     8        8           0.368            0     glmnet 0.7136
 #>    auc_lo auc_hi     ks seconds             relaxation
 #>     <num>  <num>  <num>   <num>                 <char>
-#> 1: 0.7191 0.7803 0.3881       1                   none
-#> 2: 0.6843 0.7350 0.3287       1 min_votes reduced to 1
+#> 1: 0.7190 0.7806 0.3862       1                   none
+#> 2: 0.6843 0.7350 0.3266       0 min_votes reduced to 1
 DBI::dbDisconnect(con)
 ```

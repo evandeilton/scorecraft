@@ -391,36 +391,37 @@ cfg <- scr_config(verbose = FALSE, nthread = 1, use_ranger = FALSE,
                   use_lightgbm = FALSE, xgb_rounds = 40, n_boot = 20)
 res <- scr_select(scr_demo, "default", config = cfg, drop = c("id", "churn"),
                   date_col = "ref_date")
+#> Warning: 7 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.
 sc <- scr_scorecard(res)
 tr <- scr_tiers(sc, n_tiers = 5)
 tr
 #> <scr_study_tiers> target "default" | measure risk | higher_is_safer
 #>   optimal (deviance) | 5 tiers requested, 5 achieved | fitted on 'train'
-#>   cuts: 507.5813, 529.7159, 554.7777, 570.7850
+#>   cuts: 507.2209, 529.6652, 547.8369, 567.4784
 #>   sample             n    events     rate     IV     PSI  tiers  monotone  distinct
-#>   train          2,800       399   14.25%  1.281       -      5       yes       yes
-#>   holdout        1,400       203   14.50%  0.749  0.0012      5       yes        no
+#>   train          2,800       399   14.25%  1.260       -      5       yes       yes
+#>   holdout        1,400       203   14.50%  0.684  0.0033      5       yes        no
 #> 
 #> Tiers on 'holdout' (event-richest first)
 #>   tier label              score                        pct     rate [95% CI]               p_adj
-#>      5 01.very high       [-Inf, 507.5813)            9.8%   35.04% [27.43%, 43.27%]       0.053
-#>      4 02.high            [507.5813, 529.7159)       16.4%   25.33% [20.03%, 31.25%]       0.016
-#>      3 03.medium          [529.7159, 554.7777)       28.2%   16.46% [13.05%, 20.35%]       0.003
-#>      2 04.low             [554.7777, 570.785)        16.1%    7.52% [4.62%, 11.51%]        0.053
-#>      1 05.very low        [570.785, Inf)             29.5%    3.63% [2.14%, 5.77%]             -
+#>      5 01.very high       [-Inf, 507.2209)            9.7%   35.29% [27.64%, 43.57%]       0.048
+#>      4 02.high            [507.2209, 529.6652)       16.6%   25.00% [19.76%, 30.86%]       0.024
+#>      3 03.medium          [529.6652, 547.8369)       18.5%   15.83% [11.77%, 20.64%]       0.102
+#>      2 04.low             [547.8369, 567.4784)       22.9%   11.84% [8.65%, 15.71%]        0.000
+#>      1 05.very low        [567.4784, Inf)            32.3%    3.98% [2.46%, 6.09%]             -
 tr$table[sample == "holdout", .(tier, label, score_lo, score_hi, pct, rate)]
 #>     tier     label score_lo score_hi        pct       rate
 #>    <int>    <char>    <num>    <num>      <num>      <num>
-#> 1:     5 very high     -Inf 507.5813 0.09785714 0.35036496
-#> 2:     4      high 507.5813 529.7159 0.16357143 0.25327511
-#> 3:     3    medium 529.7159 554.7777 0.28214286 0.16455696
-#> 4:     2       low 554.7777 570.7850 0.16142857 0.07522124
-#> 5:     1  very low 570.7850      Inf 0.29500000 0.03631961
+#> 1:     5 very high     -Inf 507.2209 0.09714286 0.35294118
+#> 2:     4      high 507.2209 529.6652 0.16571429 0.25000000
+#> 3:     3    medium 529.6652 547.8369 0.18500000 0.15830116
+#> 4:     2       low 547.8369 567.4784 0.22928571 0.11838006
+#> 5:     1  very low 567.4784      Inf 0.32285714 0.03982301
 
 # policy cuts on round numbers, and the tiers assigned to new scores
 tr10 <- scr_tiers(sc, n_tiers = 3, round_to = 10)
 tr10$cuts
-#> [1] 520 550
+#> [1] 510 550
 head(scr_apply(tr10, c(480, 530, 600)))
 #>    score  tier tier_label
 #>    <num> <int>     <char>
@@ -432,10 +433,10 @@ head(scr_apply(tr10, c(480, 530, 600)))
 scr_tiers(sc, method = "anchored", anchors = c(0.08, "overall", 0.25))$summary
 #>     sample     n events   rate n_tiers monotone all_distinct        iv
 #>     <char> <num>  <num>  <num>   <int>   <lgcl>       <lgcl>     <num>
-#> 1:   train  2800    399 0.1425       4     TRUE         TRUE 1.1523291
-#> 2: holdout  1400    203 0.1450       4     TRUE        FALSE 0.7182952
+#> 1:   train  2800    399 0.1425       4     TRUE         TRUE 1.1327959
+#> 2: holdout  1400    203 0.1450       4     TRUE        FALSE 0.6768659
 #>            psi
 #>          <num>
 #> 1:          NA
-#> 2: 0.006383286
+#> 2: 0.004264501
 ```

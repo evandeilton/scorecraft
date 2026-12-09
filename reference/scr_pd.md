@@ -90,42 +90,43 @@ cfg <- scr_config(verbose = FALSE, nthread = 1, use_ranger = FALSE,
                   use_lightgbm = FALSE, xgb_rounds = 40, n_boot = 10)
 res <- scr_select(scr_demo, "default", config = cfg, drop = c("id", "churn"),
                   date_col = "ref_date")
+#> Warning: 7 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.
 sc <- scr_scorecard(res)
 gr <- scr_moc(scr_grades(sc, n_grades = 6, min_defaults = 10), "C", method = "ci_binomial")
 pd <- scr_pd(gr)
 pd
 #> <scr_pd> target "default" | bcb | retail_other | floor 0.05% | 4 grades | ttc
-#>   calibration: scorecard alignment | grades: geometric, PD source lra | HHI 0.296
+#>   calibration: scorecard alignment | grades: geometric, PD source lra | HHI 0.298
 #>   grade  score_lo  score_hi      n    pd_be   moc_a   moc_b   moc_c   pd_moc pd_final floor
-#>   1        565.01       Inf    486    4.32%     0.0     0.0   151.7    5.84%    5.84%      
-#>   2        536.40    565.01    463   12.96%     0.0     0.0   256.7   15.53%   15.53%      
-#>   3        502.03    536.40    345   24.06%     0.0     0.0   378.5   27.84%   27.84%      
-#>   4          -Inf    502.03    106   36.79%     0.0     0.0   770.4   44.50%   44.50%      
-#>   portfolio: PD_BE 14.500% | MoC 289.2 bp (A/B/C in bp) | PD_final 17.392% | 0.0% of obligors at the floor
+#>   1        564.93       Inf    492    4.07%     0.0     0.0   146.4    5.53%    5.53%      
+#>   2        536.24    564.93    464   13.36%     0.0     0.0   259.8   15.96%   15.96%      
+#>   3        501.71    536.24    341   24.34%     0.0     0.0   382.2   28.16%   28.16%      
+#>   4          -Inf    501.71    103   36.89%     0.0     0.0   782.0   44.71%   44.71%      
+#>   portfolio: PD_BE 14.500% | MoC 288.2 bp (A/B/C in bp) | PD_final 17.382% | 0.0% of obligors at the floor
 pd$table[, c("grade", "pd_be", "moc_c", "pd_final", "floor_applied")]
-#>    grade      pd_be      moc_c   pd_final floor_applied
-#>    <int>      <num>      <num>      <num>        <lgcl>
-#> 1:     1 0.04320988 0.01517082 0.05838069         FALSE
-#> 2:     2 0.12958963 0.02567343 0.15526306         FALSE
-#> 3:     3 0.24057971 0.03785195 0.27843166         FALSE
-#> 4:     4 0.36792453 0.07704388 0.44496841         FALSE
+#>    grade      pd_be      moc_c  pd_final floor_applied
+#>    <int>      <num>      <num>     <num>        <lgcl>
+#> 1:     1 0.04065041 0.01464420 0.0552946         FALSE
+#> 2:     2 0.13362069 0.02598120 0.1596019         FALSE
+#> 3:     3 0.24340176 0.03822474 0.2816265         FALSE
+#> 4:     4 0.36893204 0.07820237 0.4471344         FALSE
 head(predict(pd, score = c(480, 560, 640), type = "pd_final"))
-#> [1] 0.44496841 0.15526306 0.05838069
+#> [1] 0.4471344 0.1596019 0.0552946
 head(scr_apply(pd, head(scr_demo, 5)))
 #>       score score_points grade         pd     pd_be  pd_final
 #>       <num>        <num> <int>      <num>     <num>     <num>
-#> 1: 547.9025          549     2 0.10847038 0.1295896 0.1552631
-#> 2: 563.4982          563     2 0.06617619 0.1295896 0.1552631
-#> 3: 559.3652          560     2 0.07559713 0.1295896 0.1552631
-#> 4: 503.6397          503     3 0.36067653 0.2405797 0.2784317
-#> 5: 527.7110          528     3 0.19675841 0.2405797 0.2784317
+#> 1: 547.0411          548     2 0.11139143 0.1336207 0.1596019
+#> 2: 564.0232          564     2 0.06506060 0.1336207 0.1596019
+#> 3: 559.6272          560     2 0.07496504 0.1336207 0.1596019
+#> 4: 503.9151          503     3 0.35847812 0.2434018 0.2816265
+#> 5: 528.0718          528     3 0.19479017 0.2434018 0.2816265
 cat(tail(scr_sql(pd), 8), sep = "\n")
 #> )
 #> 
 #> -- Block 4: rating grade and final PD from the score cut points (4 grades, higher_is_safer)
 #> SELECT
 #>     s.*,
-#>     CASE WHEN score <= 502.02773686228494 THEN 4 WHEN score <= 536.40262271618053 THEN 3 WHEN score <= 565.012610721408 THEN 2 ELSE 1 END AS grade,
-#>     CASE WHEN score <= 502.02773686228494 THEN 0.44496841142885324 WHEN score <= 536.40262271618053 THEN 0.27843166435348593 WHEN score <= 565.012610721408 THEN 0.15526306423246647 ELSE 0.058380693789931958 END AS pd_final
+#>     CASE WHEN score <= 501.71486703524516 THEN 4 WHEN score <= 536.239821345177 THEN 3 WHEN score <= 564.92726870519925 THEN 2 ELSE 1 END AS grade,
+#>     CASE WHEN score <= 501.71486703524516 THEN 0.44713440548265204 WHEN score <= 536.239821345177 THEN 0.28162650370252373 WHEN score <= 564.92726870519925 THEN 0.15960188673499809 ELSE 0.055294604759352231 END AS pd_final
 #> FROM score_scr s;
 ```

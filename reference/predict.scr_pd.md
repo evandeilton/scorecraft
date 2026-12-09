@@ -67,10 +67,11 @@ cfg <- scr_config(verbose = FALSE, nthread = 1, use_ranger = FALSE,
 d <- scr_demo[, c("default", "ref_date", "ds_region", "ds_band", "vl_score_01",
                   "vl_score_02", "vl_score_05", "vl_score_10", "vl_hist_01")]
 res <- scr_select(d, "default", config = cfg, date_col = "ref_date")
+#> Warning: 1 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp.
 sc <- scr_scorecard(res)
 pd <- scr_pd(scr_grades(sc, n_grades = 6, min_defaults = 10))
 predict(pd, score = c(480, 560, 640), type = "pd_final")
-#> [1] 0.3176471 0.1239837 0.0501139
+#> [1] 0.32142857 0.12711864 0.05496829
 head(predict(pd, newdata = scr_demo[1:10, ], type = "grade"))
 #> [1] 4 1 1 4 3 1
 ```

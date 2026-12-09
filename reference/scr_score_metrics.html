@@ -94,17 +94,18 @@ its own direction.</p>
 <span class="r-in"><span>                  xgb_rounds <span class="op">=</span> <span class="fl">60</span>, n_boot <span class="op">=</span> <span class="fl">20</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="scr_select.html">scr_select</a></span><span class="op">(</span><span class="va">scr_demo</span>, <span class="st">"default"</span>, config <span class="op">=</span> <span class="va">cfg</span>, drop <span class="op">=</span> <span class="st">"id"</span>,</span></span>
 <span class="r-in"><span>                  date_col <span class="op">=</span> <span class="st">"ref_date"</span><span class="op">)</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>7 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.</span>
 <span class="r-in"><span><span class="va">sc</span> <span class="op">&lt;-</span> <span class="fu"><a href="scr_scorecard.html">scr_scorecard</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">scr_score_metrics</span><span class="op">(</span><span class="va">sc</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Index: &lt;sample&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     sample       direction     n events       auc    auc_lo    auc_hi        ks</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;char&gt;          &lt;char&gt; &lt;int&gt;  &lt;int&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:   train higher_is_safer  2800    399 0.7935697 0.7805241 0.8151222 0.4456476</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2: holdout higher_is_safer  1400    203 0.7320065 0.6986775 0.7704350 0.3553136</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:   train higher_is_safer  2800    399 0.7934946 0.7804642 0.8149768 0.4497395</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: holdout higher_is_safer  1400    203 0.7322699 0.6984546 0.7706939 0.3554864</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        ks_lo     ks_hi      gini   gini_lo   gini_hi n_boot level</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        &lt;num&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;  &lt;int&gt; &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 0.4302473 0.4953561 0.5871394 0.5610483 0.6302445     20  0.95</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 0.3340766 0.4408658 0.4640131 0.3973550 0.5408700     20  0.95</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 0.4304692 0.4985434 0.5869891 0.5609285 0.6299536     20  0.95</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 0.3326772 0.4394326 0.4645398 0.3969091 0.5413877     20  0.95</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

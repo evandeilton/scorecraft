@@ -129,28 +129,29 @@ cfg <- scr_config(verbose = FALSE, nthread = 1, use_ranger = FALSE,
                   use_lightgbm = FALSE, xgb_rounds = 40, n_boot = 10)
 res <- scr_select(scr_demo, "default", config = cfg, drop = c("id", "churn"),
                   date_col = "ref_date")
+#> Warning: 7 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.
 sc <- scr_scorecard(res)
 cal <- scr_calibrate(sc, target = 0.06)
 gr <- scr_grades(sc, cal, n_grades = 7, min_defaults = 10)
 gr
 #> <scr_grades> target "default" | 5 grades (geometric) on holdout | PD source: lra (sample default rate; pass `dr` for the series) | higher_is_safer
-#>   concentration: HHI 0.246 | CV 0.481 | HI 0.129 | repairs 2 | calibrated to CT 6.000%
+#>   concentration: HHI 0.247 | CV 0.484 | HI 0.131 | repairs 2 | calibrated to CT 6.000%
 #>   grade label    score_lo  score_hi      n  share   def       dr  pd_mean    pd_be
-#>   1     1+2+3      571.25       Inf    402  28.7%    15    3.73%    0.99%    3.73%
-#>   2     4          546.87    571.25    384  27.4%    41   10.68%    2.99%   10.68%
-#>   3     5          521.54    546.87    369  26.4%    66   17.89%    6.51%   17.89%
-#>   4     6          493.68    521.54    183  13.1%    60   32.79%   14.19%   32.79%
-#>   5     7            -Inf    493.68     62   4.4%    21   33.87%   29.98%   33.87%
-#>   repair (min_counts): 1 -> 2 | n 51, defaults 3 (minimum 30 / 10)
-#>   repair (min_counts): 1+2 -> 3 | n 167, defaults 5 (minimum 30 / 10)
+#>   1     1+2+3      571.11       Inf    410  29.3%    15    3.66%    0.99%    3.66%
+#>   2     4          546.65    571.11    380  27.1%    43   11.32%    2.99%   11.32%
+#>   3     5          521.22    546.65    367  26.2%    65   17.71%    6.53%   17.71%
+#>   4     6          493.24    521.22    181  12.9%    59   32.60%   14.29%   32.60%
+#>   5     7            -Inf    493.24     62   4.4%    21   33.87%   30.24%   33.87%
+#>   repair (min_counts): 1 -> 2 | n 46, defaults 2 (minimum 30 / 10)
+#>   repair (min_counts): 1+2 -> 3 | n 170, defaults 5 (minimum 30 / 10)
 gr$table[, c("grade", "score_lo", "score_hi", "n", "dr", "pd_be")]
 #>    grade score_lo score_hi     n         dr      pd_be
 #>    <int>    <num>    <num> <int>      <num>      <num>
-#> 1:     1 571.2480      Inf   402 0.03731343 0.03731343
-#> 2:     2 546.8731 571.2480   384 0.10677083 0.10677083
-#> 3:     3 521.5358 546.8731   369 0.17886179 0.17886179
-#> 4:     4 493.6784 521.5358   183 0.32786885 0.32786885
-#> 5:     5     -Inf 493.6784    62 0.33870968 0.33870968
+#> 1:     1 571.1100      Inf   410 0.03658537 0.03658537
+#> 2:     2 546.6514 571.1100   380 0.11315789 0.11315789
+#> 3:     3 521.2219 546.6514   367 0.17711172 0.17711172
+#> 4:     4 493.2400 521.2219   181 0.32596685 0.32596685
+#> 5:     5     -Inf 493.2400    62 0.33870968 0.33870968
 # grade a cohort panel with the score cut points (the panel score is a
 # different scale; the demo only shows the mechanics)
 head(predict(gr, score = scr_demo_panel$score))

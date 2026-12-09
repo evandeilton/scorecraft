@@ -71,9 +71,10 @@ cfg <- scr_config(verbose = FALSE, nthread = 1)
 sp <- scr_split(scr_demo, "default", date_col = "ref_date", drop = "id")
 #>   OOT: 4 period(s) in train, 2 in hold-out (hold-out starts at 2026-05-01, 33.3% of rows)
 bn <- scr_bin(scr_triage(sp, cfg), cfg)
+#> Warning: 7 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.
 bn
-#> <scr_bins> 37 binned | screening 20 | hold-out 16 | pruning 12 | pool 12
-#>   screening: IV_BELOW_MIN               12
+#> <scr_bins> 37 binned | screening 19 | hold-out 16 | pruning 12 | pool 12
+#>   screening: IV_BELOW_MIN               13
 #>   screening: IV_BELOW_MIN;NOT_MONOTONIC 4
 #>   screening: NOT_MONOTONIC              1
 head(bn$holdout)

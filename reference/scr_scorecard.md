@@ -141,47 +141,48 @@ cfg <- scr_config(verbose = FALSE, nthread = 1, use_ranger = FALSE,
                   xgb_rounds = 60, n_boot = 20)
 res <- scr_select(scr_demo, "default", config = cfg, drop = "id",
                   date_col = "ref_date")
+#> Warning: 7 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.
 sc <- scr_scorecard(res)
 sc
 #> <scr_scorecard> target "default" | 12 variables | higher_is_safer
 #>   scale: 600 points at odds 50:1 (safe:event), PDO 20 | alignment regression
-#>   score = 489.3836 + -27.4328 * logit | base_points = 539
-#>   train    n 2,800   AUC 0.7936 [0.7805, 0.8151]  KS 0.4456  Gini 0.5871
-#>   holdout  n 1,400   AUC 0.7320 [0.6987, 0.7704]  KS 0.3553  Gini 0.4640
-#>   score PSI (hold-out): 0.0191 - fixed: stable | adjusted (0.0181): shift
+#>   score = 489.0074 + -27.6025 * logit | base_points = 539
+#>   train    n 2,800   AUC 0.7935 [0.7805, 0.8150]  KS 0.4497  Gini 0.5870
+#>   holdout  n 1,400   AUC 0.7323 [0.6985, 0.7707]  KS 0.3555  Gini 0.4645
+#>   score PSI (hold-out): 0.0190 - fixed: stable | adjusted (0.0181): shift
 #> 
 #> Points (first rows)
-#>   vl_score_01                  (-Inf;33.360000]             -2.063      65
-#>   vl_score_01                  (33.360000;48.060000]        -0.620      19
-#>   vl_score_01                  (48.060000;53.880000]        -0.430      13
-#>   vl_score_01                  (53.880000;57.400000]         0.152      -5
-#>   vl_score_01                  (57.400000;59.750000]         0.314     -10
-#>   vl_score_01                  (59.750000;63.940000]         0.373     -12
-#>   vl_score_01                  (63.940000;+Inf]              0.796     -25
-#>   vl_redundant                 (-Inf;42.780000]             -0.828      23
+#>   vl_score_01                  (-Inf;33.36]                 -1.919      61
+#>   vl_score_01                  (33.36;48.06]                -0.621      20
+#>   vl_score_01                  (48.06;53.88]                -0.429      14
+#>   vl_score_01                  (53.88;57.4]                  0.152      -5
+#>   vl_score_01                  (57.4;59.75]                  0.317     -10
+#>   vl_score_01                  (59.75;63.94]                 0.373     -12
+#>   vl_score_01                  (63.94;+Inf]                  0.791     -25
+#>   vl_redundant                 (-Inf;42.78]                 -0.819      23
 #>   ... (+56 rows)
 head(sc$points[, c("variable", "bin", "woe", "points")])
-#>       variable                   bin        woe points
-#>         <char>                <char>      <num>  <num>
-#> 1: vl_score_01      (-Inf;33.360000] -2.0625356     65
-#> 2: vl_score_01 (33.360000;48.060000] -0.6204465     19
-#> 3: vl_score_01 (48.060000;53.880000] -0.4304742     13
-#> 4: vl_score_01 (53.880000;57.400000]  0.1518430     -5
-#> 5: vl_score_01 (57.400000;59.750000]  0.3142715    -10
-#> 6: vl_score_01 (59.750000;63.940000]  0.3732935    -12
+#>       variable           bin        woe points
+#>         <char>        <char>      <num>  <num>
+#> 1: vl_score_01  (-Inf;33.36] -1.9191769     61
+#> 2: vl_score_01 (33.36;48.06] -0.6210543     20
+#> 3: vl_score_01 (48.06;53.88] -0.4290538     14
+#> 4: vl_score_01  (53.88;57.4]  0.1521326     -5
+#> 5: vl_score_01  (57.4;59.75]  0.3170771    -10
+#> 6: vl_score_01 (59.75;63.94]  0.3727526    -12
 sc$metrics
 #> Index: <sample>
 #>     sample       direction     n events       auc    auc_lo    auc_hi        ks
 #>     <char>          <char> <int>  <int>     <num>     <num>     <num>     <num>
-#> 1:   train higher_is_safer  2800    399 0.7935697 0.7805241 0.8151222 0.4456476
-#> 2: holdout higher_is_safer  1400    203 0.7320065 0.6986775 0.7704350 0.3553136
+#> 1:   train higher_is_safer  2800    399 0.7934946 0.7804642 0.8149768 0.4497395
+#> 2: holdout higher_is_safer  1400    203 0.7322699 0.6984546 0.7706939 0.3554864
 #>        ks_lo     ks_hi      gini   gini_lo   gini_hi n_boot level
 #>        <num>     <num>     <num>     <num>     <num>  <int> <num>
-#> 1: 0.4302473 0.4953561 0.5871394 0.5610483 0.6302445     20  0.95
-#> 2: 0.3340766 0.4408658 0.4640131 0.3973550 0.5408700     20  0.95
+#> 1: 0.4304692 0.4985434 0.5869891 0.5609285 0.6299536     20  0.95
+#> 2: 0.3326772 0.4394326 0.4645398 0.3969091 0.5413877     20  0.95
 sc$alignment
 #> <scr_align> 600 points at odds 50:1 (safe:event), PDO 20 | higher_is_safer
 #>   factor = 28.853901 | offset = 487.122876
-#>   calibration: ln(odds) = 0.078349 + -0.950748 * raw  (adj. R2 = 0.9751, 10 bands)
-#>   score = 489.383560 + -27.432782 * raw
+#>   calibration: ln(odds) = 0.065313 + -0.956631 * raw  (adj. R2 = 0.9858, 10 bands)
+#>   score = 489.007401 + -27.602523 * raw
 ```

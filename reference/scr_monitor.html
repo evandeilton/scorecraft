@@ -143,39 +143,40 @@ and <code>plan</code> (the contract actually used).</p>
 <span class="r-in"><span>                  xgb_rounds <span class="op">=</span> <span class="fl">60</span>, n_boot <span class="op">=</span> <span class="fl">20</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="scr_select.html">scr_select</a></span><span class="op">(</span><span class="va">scr_demo</span>, <span class="st">"default"</span>, config <span class="op">=</span> <span class="va">cfg</span>, drop <span class="op">=</span> <span class="st">"id"</span>,</span></span>
 <span class="r-in"><span>                  date_col <span class="op">=</span> <span class="st">"ref_date"</span><span class="op">)</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>7 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.</span>
 <span class="r-in"><span><span class="va">sc</span> <span class="op">&lt;-</span> <span class="fu"><a href="scr_scorecard.html">scr_scorecard</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">mo</span> <span class="op">&lt;-</span> <span class="fu">scr_monitor</span><span class="op">(</span><span class="va">sc</span>, <span class="va">scr_demo</span>, date_col <span class="op">=</span> <span class="st">"ref_date"</span>, target <span class="op">=</span> <span class="st">"default"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">mo</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;scr_monitor&gt; target "default" | 6 period(s) | plan: PSI 0.1/0.25, CSI 0.1/0.25, alpha 0.05, min events 100</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   period              n      score      PSI fixed      critical adj.    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   2026-01-01        700      551.1   0.0070 stable       0.0302 stable  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   2026-02-01        700      552.3   0.0106 stable       0.0302 stable  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   2026-03-01        700      551.7   0.0073 stable       0.0302 stable  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   2026-04-01        700      552.6   0.0118 stable       0.0302 stable  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   2026-05-01        700      552.0   0.0269 stable       0.0302 stable  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   2026-06-01        700      553.3   0.0188 stable       0.0302 stable  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   2026-01-01        700      550.9   0.0072 stable       0.0302 stable  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   2026-02-01        700      552.2   0.0112 stable       0.0302 stable  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   2026-03-01        700      551.6   0.0061 stable       0.0302 stable  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   2026-04-01        700      552.5   0.0113 stable       0.0302 stable  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   2026-05-01        700      551.9   0.0305 stable       0.0302 shift   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   2026-06-01        700      553.3   0.0159 stable       0.0302 stable  </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   largest points shifts (variable @ period):</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     vl_late                      2026-06-01   CSI 0.4188  shift +1.93 pts</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     vl_score_01                  2026-06-01   CSI 0.0125  shift -1.27 pts</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     vl_score_04                  2026-02-01   CSI 0.0181  shift +0.89 pts</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     vl_score_01                  2026-02-01   CSI 0.0055  shift -0.87 pts</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     vl_score_01                  2026-04-01   CSI 0.0035  shift +0.83 pts</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     vl_late                      2026-06-01   CSI 0.4188  shift +1.86 pts</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     vl_score_01                  2026-06-01   CSI 0.0125  shift -1.25 pts</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     vl_score_04                  2026-02-01   CSI 0.0181  shift +0.90 pts</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     vl_score_01                  2026-04-01   CSI 0.0035  shift +0.86 pts</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     vl_score_01                  2026-02-01   CSI 0.0055  shift -0.83 pts</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   performance by vintage:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     2026-01-01   n 700     event  14.14%  AUC 0.8156 [0.7889, 0.8580]  KS 0.4926  (insufficient events)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     2026-02-01   n 700     event  14.57%  AUC 0.8037 [0.7680, 0.8413]  KS 0.4838</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     2026-03-01   n 700     event  13.71%  AUC 0.7700 [0.7192, 0.8004]  KS 0.4348  (insufficient events)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     2026-04-01   n 700     event  14.57%  AUC 0.7850 [0.7368, 0.8244]  KS 0.4586</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     2026-05-01   n 700     event  14.00%  AUC 0.7385 [0.6992, 0.7831]  KS 0.3688  (insufficient events)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     2026-06-01   n 700     event  15.00%  AUC 0.7262 [0.6851, 0.7514]  KS 0.3658</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     2026-01-01   n 700     event  14.14%  AUC 0.8159 [0.7890, 0.8584]  KS 0.4943  (insufficient events)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     2026-02-01   n 700     event  14.57%  AUC 0.8042 [0.7678, 0.8417]  KS 0.4872</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     2026-03-01   n 700     event  13.71%  AUC 0.7695 [0.7182, 0.7995]  KS 0.4365  (insufficient events)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     2026-04-01   n 700     event  14.57%  AUC 0.7845 [0.7362, 0.8244]  KS 0.4553</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     2026-05-01   n 700     event  14.00%  AUC 0.7388 [0.6995, 0.7829]  KS 0.3657  (insufficient events)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     2026-06-01   n 700     event  15.00%  AUC 0.7266 [0.6856, 0.7513]  KS 0.3681</span>
 <span class="r-in"><span><span class="va">mo</span><span class="op">$</span><span class="va">psi</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        period     n mean_score         psi flag_fixed   critical flag_adjusted</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        &lt;char&gt; &lt;int&gt;      &lt;num&gt;       &lt;num&gt;     &lt;char&gt;      &lt;num&gt;        &lt;char&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 2026-01-01   700   551.0748 0.007024382     stable 0.03021246        stable</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 2026-02-01   700   552.2666 0.010559959     stable 0.03021246        stable</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3: 2026-03-01   700   551.7210 0.007257199     stable 0.03021246        stable</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4: 2026-04-01   700   552.6159 0.011845490     stable 0.03021246        stable</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5: 2026-05-01   700   552.0472 0.026920489     stable 0.03021246        stable</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6: 2026-06-01   700   553.2612 0.018801544     stable 0.03021246        stable</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 2026-01-01   700   550.9452 0.007169516     stable 0.03021246        stable</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 2026-02-01   700   552.2015 0.011215217     stable 0.03021246        stable</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3: 2026-03-01   700   551.5666 0.006051188     stable 0.03021246        stable</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4: 2026-04-01   700   552.5149 0.011326868     stable 0.03021246        stable</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5: 2026-05-01   700   551.9383 0.030527429     stable 0.03021246         shift</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6: 2026-06-01   700   553.2533 0.015877222     stable 0.03021246        stable</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">mo</span><span class="op">$</span><span class="va">csi</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        period     variable     n         csi flag_fixed   critical</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        &lt;char&gt;       &lt;char&gt; &lt;int&gt;       &lt;num&gt;     &lt;char&gt;      &lt;num&gt;</span>
@@ -187,11 +188,11 @@ and <code>plan</code> (the contract actually used).</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 6: 2026-01-01    ds_region   700 0.005328940     stable 0.01694237</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    flag_adjusted points_shift</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>           &lt;char&gt;        &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:        stable  -0.10250000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:        stable  -0.09535714</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2:        stable  -0.25928571</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3:        stable  -0.17500000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3:        stable  -0.18142857</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 4:        stable   0.12678571</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5:        stable   0.51071429</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5:        stable   0.51714286</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 6:        stable  -0.06857143</span>
 </code></pre></div>
     </div>

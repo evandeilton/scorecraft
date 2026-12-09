@@ -176,33 +176,34 @@ cfg <- scr_config(verbose = FALSE, nthread = 1, use_ranger = FALSE,
                   xgb_rounds = 60, n_boot = 20)
 res <- scr_select(scr_demo, "default", config = cfg, drop = "id",
                   date_col = "ref_date")
+#> Warning: 7 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.
 sc <- scr_scorecard(res)
 scr_strategy(sc, revenue_good = 1080, loss_bad = 4500)
 #> <scr_strategy> target "default" | objective risk | rule breakeven | sample holdout
 #>   break-even event rate: 19.35% (revenue 1080, loss 4500)
 #>   band                       vol%    event log_odds decision     EP/acct       profit
-#>   (595, Inf]                12.0%    2.98%   -1.710 approve       913.93       153540
-#>   (580,595]                  8.6%    2.48%   -1.898 approve       941.65       113940
-#>   (571,580]                  8.9%    5.65%   -1.042 approve       765.00        94860
-#>   (561,571]                  9.1%    7.09%   -0.799 approve       684.57        86940
-#>   (551,561]                 11.6%   12.96%   -0.130 approve       356.67        57780
-#>   (543,551]                 11.1%   15.38%    0.070 approve       221.54        34560
-#>   (533,543]                  9.0%   15.87%    0.107 approve       194.29        24480
-#>   (522,533]                 11.7%   18.90%    0.318 approve        25.24         4140
-#>   (508,522]                  8.1%   29.82%    0.919 decline      -584.21       -66600
-#>   [-Inf,508]                 9.9%   35.51%    1.178 decline      -901.30      -124380
-#>   event and non-event distributions cross at score 551.5 (KS 0.327)
+#>   (595, Inf]                12.3%    2.91%   -1.734 approve       917.79       157860
+#>   (580,595]                  8.7%    3.28%   -1.610 approve       897.05       109440
+#>   (571,580]                  8.3%    5.17%   -1.134 approve       791.38        91800
+#>   (561,571]                  9.4%    6.87%   -0.832 approve       696.64        91260
+#>   (552,561]                 11.6%   12.96%   -0.130 approve       356.67        57780
+#>   (543,552]                 11.0%   16.23%    0.133 approve       174.16        26820
+#>   (533,543]                  9.0%   15.08%    0.046 approve       238.57        30060
+#>   (522,533]                 11.5%   19.25%    0.341 approve         5.59          900
+#>   (507,522]                  8.5%   29.41%    0.899 decline      -561.18       -66780
+#>   [-Inf,507]                 9.8%   35.04%    1.157 decline      -875.04      -119880
+#>   event and non-event distributions cross at score 551.6 (KS 0.328)
 # approve down to where the event and non-event distributions cross
 st <- scr_strategy(sc, rule = "crossing")
 st$crossing
 #> $cut
-#> [1] 551.4655
+#> [1] 551.5785
 #> 
 #> $ks
-#> [1] 0.3271973
+#> [1] 0.3280327
 #> 
 #> $after_band
-#> [1] "(551,561]"
+#> [1] "(552,561]"
 #> 
 #> $single_crossing
 #> [1] TRUE
@@ -210,14 +211,14 @@ st$crossing
 st$table[, .(band, event_rate, log_odds, decision)]
 #>           band event_rate    log_odds decision
 #>         <char>      <num>       <num>   <char>
-#>  1: (595, Inf] 0.02976190 -1.70994456  approve
-#>  2:  (580,595] 0.02479339 -1.89770461  approve
-#>  3:  (571,580] 0.05645161 -1.04189606  approve
-#>  4:  (561,571] 0.07086614 -0.79909232  approve
-#>  5:  (551,561] 0.12962963 -0.12986973  approve
-#>  6:  (543,551] 0.15384615  0.06961963  decline
-#>  7:  (533,543] 0.15873016  0.10666091  decline
-#>  8:  (522,533] 0.18902439  0.31800580  decline
-#>  9:  (508,522] 0.29824561  0.91870162  decline
-#> 10: [-Inf,508] 0.35507246  1.17755165  decline
+#>  1: (595, Inf] 0.02906977 -1.73418817  approve
+#>  2:  (580,595] 0.03278689 -1.61002254  approve
+#>  3:  (571,580] 0.05172414 -1.13435317  approve
+#>  4:  (561,571] 0.06870229 -0.83242874  approve
+#>  5:  (552,561] 0.12962963 -0.12986973  approve
+#>  6:  (543,552] 0.16233766  0.13343115  decline
+#>  7:  (533,543] 0.15079365  0.04597787  decline
+#>  8:  (522,533] 0.19254658  0.34082048  decline
+#>  9:  (507,522] 0.29411765  0.89889899  decline
+#> 10: [-Inf,507] 0.35036496  1.15693237  decline
 ```

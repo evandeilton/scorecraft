@@ -143,32 +143,33 @@ cfg <- scr_config(verbose = FALSE, nthread = 1, use_ranger = FALSE,
                   xgb_rounds = 60, n_boot = 20)
 res <- scr_select(scr_demo, "default", config = cfg, drop = "id",
                   date_col = "ref_date")
+#> Warning: 7 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.
 new <- head(scr_demo, 50)
 str(scr_apply(res, new)[, 1:3])
 #> Classes ‘data.table’ and 'data.frame':   50 obs. of  3 variables:
-#>  $ vl_score_01_woe : num  0.796 -0.62 0.152 0.152 0.152 ...
-#>  $ vl_redundant_woe: num  0.495 -0.828 -0.828 0.347 0.792 ...
-#>  $ vl_score_04_woe : num  -0.9674 0.304 -0.0939 -0.0939 -0.0939 ...
-#>  - attr(*, ".internal.selfref")=<pointer: 0x5e66a8795570> 
+#>  $ vl_score_01_woe : num  0.791 -0.621 0.152 0.152 0.152 ...
+#>  $ vl_redundant_woe: num  0.508 -0.819 -0.819 0.345 0.79 ...
+#>  $ vl_score_04_woe : num  -0.9491 0.3006 -0.0985 -0.0985 -0.0985 ...
+#>  - attr(*, ".internal.selfref")=<pointer: 0x5a6b5148a570> 
 sc <- scr_scorecard(res)
 head(scr_apply(sc, new))
 #>          link       prob    score score_points
 #>         <num>      <num>    <num>        <num>
-#> 1: -2.1331758 0.10591388 547.9025          549
-#> 2: -2.7016816 0.06287420 563.4982          563
-#> 3: -2.5510239 0.07235773 559.3652          560
-#> 4: -0.5196749 0.37292826 503.6397          503
-#> 5: -1.3971419 0.19827003 527.7110          528
-#> 6: -4.5160373 0.01081404 613.2710          613
+#> 1: -2.1024771 0.10885629 547.0411          548
+#> 2: -2.7177158 0.06193605 564.0232          564
+#> 3: -2.5584559 0.07186046 559.6272          560
+#> 4: -0.5400862 0.36816752 503.9151          503
+#> 5: -1.4152457 0.19540798 528.0718          528
+#> 6: -4.5035244 0.01094871 613.3160          613
 head(scr_apply(sc, new, what = "points"))
 #>       score score_points vl_score_01_points vl_redundant_points
 #>       <num>        <num>              <num>               <num>
-#> 1: 547.9025          549                -25                 -14
-#> 2: 563.4982          563                 19                  23
-#> 3: 559.3652          560                 -5                  23
-#> 4: 503.6397          503                 -5                 -10
-#> 5: 527.7110          528                 -5                 -22
-#> 6: 613.2710          613                 19                   6
+#> 1: 547.0411          548                -25                 -14
+#> 2: 564.0232          564                 20                  23
+#> 3: 559.6272          560                 -5                  23
+#> 4: 503.9151          503                 -5                 -10
+#> 5: 528.0718          528                 -5                 -22
+#> 6: 613.3160          613                 20                   6
 #>    vl_score_04_points ds_band_points vl_late_points ds_region_points
 #>                 <num>          <num>          <num>            <num>
 #> 1:                 28              3              5                4
@@ -179,12 +180,12 @@ head(scr_apply(sc, new, what = "points"))
 #> 6:                 10             14              5                4
 #>    vl_score_06_points vl_score_05_points vl_score_07_points ds_channel_points
 #>                 <num>              <num>              <num>             <num>
-#> 1:                 -4                -10                 15                 9
+#> 1:                 -4                -10                 14                 9
 #> 2:                  4                 -3                  1                -5
 #> 3:                  4                 -3                 -7                -5
 #> 4:                 -4                 -3                  6                 9
 #> 5:                  9                -10                  6                 4
-#> 6:                -14                  7                 15                 9
+#> 6:                -14                  7                 14                 9
 #>    vl_hist_04_points vl_score_10_points
 #>                <num>              <num>
 #> 1:                -3                  2

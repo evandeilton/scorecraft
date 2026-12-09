@@ -85,21 +85,23 @@ model (with CI) and the warning signs.</p>
 <span class="r-in"><span>                  xgb_rounds <span class="op">=</span> <span class="fl">60</span>, n_boot <span class="op">=</span> <span class="fl">20</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">r1</span> <span class="op">&lt;-</span> <span class="fu"><a href="scr_select.html">scr_select</a></span><span class="op">(</span><span class="va">scr_demo</span>, <span class="st">"default"</span>, config <span class="op">=</span> <span class="va">cfg</span>, drop <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"churn"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                 date_col <span class="op">=</span> <span class="st">"ref_date"</span><span class="op">)</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>7 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.</span>
 <span class="r-in"><span><span class="va">r2</span> <span class="op">&lt;-</span> <span class="fu"><a href="scr_select.html">scr_select</a></span><span class="op">(</span><span class="va">scr_demo</span>, <span class="st">"churn"</span>, config <span class="op">=</span> <span class="va">cfg</span>, drop <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"default"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                 date_col <span class="op">=</span> <span class="st">"ref_date"</span><span class="op">)</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>5 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp.</span>
 <span class="r-in"><span><span class="fu">scr_compare</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>default <span class="op">=</span> <span class="va">r1</span>, churn <span class="op">=</span> <span class="va">r2</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     target  rows train holdout event_rate candidates triage screening</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;char&gt; &lt;int&gt; &lt;int&gt;   &lt;int&gt;      &lt;num&gt;      &lt;int&gt;  &lt;int&gt;     &lt;int&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1: default  4200  2800    1400     0.1425         37     37        20</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: default  4200  2800    1400     0.1425         37     37        19</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2:   churn  4200  2800    1400     0.2846         37     34        13</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    holdout_ok  pool approved max_iv_approved n_iv_suspect best_model    auc</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;int&gt; &lt;int&gt;    &lt;int&gt;           &lt;num&gt;        &lt;int&gt;     &lt;char&gt;  &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:         16    12       12           0.396            0    xgboost 0.7294</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2:         11     9        9           0.313            0     glmnet 0.7296</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    auc_lo auc_hi    ks seconds             relaxation</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;num&gt;  &lt;num&gt; &lt;num&gt;   &lt;num&gt;                 &lt;char&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 0.6859 0.7716 0.354       1                   none</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 0.7058 0.7635 0.346       1 min_votes reduced to 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:         16    12       12           0.385            0    xgboost 0.7298</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2:         11     9        9           0.311            0     glmnet 0.7296</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    auc_lo auc_hi     ks seconds             relaxation</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;num&gt;  &lt;num&gt;  &lt;num&gt;   &lt;num&gt;                 &lt;char&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 0.6889 0.7712 0.3535       1                   none</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 0.7060 0.7635 0.3471       1 min_votes reduced to 1</span>
 <span class="r-in"><span><span class="fu"><a href="scr_core.html">scr_core</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>default <span class="op">=</span> <span class="va">r1</span>, churn <span class="op">=</span> <span class="va">r2</span><span class="op">)</span>, min_targets <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         feature n_targets mean_rank        targets</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>          &lt;char&gt;     &lt;int&gt;     &lt;num&gt;         &lt;char&gt;</span>
@@ -109,7 +111,7 @@ model (with CI) and the warning signs.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 4:    ds_region         2       6.0 churn, default</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 5:  vl_score_06         2       6.0 churn, default</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 6:  vl_score_07         2       8.0 churn, default</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7:   vl_hist_04         2      10.0 churn, default</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7:   vl_hist_04         2       9.5 churn, default</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -189,28 +189,29 @@ build the series with <code><a href="scr_default_rate.html">scr_default_rate()</
 <span class="r-in"><span>                  use_lightgbm <span class="op">=</span> <span class="cn">FALSE</span>, xgb_rounds <span class="op">=</span> <span class="fl">40</span>, n_boot <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="scr_select.html">scr_select</a></span><span class="op">(</span><span class="va">scr_demo</span>, <span class="st">"default"</span>, config <span class="op">=</span> <span class="va">cfg</span>, drop <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"churn"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                  date_col <span class="op">=</span> <span class="st">"ref_date"</span><span class="op">)</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>7 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.</span>
 <span class="r-in"><span><span class="va">sc</span> <span class="op">&lt;-</span> <span class="fu"><a href="scr_scorecard.html">scr_scorecard</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">cal</span> <span class="op">&lt;-</span> <span class="fu"><a href="scr_calibrate.html">scr_calibrate</a></span><span class="op">(</span><span class="va">sc</span>, target <span class="op">=</span> <span class="fl">0.06</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">gr</span> <span class="op">&lt;-</span> <span class="fu">scr_grades</span><span class="op">(</span><span class="va">sc</span>, <span class="va">cal</span>, n_grades <span class="op">=</span> <span class="fl">7</span>, min_defaults <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">gr</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;scr_grades&gt; target "default" | 5 grades (geometric) on holdout | PD source: lra (sample default rate; pass `dr` for the series) | higher_is_safer</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   concentration: HHI 0.246 | CV 0.481 | HI 0.129 | repairs 2 | calibrated to CT 6.000%</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   concentration: HHI 0.247 | CV 0.484 | HI 0.131 | repairs 2 | calibrated to CT 6.000%</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   grade label    score_lo  score_hi      n  share   def       dr  pd_mean    pd_be</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   1     1+2+3      571.25       Inf    402  28.7%    15    3.73%    0.99%    3.73%</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   2     4          546.87    571.25    384  27.4%    41   10.68%    2.99%   10.68%</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   3     5          521.54    546.87    369  26.4%    66   17.89%    6.51%   17.89%</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   4     6          493.68    521.54    183  13.1%    60   32.79%   14.19%   32.79%</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   5     7            -Inf    493.68     62   4.4%    21   33.87%   29.98%   33.87%</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   repair (min_counts): 1 -&gt; 2 | n 51, defaults 3 (minimum 30 / 10)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   repair (min_counts): 1+2 -&gt; 3 | n 167, defaults 5 (minimum 30 / 10)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   1     1+2+3      571.11       Inf    410  29.3%    15    3.66%    0.99%    3.66%</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   2     4          546.65    571.11    380  27.1%    43   11.32%    2.99%   11.32%</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   3     5          521.22    546.65    367  26.2%    65   17.71%    6.53%   17.71%</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   4     6          493.24    521.22    181  12.9%    59   32.60%   14.29%   32.60%</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   5     7            -Inf    493.24     62   4.4%    21   33.87%   30.24%   33.87%</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   repair (min_counts): 1 -&gt; 2 | n 46, defaults 2 (minimum 30 / 10)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   repair (min_counts): 1+2 -&gt; 3 | n 170, defaults 5 (minimum 30 / 10)</span>
 <span class="r-in"><span><span class="va">gr</span><span class="op">$</span><span class="va">table</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"grade"</span>, <span class="st">"score_lo"</span>, <span class="st">"score_hi"</span>, <span class="st">"n"</span>, <span class="st">"dr"</span>, <span class="st">"pd_be"</span><span class="op">)</span><span class="op">]</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    grade score_lo score_hi     n         dr      pd_be</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;int&gt;    &lt;num&gt;    &lt;num&gt; &lt;int&gt;      &lt;num&gt;      &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:     1 571.2480      Inf   402 0.03731343 0.03731343</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2:     2 546.8731 571.2480   384 0.10677083 0.10677083</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3:     3 521.5358 546.8731   369 0.17886179 0.17886179</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4:     4 493.6784 521.5358   183 0.32786885 0.32786885</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5:     5     -Inf 493.6784    62 0.33870968 0.33870968</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:     1 571.1100      Inf   410 0.03658537 0.03658537</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2:     2 546.6514 571.1100   380 0.11315789 0.11315789</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3:     3 521.2219 546.6514   367 0.17711172 0.17711172</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4:     4 493.2400 521.2219   181 0.32596685 0.32596685</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5:     5     -Inf 493.2400    62 0.33870968 0.33870968</span>
 <span class="r-in"><span><span class="co"># grade a cohort panel with the score cut points (the panel score is a</span></span></span>
 <span class="r-in"><span><span class="co"># different scale; the demo only shows the mechanics)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">gr</span>, score <span class="op">=</span> <span class="va">scr_demo_panel</span><span class="op">$</span><span class="va">score</span><span class="op">)</span><span class="op">)</span></span></span>

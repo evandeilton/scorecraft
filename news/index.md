@@ -2,6 +2,8 @@
 
 ## scorecraft 0.3.3
 
+CRAN release: 2026-12-05
+
 - The test of
   [`scr_cutoff()`](https://evandeilton.github.io/scorecraft/reference/scr_cutoff.md)
   checks that the KS at any cut does not exceed the hold-out KS and that

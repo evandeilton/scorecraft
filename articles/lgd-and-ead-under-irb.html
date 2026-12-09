@@ -302,13 +302,12 @@ the last 30% of the default dates are the hold-out.</p>
 <span><span class="va">m</span></span>
 <span><span class="co">#&gt; &lt;scr_lgd&gt; 885 defaults | train 620 / hold-out 265 (cohort split after 2024-01-01) | cure rate 37.5%</span></span>
 <span><span class="co">#&gt;   cure stage: prior_dpd_max, months_on_book, region | severity stage (fractional_logit): product, prior_dpd_max, months_on_book | LGD of a cure 4.5%</span></span>
-<span><span class="co">#&gt;   train    n 620   RMSE 0.2731  R2 0.241  Spearman 0.473  gAUC 0.672 [0.645, 0.694]  LCR 0.403</span></span>
-<span><span class="co">#&gt;   holdout  n 265   RMSE 0.2655  R2 0.275  Spearman 0.536  gAUC 0.693 [0.655, 0.728]  LCR 0.460</span></span>
-<span><span class="co">#&gt;   pools 3 | downturn type1 (provisional) | floor not applied</span></span>
+<span><span class="co">#&gt;   train    n 620   RMSE 0.2731  R2 0.241  Spearman 0.474  gAUC 0.672 [0.645, 0.694]  LCR 0.404</span></span>
+<span><span class="co">#&gt;   holdout  n 265   RMSE 0.2655  R2 0.276  Spearman 0.535  gAUC 0.692 [0.655, 0.728]  LCR 0.461</span></span>
+<span><span class="co">#&gt;   pools 2 | downturn type1 (provisional) | floor not applied</span></span>
 <span><span class="co">#&gt;   pool   n     pred        LRA     LRA ew   MoC C    LGD DT   floor    final</span></span>
 <span><span class="co">#&gt;   1    274    0.276     27.5%     23.1%   0.023     44.8%   0.000     44.8%</span></span>
-<span><span class="co">#&gt;   2    170    0.415     40.0%     38.0%   0.038     58.8%   0.000     58.8%</span></span>
-<span><span class="co">#&gt;   3    176    0.554     59.3%     42.8%   0.043     78.6%   0.000     78.6%</span></span></code></pre></div>
+<span><span class="co">#&gt;   2    346    0.486     49.8%     39.8%   0.030     67.8%   0.000     67.8%</span></span></code></pre></div>
 <p>Each stage keeps its own audit trail. In the cure stage, a driver
 enters the regression only if its training IV clears the minimum, its
 frozen bins hold on the hold-out and its coefficient is positive.</p>
@@ -317,18 +316,18 @@ frozen bins hold on the hold-out and its coefficient is positive.</p>
 <span>                selected <span class="op">=</span> <span class="va">selected</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span>, by <span class="op">=</span> <span class="va">variable</span><span class="op">]</span></span>
 <span><span class="co">#&gt;          variable         iv iv_holdout holdout_ok selected</span></span>
 <span><span class="co">#&gt;            &lt;char&gt;      &lt;num&gt;      &lt;num&gt;     &lt;lgcl&gt;   &lt;lgcl&gt;</span></span>
-<span><span class="co">#&gt; 1:        product 0.07245340 0.03531391      FALSE    FALSE</span></span>
-<span><span class="co">#&gt; 2:            ltv 0.02874538 0.01015355      FALSE    FALSE</span></span>
-<span><span class="co">#&gt; 3:  prior_dpd_max 0.12697029 0.68239837       TRUE     TRUE</span></span>
-<span><span class="co">#&gt; 4: months_on_book 0.06033029 0.09515877       TRUE     TRUE</span></span>
-<span><span class="co">#&gt; 5:         region 0.03748065 0.14064382       TRUE     TRUE</span></span>
+<span><span class="co">#&gt; 1:        product 0.07223897 0.03531391      FALSE    FALSE</span></span>
+<span><span class="co">#&gt; 2:            ltv 0.02645851 0.01015355      FALSE    FALSE</span></span>
+<span><span class="co">#&gt; 3:  prior_dpd_max 0.12121940 0.68239837       TRUE     TRUE</span></span>
+<span><span class="co">#&gt; 4: months_on_book 0.06008635 0.09515877       TRUE     TRUE</span></span>
+<span><span class="co">#&gt; 5:         region 0.03644511 0.14064382       TRUE     TRUE</span></span>
 <span><span class="va">m</span><span class="op">$</span><span class="va">cure</span><span class="op">$</span><span class="va">sign_check</span></span>
 <span><span class="co">#&gt; Index: &lt;action&gt;</span></span>
 <span><span class="co">#&gt;          variable     coef action reason</span></span>
 <span><span class="co">#&gt;            &lt;char&gt;    &lt;num&gt; &lt;char&gt; &lt;char&gt;</span></span>
-<span><span class="co">#&gt; 1: months_on_book 1.218919   kept     OK</span></span>
-<span><span class="co">#&gt; 2:  prior_dpd_max 1.128097   kept     OK</span></span>
-<span><span class="co">#&gt; 3:         region 1.240103   kept     OK</span></span></code></pre></div>
+<span><span class="co">#&gt; 1: months_on_book 1.245370   kept     OK</span></span>
+<span><span class="co">#&gt; 2:  prior_dpd_max 1.160368   kept     OK</span></span>
+<span><span class="co">#&gt; 3:         region 1.258697   kept     OK</span></span></code></pre></div>
 <p>In the severity stage, <code>ltv</code> is removed by the sign check.
 Its bin means fall with the loan-to-value because the ratio is zero for
 unsecured facilities, which are the ones that lose most: the driver is
@@ -364,12 +363,12 @@ capture ratio.</p>
 <code class="sourceCode R"><span><span class="va">m</span><span class="op">$</span><span class="va">metrics</span><span class="op">[</span>, <span class="fu">.</span><span class="op">(</span><span class="va">sample</span>, <span class="va">n</span>, <span class="va">rmse</span>, <span class="va">r2</span>, <span class="va">spearman</span>, <span class="va">gauc</span>, <span class="va">gauc_lo</span>, <span class="va">gauc_hi</span>, <span class="va">lcr</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;     sample     n      rmse        r2  spearman      gauc   gauc_lo   gauc_hi</span></span>
 <span><span class="co">#&gt;     &lt;char&gt; &lt;int&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:   train   620 0.2730699 0.2411368 0.4725775 0.6721247 0.6449645 0.6938869</span></span>
-<span><span class="co">#&gt; 2: holdout   265 0.2655118 0.2751904 0.5359311 0.6925386 0.6553274 0.7278851</span></span>
+<span><span class="co">#&gt; 1:   train   620 0.2730991 0.2409744 0.4735509 0.6724373 0.6450298 0.6942251</span></span>
+<span><span class="co">#&gt; 2: holdout   265 0.2654505 0.2755250 0.5354532 0.6922813 0.6554018 0.7279748</span></span>
 <span><span class="co">#&gt;          lcr</span></span>
 <span><span class="co">#&gt;        &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1: 0.4030191</span></span>
-<span><span class="co">#&gt; 2: 0.4603287</span></span></code></pre></div>
+<span><span class="co">#&gt; 1: 0.4035700</span></span>
+<span><span class="co">#&gt; 2: 0.4614724</span></span></code></pre></div>
 <p>The pools cut the training predictions into quantile bands, merge the
 bands with fewer than <code>lgd_min_defaults_bin</code> defaults into
 the neighbor with the closer long-run average, then merge adjacent bands
@@ -386,14 +385,12 @@ floor is zero until <code><a href="../reference/scr_lgd_floor.html">scr_lgd_floo
 <code class="sourceCode R"><span><span class="va">m</span><span class="op">$</span><span class="va">pools</span><span class="op">[</span>, <span class="fu">.</span><span class="op">(</span><span class="va">pool</span>, <span class="va">pred_lo</span>, <span class="va">pred_hi</span>, <span class="va">n</span>, <span class="va">lra</span>, <span class="va">lra_ew</span>, <span class="va">se</span>, <span class="va">moc_c</span>, <span class="va">lgd_dt</span>, <span class="va">floor</span>, <span class="va">lgd_final</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;     pool   pred_lo   pred_hi     n       lra    lra_ew         se      moc_c</span></span>
 <span><span class="co">#&gt;    &lt;int&gt;     &lt;num&gt;     &lt;num&gt; &lt;int&gt;     &lt;num&gt;     &lt;num&gt;      &lt;num&gt;      &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:     1      -Inf 0.3769045   274 0.2749072 0.2306159 0.01382310 0.02281440</span></span>
-<span><span class="co">#&gt; 2:     2 0.3769045 0.4526564   170 0.4002597 0.3802176 0.02289441 0.03786551</span></span>
-<span><span class="co">#&gt; 3:     3 0.4526564       Inf   176 0.5926373 0.4275209 0.02595678 0.04292232</span></span>
+<span><span class="co">#&gt; 1:     1      -Inf 0.3767721   274 0.2749072 0.2306159 0.01382310 0.02281440</span></span>
+<span><span class="co">#&gt; 2:     2 0.3767721       Inf   346 0.4981165 0.3976181 0.01807779 0.02981538</span></span>
 <span><span class="co">#&gt;       lgd_dt floor lgd_final</span></span>
 <span><span class="co">#&gt;        &lt;num&gt; &lt;num&gt;     &lt;num&gt;</span></span>
 <span><span class="co">#&gt; 1: 0.4477216     0 0.4477216</span></span>
-<span><span class="co">#&gt; 2: 0.5881253     0 0.5881253</span></span>
-<span><span class="co">#&gt; 3: 0.7855596     0 0.7855596</span></span></code></pre></div>
+<span><span class="co">#&gt; 2: 0.6779319     0 0.6779319</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="downturn-floor-and-the-in-default-grid">Downturn, floor and the in-default grid<a class="anchor" aria-label="anchor" href="#downturn-floor-and-the-in-default-grid"></a>
@@ -418,13 +415,11 @@ thirteen percent in 2022 and 2023, which is the reason recorded.</p>
 <span><span class="co">#&gt;     pool     n       lra      moc_c n_downturn dt_observed reference_value</span></span>
 <span><span class="co">#&gt;    &lt;int&gt; &lt;int&gt;     &lt;num&gt;      &lt;num&gt;      &lt;int&gt;       &lt;num&gt;           &lt;num&gt;</span></span>
 <span><span class="co">#&gt; 1:     1   274 0.2749072 0.02281440        117   0.2923210       0.3071022</span></span>
-<span><span class="co">#&gt; 2:     2   170 0.4002597 0.03786551         73   0.4681236       0.4750833</span></span>
-<span><span class="co">#&gt; 3:     3   176 0.5926373 0.04292232         79   0.6312294       0.6358949</span></span>
+<span><span class="co">#&gt; 2:     2   346 0.4981165 0.02981538        152   0.5528957       0.5556009</span></span>
 <span><span class="co">#&gt;    method_used    lgd_dt     impact below_reference</span></span>
 <span><span class="co">#&gt;         &lt;char&gt;     &lt;num&gt;      &lt;num&gt;          &lt;lgcl&gt;</span></span>
 <span><span class="co">#&gt; 1:       type1 0.3151354 0.01741372           FALSE</span></span>
-<span><span class="co">#&gt; 2:       type1 0.5059891 0.06786385           FALSE</span></span>
-<span><span class="co">#&gt; 3:       type1 0.6741517 0.03859206           FALSE</span></span></code></pre></div>
+<span><span class="co">#&gt; 2:       type1 0.5827111 0.05477914           FALSE</span></span></code></pre></div>
 <p>No pool sits below its reference value: in every pool the downturn
 LGD, margin included, is at least the mean of the two worst training
 years. Had one fallen below, the flag would not change the estimate; it
@@ -449,23 +444,20 @@ collateral floors with the secured share:
 <span><span class="co">#&gt;     pool     n    lgd_dt floor_unsecured floor_secured secured_share floor</span></span>
 <span><span class="co">#&gt;    &lt;int&gt; &lt;int&gt;     &lt;num&gt;           &lt;num&gt;         &lt;num&gt;         &lt;num&gt; &lt;num&gt;</span></span>
 <span><span class="co">#&gt; 1:     1   274 0.3151354             0.3           0.1           0.4  0.22</span></span>
-<span><span class="co">#&gt; 2:     2   170 0.5059891             0.3           0.1           0.4  0.22</span></span>
-<span><span class="co">#&gt; 3:     3   176 0.6741517             0.3           0.1           0.4  0.22</span></span>
+<span><span class="co">#&gt; 2:     2   346 0.5827111             0.3           0.1           0.4  0.22</span></span>
 <span><span class="co">#&gt;    lgd_final binding</span></span>
 <span><span class="co">#&gt;        &lt;num&gt;  &lt;lgcl&gt;</span></span>
 <span><span class="co">#&gt; 1: 0.3151354   FALSE</span></span>
-<span><span class="co">#&gt; 2: 0.5059891   FALSE</span></span>
-<span><span class="co">#&gt; 3: 0.6741517   FALSE</span></span>
+<span><span class="co">#&gt; 2: 0.5827111   FALSE</span></span>
 <span><span class="va">m</span></span>
 <span><span class="co">#&gt; &lt;scr_lgd&gt; 885 defaults | train 620 / hold-out 265 (cohort split after 2024-01-01) | cure rate 37.5%</span></span>
 <span><span class="co">#&gt;   cure stage: prior_dpd_max, months_on_book, region | severity stage (fractional_logit): product, prior_dpd_max, months_on_book | LGD of a cure 4.5%</span></span>
-<span><span class="co">#&gt;   train    n 620   RMSE 0.2731  R2 0.241  Spearman 0.473  gAUC 0.672 [0.645, 0.694]  LCR 0.403</span></span>
-<span><span class="co">#&gt;   holdout  n 265   RMSE 0.2655  R2 0.275  Spearman 0.536  gAUC 0.693 [0.655, 0.728]  LCR 0.460</span></span>
-<span><span class="co">#&gt;   pools 3 | downturn type1 (final) | floor retail_other, binding in 0.0% of the defaults</span></span>
+<span><span class="co">#&gt;   train    n 620   RMSE 0.2731  R2 0.241  Spearman 0.474  gAUC 0.672 [0.645, 0.694]  LCR 0.404</span></span>
+<span><span class="co">#&gt;   holdout  n 265   RMSE 0.2655  R2 0.276  Spearman 0.535  gAUC 0.692 [0.655, 0.728]  LCR 0.461</span></span>
+<span><span class="co">#&gt;   pools 2 | downturn type1 (final) | floor retail_other, binding in 0.0% of the defaults</span></span>
 <span><span class="co">#&gt;   pool   n     pred        LRA     LRA ew   MoC C    LGD DT   floor    final</span></span>
 <span><span class="co">#&gt;   1    274    0.276     27.5%     23.1%   0.023     31.5%   0.220     31.5%</span></span>
-<span><span class="co">#&gt;   2    170    0.415     40.0%     38.0%   0.038     50.6%   0.220     50.6%</span></span>
-<span><span class="co">#&gt;   3    176    0.554     59.3%     42.8%   0.043     67.4%   0.220     67.4%</span></span></code></pre></div>
+<span><span class="co">#&gt;   2    346    0.486     49.8%     39.8%   0.030     58.3%   0.220     58.3%</span></span></code></pre></div>
 <p>The floor binds in none of the three pools on this data, and that
 fact is what the ledger records. <code><a href="../reference/scr_elbe.html">scr_elbe()</a></code> derives the
 in-default grid: for every pool and every age since default, the
@@ -479,19 +471,17 @@ jump at six months is the cures leaving the set of open events.</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">e</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scr_elbe.html">scr_elbe</a></span><span class="op">(</span><span class="va">m</span><span class="op">)</span></span>
 <span><span class="va">e</span></span>
-<span><span class="co">#&gt; &lt;scr_elbe&gt; 3 pools x 5 reference ages (months since default: 0, 6, 12, 24, 36) | t_max 60</span></span>
+<span><span class="co">#&gt; &lt;scr_elbe&gt; 2 pools x 5 reference ages (months since default: 0, 6, 12, 24, 36) | t_max 60</span></span>
 <span><span class="co">#&gt;   consistency at tau = 0: ELBE equals the LRA and the in-default LGD equals the downturn LGD</span></span>
 <span><span class="co">#&gt;   in-default LGD by pool and age</span></span>
 <span><span class="co">#&gt;   pool       m0      m6     m12     m24     m36</span></span>
 <span><span class="co">#&gt;   1       31.5%   50.9%   50.1%   51.5%   54.4%</span></span>
-<span><span class="co">#&gt;   2       50.6%   71.2%   70.8%   67.6%   69.4%</span></span>
-<span><span class="co">#&gt;   3       67.4%   84.8%   84.9%   81.8%   82.7%</span></span>
+<span><span class="co">#&gt;   2       58.3%   78.2%   78.4%   75.9%   77.4%</span></span>
 <span><span class="va">e</span><span class="op">$</span><span class="va">consistency</span></span>
 <span><span class="co">#&gt;     pool       lra    lgd_dt    elbe_0 lgd_in_default_0     ok</span></span>
 <span><span class="co">#&gt;    &lt;int&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;            &lt;num&gt; &lt;lgcl&gt;</span></span>
 <span><span class="co">#&gt; 1:     1 0.2749072 0.3151354 0.2749072        0.3151354   TRUE</span></span>
-<span><span class="co">#&gt; 2:     2 0.4002597 0.5059891 0.4002597        0.5059891   TRUE</span></span>
-<span><span class="co">#&gt; 3:     3 0.5926373 0.6741517 0.5926373        0.6741517   TRUE</span></span></code></pre></div>
+<span><span class="co">#&gt; 2:     2 0.4981165 0.5827111 0.4981165        0.5827111   TRUE</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="production-scr_apply-and-scr_sql">Production: <code>scr_apply()</code> and <code>scr_sql()</code><a class="anchor" aria-label="anchor" href="#production-scr_apply-and-scr_sql"></a>
@@ -505,11 +495,11 @@ LGD, the pool and the pool parameters.</p>
 <span><span class="va">ap</span></span>
 <span><span class="co">#&gt;       p_cure  severity  lgd_pred  pool   lgd_lra    lgd_dt lgd_final</span></span>
 <span><span class="co">#&gt;        &lt;num&gt;     &lt;num&gt;     &lt;num&gt; &lt;int&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1: 0.3838348 0.7822633 0.4991442     3 0.5926373 0.6741517 0.6741517</span></span>
-<span><span class="co">#&gt; 2: 0.3157596 0.4370276 0.3131328     1 0.2749072 0.3151354 0.3151354</span></span>
-<span><span class="co">#&gt; 3: 0.1881175 0.5331106 0.4412239     2 0.4002597 0.5059891 0.5059891</span></span>
-<span><span class="co">#&gt; 4: 0.2283024 0.5331106 0.4215954     2 0.4002597 0.5059891 0.5059891</span></span>
-<span><span class="co">#&gt; 5: 0.4774548 0.7095159 0.3920757     2 0.4002597 0.5059891 0.5059891</span></span></code></pre></div>
+<span><span class="co">#&gt; 1: 0.3827140 0.7822633 0.4999710     2 0.4981165 0.5827111 0.5827111</span></span>
+<span><span class="co">#&gt; 2: 0.3145699 0.4370276 0.3135996     1 0.2749072 0.3151354 0.3151354</span></span>
+<span><span class="co">#&gt; 3: 0.1931347 0.5331106 0.4387732     2 0.4981165 0.5827111 0.5827111</span></span>
+<span><span class="co">#&gt; 4: 0.2275021 0.5331106 0.4219864     2 0.4981165 0.5827111 0.5827111</span></span>
+<span><span class="co">#&gt; 5: 0.4787602 0.7095159 0.3912078     2 0.4981165 0.5827111 0.5827111</span></span></code></pre></div>
 <p><code><a href="../reference/scr_sql.html">scr_sql()</a></code> emits the same computation for the database:
 the bin statistics of both stages, the two logits, the predicted LGD,
 the pool <code>CASE</code> on the pool boundaries (snapped to the
@@ -520,9 +510,9 @@ floored result.</p>
 <code class="sourceCode R"><span><span class="va">sql</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scr_sql.html">scr_sql</a></span><span class="op">(</span><span class="va">m</span>, table <span class="op">=</span> <span class="st">"prd.defaults"</span>, dialect <span class="op">=</span> <span class="st">"duckdb"</span><span class="op">)</span></span>
 <span><span class="va">sql_lines</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/strsplit.html" class="external-link">strsplit</a></span><span class="op">(</span><span class="va">sql</span>, <span class="st">"\n"</span>, fixed <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grep</a></span><span class="op">(</span><span class="st">"AS pool$|AS lgd_dt,$|AS lgd_floor$|AS lgd_final$"</span>, <span class="va">sql_lines</span>, value <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt;     CASE WHEN lgd_pred &lt;= 0.376904543852949 THEN 1 WHEN lgd_pred &lt;= 0.45265644452998077 THEN 2 ELSE 3 END AS pool</span></span>
-<span><span class="co">#&gt;     CASE pool WHEN 1 THEN 0.31513536760296268 WHEN 2 THEN 0.50598910528854668 WHEN 3 THEN 0.67415168383886248 ELSE 0.67415168383886248 END AS lgd_dt,</span></span>
-<span><span class="co">#&gt;     CASE pool WHEN 1 THEN 0.22 WHEN 2 THEN 0.22 WHEN 3 THEN 0.22 ELSE 0.22 END AS lgd_floor</span></span>
+<span><span class="co">#&gt;     CASE WHEN lgd_pred &lt;= 0.37677212160724 THEN 1 ELSE 2 END AS pool</span></span>
+<span><span class="co">#&gt;     CASE pool WHEN 1 THEN 0.31513536760296268 WHEN 2 THEN 0.58271105285367486 ELSE 0.58271105285367486 END AS lgd_dt,</span></span>
+<span><span class="co">#&gt;     CASE pool WHEN 1 THEN 0.22 WHEN 2 THEN 0.22 ELSE 0.22 END AS lgd_floor</span></span>
 <span><span class="co">#&gt;     GREATEST(lgd_dt, lgd_floor) AS lgd_final</span></span></code></pre></div>
 <p>The query runs in DuckDB on the same five rows and reproduces
 <code><a href="../reference/scr_apply.html">scr_apply()</a></code>.</p>
@@ -533,11 +523,11 @@ floored result.</p>
 <span><span class="fu">DBI</span><span class="fu">::</span><span class="fu"><a href="https://dbi.r-dbi.org/reference/dbDisconnect.html" class="external-link">dbDisconnect</a></span><span class="op">(</span><span class="va">con</span>, shutdown <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">got</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"lgd_pred"</span>, <span class="st">"pool"</span>, <span class="st">"lgd_dt"</span>, <span class="st">"lgd_floor"</span>, <span class="st">"lgd_final"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;    lgd_pred pool    lgd_dt lgd_floor lgd_final</span></span>
-<span><span class="co">#&gt; 1 0.4991442    3 0.6741517      0.22 0.6741517</span></span>
-<span><span class="co">#&gt; 2 0.3131328    1 0.3151354      0.22 0.3151354</span></span>
-<span><span class="co">#&gt; 3 0.4412239    2 0.5059891      0.22 0.5059891</span></span>
-<span><span class="co">#&gt; 4 0.4215954    2 0.5059891      0.22 0.5059891</span></span>
-<span><span class="co">#&gt; 5 0.3920757    2 0.5059891      0.22 0.5059891</span></span>
+<span><span class="co">#&gt; 1 0.4999710    2 0.5827111      0.22 0.5827111</span></span>
+<span><span class="co">#&gt; 2 0.3135996    1 0.3151354      0.22 0.3151354</span></span>
+<span><span class="co">#&gt; 3 0.4387732    2 0.5827111      0.22 0.5827111</span></span>
+<span><span class="co">#&gt; 4 0.4219864    2 0.5827111      0.22 0.5827111</span></span>
+<span><span class="co">#&gt; 5 0.3912078    2 0.5827111      0.22 0.5827111</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">as.integer</a></span><span class="op">(</span><span class="va">got</span><span class="op">$</span><span class="va">pool</span><span class="op">)</span>, <span class="va">ap</span><span class="op">$</span><span class="va">pool</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="va">got</span><span class="op">$</span><span class="va">lgd_final</span>, <span class="va">ap</span><span class="op">$</span><span class="va">lgd_final</span><span class="op">)</span></span>
@@ -558,12 +548,12 @@ between pools. The lights use the p-value thresholds of
 <code class="sourceCode R"><span><span class="va">v</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scr_lgd_validate.html">scr_lgd_validate</a></span><span class="op">(</span><span class="va">m</span><span class="op">)</span></span>
 <span><span class="va">v</span></span>
 <span><span class="co">#&gt; &lt;scr_lgd_validation&gt; sample holdout | n 265</span></span>
-<span><span class="co">#&gt;   calibration: realized 41.7% vs estimate 39.1% | t 1.33 p 0.092 [green] | loss shortfall -1.1% | downturn covers: TRUE</span></span>
-<span><span class="co">#&gt;   discrimination: gAUC 0.693 [0.655, 0.728] vs initial 0.672 (S -1.10, p 0.865) [green] | Spearman 0.536 | LCR 0.460</span></span>
+<span><span class="co">#&gt;   calibration: realized 41.7% vs estimate 39.1% | t 1.32 p 0.093 [green] | loss shortfall 0.7% | downturn covers: TRUE</span></span>
+<span><span class="co">#&gt;   discrimination: gAUC 0.692 [0.655, 0.728] vs initial 0.672 (S -1.07, p 0.858) [green] | Spearman 0.535 | LCR 0.461</span></span>
 <span><span class="co">#&gt;   stability: pool PSI 0.0056 (stable; adjusted stable) | drivers: prior_dpd_max_cure 0.009, months_on_book_cure 0.001, region_cure 0.029, product_sev 0.001, prior_dpd_max_sev 0.001, months_on_book_sev 0.002</span></span>
 <span><span class="co">#&gt;   calibration_portfolio_t        green  </span></span>
 <span><span class="co">#&gt;   calibration_pools_t            amber  </span></span>
-<span><span class="co">#&gt;   loss_shortfall                 amber  </span></span>
+<span><span class="co">#&gt;   loss_shortfall                 green  </span></span>
 <span><span class="co">#&gt;   downturn_coverage              green  </span></span>
 <span><span class="co">#&gt;   gauc_vs_initial                green  </span></span>
 <span><span class="co">#&gt;   psi_pools                      green  </span></span>
@@ -574,8 +564,7 @@ between pools. The lights use the p-value thresholds of
 <span><span class="co">#&gt;     pool     n   lgd_est real_mean   real_ew          p  light dt_covers</span></span>
 <span><span class="co">#&gt;    &lt;int&gt; &lt;int&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;      &lt;num&gt; &lt;char&gt;    &lt;lgcl&gt;</span></span>
 <span><span class="co">#&gt; 1:     1   127 0.2749072 0.2720949 0.2688960 0.55023471  green      TRUE</span></span>
-<span><span class="co">#&gt; 2:     2    68 0.4002597 0.4463789 0.4701465 0.10555718  green      TRUE</span></span>
-<span><span class="co">#&gt; 3:     3    70 0.5926373 0.6495472 0.5502930 0.04033446  amber      TRUE</span></span></code></pre></div>
+<span><span class="co">#&gt; 2:     2   138 0.4981165 0.5494353 0.5030227 0.02405657  amber      TRUE</span></span></code></pre></div>
 <p>The red light on homogeneity is the price of three pools: a Welch
 test between the two halves of each pool, split at its median
 prediction, finds that the halves still differ, so the pools are not yet
@@ -958,9 +947,9 @@ and the secured share.</p>
 <span><span class="co">#&gt;  8:                                                                                                                 OK</span></span>
 <span><span class="co">#&gt;  9:                                                                                               fractional_logit: OK</span></span>
 <span><span class="co">#&gt; 10:                                                                                                                ltv</span></span>
-<span><span class="co">#&gt; 11:                                          4 band(s) below 100 defaults merged into the neighbor with the closer LRA</span></span>
+<span><span class="co">#&gt; 11:                                          5 band(s) below 100 defaults merged into the neighbor with the closer LRA</span></span>
 <span><span class="co">#&gt; 12:                                 provisional: type 3 add-on 15.0%; run scr_lgd_downturn() with the downturn periods</span></span>
-<span><span class="co">#&gt; 13:                                            type1; add-on 15.0%; periods 2022-01-01 to 2023-12-31; mean impact 4.1%</span></span>
+<span><span class="co">#&gt; 13:                                            type1; add-on 15.0%; periods 2022-01-01 to 2023-12-31; mean impact 3.6%</span></span>
 <span><span class="co">#&gt; 14:         bcb retail_other: unsecured 30.0%, real_estate 10.0%, secured share 40.0%; binding in 0.0% of the defaults</span></span>
 <span><span class="co">#&gt;                                    reason</span></span>
 <span><span class="co">#&gt;                                    &lt;char&gt;</span></span>

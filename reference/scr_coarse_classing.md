@@ -108,19 +108,20 @@ cfg <- scr_config(verbose = FALSE, nthread = 1, use_ranger = FALSE,
                   xgb_rounds = 60, n_boot = 20)
 res <- scr_select(scr_demo, "default", config = cfg, drop = "id",
                   date_col = "ref_date")
+#> Warning: 7 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.
 lab <- scr_coarse_classing(res)
 lab
-#> <scr_classing> target "default" | opened 2026-12-06 00:15 by runner | 37 variables | 0 proposals: 0 accepted, 0 discarded
+#> <scr_classing> target "default" | opened 2026-12-09 21:03 by runner | 37 variables | 0 proposals: 0 accepted, 0 discarded
 #>   final choice: 12 variables | consensus 12 | force: (none) | drop: (none)
 scr_classing_view(lab, "ds_region")
-#> <scr_classing> ds_region (categorical) | current: optimal (jedi) | 5 bins | train IV 0.0846, hold-out IV 0.0971 (ratio 1.14)
+#> <scr_classing> ds_region (categorical) | current: optimal (jedi) | 5 bins | train IV 0.0850, hold-out IV 0.0971 (ratio 1.14)
 #>   monotone: yes | min bin 7.9% | PSI 0.0064 (stable) | KS 0.114 | degenerate bins: 0 | verdict: ACCEPTABLE
 #>    id  bin                                  n      %  events   rate      WOE      IV |  n.hold      %    rate WOE.hold
-#>     1  CENTRE                             539  19.2%      57  10.6%   -0.341   0.020 |     301  21.5%   13.0%   -0.130
-#>     2  EAST                             1,139  40.7%     144  12.6%   -0.139   0.008 |     551  39.4%   13.8%   -0.058
-#>     3  WEST                               582  20.8%      82  14.1%   -0.014   0.000 |     269  19.2%   10.0%   -0.419
-#>     4  NORTH                              318  11.4%      66  20.8%    0.453   0.027 |     178  12.7%   23.6%    0.599
-#>     5  SOUTH                              222   7.9%      50  22.5%    0.557   0.030 |     101   7.2%   18.8%    0.312
+#>     1  CENTRE                             539  19.2%      57  10.6%   -0.338   0.019 |     301  21.5%   13.0%   -0.130
+#>     2  EAST                             1,139  40.7%     144  12.6%   -0.140   0.008 |     551  39.4%   13.8%   -0.058
+#>     3  WEST                               582  20.8%      82  14.1%   -0.013   0.000 |     269  19.2%   10.0%   -0.419
+#>     4  NORTH                              318  11.4%      66  20.8%    0.455   0.028 |     178  12.7%   23.6%    0.599
+#>     5  SOUTH                              222   7.9%      50  22.5%    0.561   0.030 |     101   7.2%   18.8%    0.312
 #>   event rate by bin (train | hold-out)
 #>     1  ########            10.6% | ##########          13.0%
 #>     2  ##########          12.6% | ###########         13.8%
@@ -131,10 +132,10 @@ p <- scr_classing_propose(lab, "ds_region",
                           groups = list(edge = c("NORTH", "SOUTH"),
                                         core = c("EAST", "WEST", "CENTRE")))
 p
-#> <scr_classing_proposal> P001 ds_region | groups = list(edge = c("NORTH", "SOUTH"), core = c("EAST", "WEST", "CENTRE")) | 2026-12-06 00:15
+#> <scr_classing_proposal> P001 ds_region | groups = list(edge = c("NORTH", "SOUTH"), core = c("EAST", "WEST", "CENTRE")) | 2026-12-09 21:03
 #>                         optimal     manual      delta
 #>   n_bins                      5          2         -3
-#>   iv_train               0.0846     0.0739    -0.0107
+#>   iv_train               0.0850     0.0739    -0.0110
 #>   iv_holdout             0.0971     0.0786    -0.0186
 #>   iv_ratio               1.1432     1.0568    -0.0864
 #>   ks                     0.1141     0.1141     0.0000
@@ -153,9 +154,9 @@ lab <- scr_classing_accept(lab, p, reason = "edge/core is what pricing uses")
 lab <- scr_classing_choose(lab, drop = "vl_score_10",
                            reason = "not available at decision time")
 lab
-#> <scr_classing> target "default" | opened 2026-12-06 00:15 by runner | 37 variables | 1 proposals: 1 accepted, 0 discarded
+#> <scr_classing> target "default" | opened 2026-12-09 21:03 by runner | 37 variables | 1 proposals: 1 accepted, 0 discarded
 #>   variable                   action      bins          IV train       IV hold-out verdict     reason
-#>   ds_region                  accepted  5->2     0.0846->0.0739     0.0971->0.0786   REVIEW      edge/core is what pricing uses
+#>   ds_region                  accepted  5->2     0.0850->0.0739     0.0971->0.0786   REVIEW      edge/core is what pricing uses
 #>   final choice: 11 variables | consensus 12 | force: (none) | drop: vl_score_10
 res2 <- scr_classing_apply(lab)
 scr_selected(res2)

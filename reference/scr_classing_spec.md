@@ -71,6 +71,7 @@ cfg <- scr_config(verbose = FALSE, nthread = 1, use_ranger = FALSE,
 d <- scr_demo[, c("default", "ref_date", "ds_region", "ds_band", "vl_score_01",
                   "vl_score_02", "vl_score_05", "vl_score_10", "vl_hist_01")]
 res <- scr_select(d, "default", config = cfg, date_col = "ref_date")
+#> Warning: 1 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp.
 lab <- scr_coarse_classing(res)
 p <- scr_classing_propose(lab, "ds_region",
                           groups = list(edge = c("NORTH", "SOUTH"),
@@ -79,19 +80,19 @@ lab <- scr_classing_accept(lab, p, reason = "edge/core is what pricing uses")
 sp <- scr_classing_spec(lab)
 sp
 #> <scr_classing_spec> 33 bins | 8 variables (1 manual)
-#>     variable        type bin_id             bin_label lower upper
-#>    ds_region categorical      1         NORTH%;%SOUTH    NA    NA
-#>    ds_region categorical      2  EAST%;%WEST%;%CENTRE    NA    NA
-#>      ds_band categorical      1                     D    NA    NA
-#>      ds_band categorical      2                     C    NA    NA
-#>      ds_band categorical      3                     B    NA    NA
-#>      ds_band categorical      4                     A    NA    NA
-#>  vl_score_01     numeric      1      (-Inf;33.360000]    NA 33.36
-#>  vl_score_01     numeric      2 (33.360000;48.060000] 33.36 48.06
-#>  vl_score_01     numeric      3 (48.060000;53.880000] 48.06 53.88
-#>  vl_score_01     numeric      4 (53.880000;57.400000] 53.88 57.40
-#>  vl_score_01     numeric      5 (57.400000;59.750000] 57.40 59.75
-#>  vl_score_01     numeric      6 (59.750000;63.940000] 59.75 63.94
+#>     variable        type bin_id            bin_label lower upper
+#>    ds_region categorical      1        NORTH%;%SOUTH    NA    NA
+#>    ds_region categorical      2 EAST%;%WEST%;%CENTRE    NA    NA
+#>      ds_band categorical      1                    D    NA    NA
+#>      ds_band categorical      2                    C    NA    NA
+#>      ds_band categorical      3                    B    NA    NA
+#>      ds_band categorical      4                    A    NA    NA
+#>  vl_score_01     numeric      1         (-Inf;33.36]    NA 33.36
+#>  vl_score_01     numeric      2        (33.36;48.06] 33.36 48.06
+#>  vl_score_01     numeric      3        (48.06;53.88] 48.06 53.88
+#>  vl_score_01     numeric      4         (53.88;57.4] 53.88 57.40
+#>  vl_score_01     numeric      5         (57.4;59.75] 57.40 59.75
+#>  vl_score_01     numeric      6        (59.75;63.94] 59.75 63.94
 #>            categories is_other  source                         reason
 #>         NORTH%;%SOUTH    FALSE  manual edge/core is what pricing uses
 #>  EAST%;%WEST%;%CENTRE    FALSE  manual edge/core is what pricing uses

@@ -113,33 +113,34 @@ cfg <- scr_config(verbose = FALSE, nthread = 1, use_ranger = FALSE,
                   xgb_rounds = 60, n_boot = 20)
 res <- scr_select(scr_demo, "default", config = cfg, drop = "id",
                   date_col = "ref_date")
+#> Warning: 7 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.
 res
 #> <scr_result> target "default"
 #>   4,200 rows (train 2,800 / hold-out 1,400) | split out-of-time at 2026-05-01
-#>   event: 14.25% on train, 14.50% on hold-out | 0.8s
+#>   event: 14.25% on train, 14.50% on hold-out | 0.5s
 #>   convention: risk (target=1 is the bad case)
 #> 
 #> Funnel
 #>   candidates        38 ############################
 #>   1. triage         37 ###########################
 #>   2. binning        37 ###########################
-#>   3. screening      20 ###############
+#>   3. screening      19 ##############
 #>   4. hold-out       16 ############
 #>   5. correlation    12 #########
 #>   6. consensus      12 #########
 #> 
 #> Approved: 12
-#>    1. vl_score_01                                  IV  0.396  KS 0.267
-#>    2. vl_redundant                                 IV  0.180  KS 0.160
-#>    3. vl_score_04                                  IV  0.128  KS 0.131
-#>    4. ds_band                                      IV  0.081  KS 0.110
-#>    5. vl_late                                      IV  0.071  KS 0.120
+#>    1. vl_score_01                                  IV  0.385  KS 0.267
+#>    2. vl_redundant                                 IV  0.179  KS 0.160
+#>    3. vl_score_04                                  IV  0.125  KS 0.131
+#>    4. ds_band                                      IV  0.080  KS 0.110
+#>    5. vl_late                                      IV  0.070  KS 0.120
 #>   ... (+7) - scr_selected() for the list
 #> 
 #> Models (hold-out)
-#>   glmnet    AUC 0.7267 [0.6893, 0.7663]  KS 0.3335
-#>   xgboost   AUC 0.7294 [0.6859, 0.7716]  KS 0.3540
-#>   lightgbm  AUC 0.7206 [0.6782, 0.7615]  KS 0.3410
+#>   glmnet    AUC 0.7267 [0.6889, 0.7663]  KS 0.3357
+#>   xgboost   AUC 0.7298 [0.6889, 0.7712]  KS 0.3535
+#>   lightgbm  AUC 0.7236 [0.6810, 0.7642]  KS 0.3440
 #> 
 #> Warnings
 #>   - 3 derived flag(s) outside the deliverable by policy (allow_derived_final)
@@ -158,12 +159,12 @@ head(scr_funnel(res, only_selected = TRUE))
 #> 6:    ds_region         <NA> categorical     TRUE 07.approved              6
 #>    consensus_score votes n_bins   total_iv iv_holdout        ks         psi
 #>              <num> <int>  <int>      <num>      <num>     <num>       <num>
-#> 1:       1.0000000     3      7 0.39649591 0.28622340 0.2669136 0.002979283
-#> 2:       0.9090909     3      7 0.18021640 0.11464995 0.1603279 0.006635318
-#> 3:       0.8181818     3      7 0.12758455 0.13524382 0.1314365 0.003063543
-#> 4:       0.6964578     3      4 0.08054551 0.07804157 0.1100565 0.001317467
-#> 5:       0.6367218     3      7 0.07110010 0.06407538 0.1201400 0.102676704
-#> 6:       0.5759113     3      5 0.08464808 0.09714339 0.1141337 0.006365199
+#> 1:       1.0000000     3      7 0.38498373 0.28622340 0.2669136 0.002979283
+#> 2:       0.9090909     3      7 0.17892419 0.11464995 0.1603279 0.006635318
+#> 3:       0.8181818     3      7 0.12534567 0.13524382 0.1314365 0.003063543
+#> 4:       0.6965509     3      4 0.07980052 0.07804157 0.1100565 0.001317467
+#> 5:       0.6068982     3      7 0.06973088 0.06407538 0.1201400 0.102676704
+#> 6:       0.6056418     3      5 0.08497314 0.09714339 0.1141337 0.006365199
 #>    psi_flag_adjusted iv_suspect triage_reason screen_reason holdout_reason
 #>               <char>     <lgcl>        <char>        <char>         <char>
 #> 1:            stable      FALSE            OK            OK             OK

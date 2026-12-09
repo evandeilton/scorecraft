@@ -200,32 +200,33 @@ table. <code>numbered = FALSE</code> returns the plain labels (its <code>label</
 <span class="r-in"><span>                  xgb_rounds <span class="op">=</span> <span class="fl">60</span>, n_boot <span class="op">=</span> <span class="fl">20</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="scr_select.html">scr_select</a></span><span class="op">(</span><span class="va">scr_demo</span>, <span class="st">"default"</span>, config <span class="op">=</span> <span class="va">cfg</span>, drop <span class="op">=</span> <span class="st">"id"</span>,</span></span>
 <span class="r-in"><span>                  date_col <span class="op">=</span> <span class="st">"ref_date"</span><span class="op">)</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>7 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.</span>
 <span class="r-in"><span><span class="va">new</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">scr_demo</span>, <span class="fl">50</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="fu">scr_apply</span><span class="op">(</span><span class="va">res</span>, <span class="va">new</span><span class="op">)</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Classes ‘data.table’ and 'data.frame':	50 obs. of  3 variables:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ vl_score_01_woe : num  0.796 -0.62 0.152 0.152 0.152 ...</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ vl_redundant_woe: num  0.495 -0.828 -0.828 0.347 0.792 ...</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ vl_score_04_woe : num  -0.9674 0.304 -0.0939 -0.0939 -0.0939 ...</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  - attr(*, ".internal.selfref")=&lt;pointer: 0x5e66a8795570&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ vl_score_01_woe : num  0.791 -0.621 0.152 0.152 0.152 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ vl_redundant_woe: num  0.508 -0.819 -0.819 0.345 0.79 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ vl_score_04_woe : num  -0.9491 0.3006 -0.0985 -0.0985 -0.0985 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  - attr(*, ".internal.selfref")=&lt;pointer: 0x5a6b5148a570&gt; </span>
 <span class="r-in"><span><span class="va">sc</span> <span class="op">&lt;-</span> <span class="fu"><a href="scr_scorecard.html">scr_scorecard</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu">scr_apply</span><span class="op">(</span><span class="va">sc</span>, <span class="va">new</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>          link       prob    score score_points</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;num&gt;      &lt;num&gt;    &lt;num&gt;        &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1: -2.1331758 0.10591388 547.9025          549</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2: -2.7016816 0.06287420 563.4982          563</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3: -2.5510239 0.07235773 559.3652          560</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4: -0.5196749 0.37292826 503.6397          503</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5: -1.3971419 0.19827003 527.7110          528</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6: -4.5160373 0.01081404 613.2710          613</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: -2.1024771 0.10885629 547.0411          548</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: -2.7177158 0.06193605 564.0232          564</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3: -2.5584559 0.07186046 559.6272          560</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4: -0.5400862 0.36816752 503.9151          503</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5: -1.4152457 0.19540798 528.0718          528</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6: -4.5035244 0.01094871 613.3160          613</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu">scr_apply</span><span class="op">(</span><span class="va">sc</span>, <span class="va">new</span>, what <span class="op">=</span> <span class="st">"points"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       score score_points vl_score_01_points vl_redundant_points</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;num&gt;        &lt;num&gt;              &lt;num&gt;               &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 547.9025          549                -25                 -14</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 563.4982          563                 19                  23</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3: 559.3652          560                 -5                  23</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4: 503.6397          503                 -5                 -10</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5: 527.7110          528                 -5                 -22</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6: 613.2710          613                 19                   6</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 547.0411          548                -25                 -14</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 564.0232          564                 20                  23</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3: 559.6272          560                 -5                  23</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4: 503.9151          503                 -5                 -10</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5: 528.0718          528                 -5                 -22</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6: 613.3160          613                 20                   6</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    vl_score_04_points ds_band_points vl_late_points ds_region_points</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                 &lt;num&gt;          &lt;num&gt;          &lt;num&gt;            &lt;num&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1:                 28              3              5                4</span>
@@ -236,12 +237,12 @@ table. <code>numbered = FALSE</code> returns the plain labels (its <code>label</
 <span class="r-out co"><span class="r-pr">#&gt;</span> 6:                 10             14              5                4</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    vl_score_06_points vl_score_05_points vl_score_07_points ds_channel_points</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                 &lt;num&gt;              &lt;num&gt;              &lt;num&gt;             &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:                 -4                -10                 15                 9</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:                 -4                -10                 14                 9</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2:                  4                 -3                  1                -5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3:                  4                 -3                 -7                -5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 4:                 -4                 -3                  6                 9</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 5:                  9                -10                  6                 4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6:                -14                  7                 15                 9</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6:                -14                  7                 14                 9</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    vl_hist_04_points vl_score_10_points</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                &lt;num&gt;              &lt;num&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1:                -3                  2</span>

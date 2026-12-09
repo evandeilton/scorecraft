@@ -39,15 +39,16 @@ cfg <- scr_config(verbose = FALSE, nthread = 1, use_ranger = FALSE,
                   xgb_rounds = 60, n_boot = 20)
 res <- scr_select(scr_demo, "default", config = cfg, drop = "id",
                   date_col = "ref_date")
+#> Warning: 7 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.
 sc <- scr_scorecard(res)
 scr_score_metrics(sc)
 #> Index: <sample>
 #>     sample       direction     n events       auc    auc_lo    auc_hi        ks
 #>     <char>          <char> <int>  <int>     <num>     <num>     <num>     <num>
-#> 1:   train higher_is_safer  2800    399 0.7935697 0.7805241 0.8151222 0.4456476
-#> 2: holdout higher_is_safer  1400    203 0.7320065 0.6986775 0.7704350 0.3553136
+#> 1:   train higher_is_safer  2800    399 0.7934946 0.7804642 0.8149768 0.4497395
+#> 2: holdout higher_is_safer  1400    203 0.7322699 0.6984546 0.7706939 0.3554864
 #>        ks_lo     ks_hi      gini   gini_lo   gini_hi n_boot level
 #>        <num>     <num>     <num>     <num>     <num>  <int> <num>
-#> 1: 0.4302473 0.4953561 0.5871394 0.5610483 0.6302445     20  0.95
-#> 2: 0.3340766 0.4408658 0.4640131 0.3973550 0.5408700     20  0.95
+#> 1: 0.4304692 0.4985434 0.5869891 0.5609285 0.6299536     20  0.95
+#> 2: 0.3326772 0.4394326 0.4645398 0.3969091 0.5413877     20  0.95
 ```

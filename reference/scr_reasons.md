@@ -63,13 +63,14 @@ cfg <- scr_config(verbose = FALSE, nthread = 1, use_ranger = FALSE,
                   xgb_rounds = 60, n_boot = 20)
 res <- scr_select(scr_demo, "default", config = cfg, drop = "id",
                   date_col = "ref_date")
+#> Warning: 7 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.
 sc <- scr_scorecard(res)
 scr_reasons(sc, head(scr_demo, 5), k = 3)
 #>        reason_1 shortfall_1     reason_2 shortfall_2     reason_3 shortfall_3
 #>          <char>       <num>       <char>       <num>       <char>       <num>
-#> 1:  vl_score_01    29.55679 vl_redundant   15.813571  vl_score_05   10.310000
-#> 2:  vl_score_04    10.57786      vl_late    5.595000   ds_channel    5.387857
-#> 3:      vl_late    14.59500  vl_score_01    9.556786  vl_score_07    7.660714
+#> 1:  vl_score_01    29.83250 vl_redundant   15.813571  vl_score_05   10.277500
+#> 2:  vl_score_04    10.52429      vl_late    5.731429   ds_channel    5.387857
+#> 3:      vl_late    14.73143  vl_score_01    9.832500  vl_score_07    7.605357
 #> 4:    ds_region    14.61429      ds_band   13.170357 vl_redundant   11.813571
-#> 5: vl_redundant    23.81357  vl_score_05   10.310000  vl_score_01    9.556786
+#> 5: vl_redundant    23.81357  vl_score_05   10.277500  vl_score_01    9.832500
 ```

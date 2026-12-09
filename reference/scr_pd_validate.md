@@ -161,6 +161,7 @@ cfg <- scr_config(verbose = FALSE, nthread = 1, use_ranger = FALSE,
                   use_lightgbm = FALSE, xgb_rounds = 40, n_boot = 10)
 res <- scr_select(scr_demo, "default", config = cfg, drop = c("id", "churn"),
                   date_col = "ref_date")
+#> Warning: 7 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.
 sc <- scr_scorecard(res)
 pd <- scr_pd(scr_moc(scr_grades(sc, n_grades = 6, min_defaults = 10), "C", method = "ci_binomial"))
 # the validation panel: default flag at every month plus the grade at the
@@ -174,25 +175,25 @@ v <- scr_pd_validate(pd, pnl, id = "id", date = "date", default = "default",
                      grade = "grade", score = "score", by = "quarter")
 v
 #> <scr_pd_validation> target "default" | 8 quarterly cohorts, 12-month window | overall light: RED
-#>   portfolio: N 4,568 | D 562 | DR 12.30% vs pd_final 11.17% | Jeffreys p 0.0082 | binomial p 0.0088 (critical 547) | HL chi2 17.49 (p 0.0015) | multi-period z 2.54
+#>   portfolio: N 4,568 | D 562 | DR 12.30% vs pd_final 10.98% | Jeffreys p 0.0025 | binomial p 0.0026 (critical 538) | HL chi2 22.36 (p 0.0002) | multi-period z 2.94
 #>   grade       n     d       dr       pd    p_jeff   p_binom light 
-#>   1        3331   227    6.81%    5.84%    0.0092    0.0101 red   
-#>   2         532   110   20.68%   15.53%    0.0008    0.0009 red   
-#>   3         483   125   25.88%   27.84%    0.8320    0.8446 green 
-#>   4         222   100   45.05%   44.50%    0.4338    0.4605 green 
-#>   discrimination (score): AUC 0.7682 [0.7567, 0.7855] vs initial 0.7320 | S -3.54, p 0.9998 | KS 0.4177
-#>   stability: grade PSI 0.6775 (shift, adjusted shift) at cohort 2024-10-01 | MWB up - / down - | CV 1.137 vs 0.431 (p 0.2108)
+#>   1        3344   229    6.85%    5.53%    0.0006    0.0007 red   
+#>   2         519   108   20.81%   15.96%    0.0018    0.0021 red   
+#>   3         491   125   25.46%   28.16%    0.9096    0.9177 green 
+#>   4         214   100   46.73%   44.71%    0.2761    0.2995 green 
+#>   discrimination (score): AUC 0.7682 [0.7567, 0.7855] vs initial 0.7323 | S -3.51, p 0.9998 | KS 0.4177
+#>   stability: grade PSI 0.6786 (shift, adjusted shift) at cohort 2024-10-01 | MWB up - / down - | CV 1.146 vs 0.439 (p 0.2136)
 v$summary
 #>                    test     level   statistic      p_value  light
 #>                  <char>    <char>       <num>        <num> <char>
-#>  1:            jeffreys portfolio   0.1230298 0.0082335304    red
-#>  2: jeffreys_grades_red     grade   2.0000000 0.0007785527    red
-#>  3:            binomial portfolio 547.0000000 0.0087611629    red
-#>  4:              normal portfolio   2.4267455 0.0076174692    red
-#>  5:     hosmer_lemeshow portfolio  17.4937045 0.0015493685    red
-#>  6:        multi_period portfolio   2.5351099 0.0056206026    red
-#>  7:      auc_vs_initial portfolio  -3.5380895 0.9997984833  green
-#>  8:          psi_grades portfolio   0.6774666           NA    red
+#>  1:            jeffreys portfolio   0.1230298 0.0024652239    red
+#>  2: jeffreys_grades_red     grade   2.0000000 0.0006116766    red
+#>  3:            binomial portfolio 538.0000000 0.0026463906    red
+#>  4:              normal portfolio   2.8531784 0.0021642157    red
+#>  5:     hosmer_lemeshow portfolio  22.3558553 0.0001702398    red
+#>  6:        multi_period portfolio   2.9446802 0.0016164433    red
+#>  7:      auc_vs_initial portfolio  -3.5123302 0.9997779022  green
+#>  8:          psi_grades portfolio   0.6786004           NA    red
 #>  9: migration_mwb_upper portfolio          NA           NA   grey
-#> 10:    concentration_cv portfolio   1.1374651 0.2107767615  green
+#> 10:    concentration_cv portfolio   1.1458255 0.2135940874  green
 ```

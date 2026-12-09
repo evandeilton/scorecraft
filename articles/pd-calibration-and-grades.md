@@ -126,24 +126,33 @@ the panel: a sample of the development window, not the cycle.
 
 res <- scr_select(scr_demo, "default", config = cfg, drop = c("id", "churn"),
                   date_col = "ref_date")
+#> Warning: 6 feature(s) do not meet the binning constraints (see summary columns
+#> min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met;
+#> control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff):
+#> vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp,
+#> vl_partial_01__sp, vl_partial_02__sp.
+#> Warning: 1 feature(s) do not meet the binning constraints (see summary columns
+#> min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met;
+#> control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff):
+#> vl_hist_05__sp.
 sc <- scr_scorecard(res)
 sc
 #> <scr_scorecard> target "default" | 12 variables | higher_is_safer
 #>   scale: 600 points at odds 50:1 (safe:event), PDO 20 | alignment regression
-#>   score = 489.3836 + -27.4328 * logit | base_points = 539
-#>   train    n 2,800   AUC 0.7936 [0.7713, 0.8164]  KS 0.4456  Gini 0.5871
-#>   holdout  n 1,400   AUC 0.7320 [0.7024, 0.7650]  KS 0.3553  Gini 0.4640
-#>   score PSI (hold-out): 0.0191 - fixed: stable | adjusted (0.0181): shift
+#>   score = 489.0074 + -27.6025 * logit | base_points = 539
+#>   train    n 2,800   AUC 0.7935 [0.7712, 0.8168]  KS 0.4497  Gini 0.5870
+#>   holdout  n 1,400   AUC 0.7323 [0.7029, 0.7658]  KS 0.3555  Gini 0.4645
+#>   score PSI (hold-out): 0.0190 - fixed: stable | adjusted (0.0181): shift
 #> 
 #> Points (first rows)
-#>   vl_score_01                  (-Inf;33.360000]             -2.063      65
-#>   vl_score_01                  (33.360000;48.060000]        -0.620      19
-#>   vl_score_01                  (48.060000;53.880000]        -0.430      13
-#>   vl_score_01                  (53.880000;57.400000]         0.152      -5
-#>   vl_score_01                  (57.400000;59.750000]         0.314     -10
-#>   vl_score_01                  (59.750000;63.940000]         0.373     -12
-#>   vl_score_01                  (63.940000;+Inf]              0.796     -25
-#>   vl_redundant                 (-Inf;42.780000]             -0.828      23
+#>   vl_score_01                  (-Inf;33.36]                 -1.919      61
+#>   vl_score_01                  (33.36;48.06]                -0.621      20
+#>   vl_score_01                  (48.06;53.88]                -0.429      14
+#>   vl_score_01                  (53.88;57.4]                  0.152      -5
+#>   vl_score_01                  (57.4;59.75]                  0.317     -10
+#>   vl_score_01                  (59.75;63.94]                 0.373     -12
+#>   vl_score_01                  (63.94;+Inf]                  0.791     -25
+#>   vl_redundant                 (-Inf;42.78]                 -0.819      23
 #>   ... (+56 rows)
 ```
 
@@ -159,9 +168,9 @@ keeps its own alignment for the score. Passing an `scr_dr` object as
 cal <- scr_calibrate(sc, target = dr)
 cal
 #> <scr_pd_calibration> method intercept | CT 9.632% (scr_dr long-run average (8 quarterly cohorts)) | sample rate 14.500% | n 1,400
-#>   event ln(odds)* = -0.478368 +1.000000 * ln(odds)   [prior shift -0.464482]
-#>   alignment: I 0.078349 -> 0.556717 | S -0.950748 -> -0.950748
-#>   mean PD 13.905% -> 9.632% | AR observed 0.4640 -> 0.4640 | AR implied 0.5570 -> 0.5628
+#>   event ln(odds)* = -0.483603 +1.000000 * ln(odds)   [prior shift -0.464482]
+#>   alignment: I 0.065313 -> 0.548916 | S -0.956631 -> -0.956631
+#>   mean PD 13.947% -> 9.632% | AR observed 0.4645 -> 0.4645 | AR implied 0.5598 -> 0.5658
 ```
 
 Four methods are available. `"intercept"` is the prior-correction shift
@@ -193,10 +202,10 @@ compare <- rbindlist(lapply(c("intercept", "logodds_ab", "qmm", "scaling"), func
 compare
 #>        method mean_pd_before mean_pd_after slope_ratio auc_before auc_after
 #>        <char>          <num>         <num>       <num>      <num>     <num>
-#> 1:  intercept      0.1390455    0.09631563   1.0000000  0.7320065 0.7320065
-#> 2: logodds_ab      0.1390455    0.09631563   0.7737001  0.7320065 0.7320065
-#> 3:        qmm      0.1390455    0.09631563   0.9855380  0.7320065 0.7320065
-#> 4:    scaling      0.1390455    0.09631563   0.9461928  0.7320065 0.7320065
+#> 1:  intercept      0.1394692    0.09631563   1.0000000  0.7322699 0.7322699
+#> 2: logodds_ab      0.1394692    0.09631563   0.7695484  0.7322699 0.7322699
+#> 3:        qmm      0.1394692    0.09631563   0.9849859  0.7322699 0.7322699
+#> 4:    scaling      0.1394692    0.09631563   0.9451833  0.7322699 0.7322699
 ```
 
 ## 3. Rating grades
@@ -219,30 +228,30 @@ in `repairs`.
 gr <- scr_grades(sc, cal, n_grades = 7, min_obligors = 30, min_defaults = 10)
 gr
 #> <scr_grades> target "default" | 5 grades (geometric) on holdout | PD source: lra (sample default rate; pass `dr` for the series) | higher_is_safer
-#>   concentration: HHI 0.237 | CV 0.427 | HI 0.104 | repairs 2 | calibrated to CT 9.632%
+#>   concentration: HHI 0.237 | CV 0.431 | HI 0.106 | repairs 2 | calibrated to CT 9.632%
 #>   grade label    score_lo  score_hi      n  share   def       dr  pd_mean    pd_be
-#>   1     1+2+3      573.66       Inf    374  26.7%    12    3.21%    1.62%    3.21%
-#>   2     4          549.98    573.66    358  25.6%    37   10.34%    4.74%   10.34%
-#>   3     5          524.88    549.98    374  26.7%    58   15.51%    9.82%   15.51%
-#>   4     6          495.88    524.88    226  16.1%    72   31.86%   20.63%   31.86%
-#>   5     7            -Inf    495.88     68   4.9%    24   35.29%   41.80%   35.29%
-#>   repair (min_counts): 1 -> 2 | n 50, defaults 3 (minimum 30 / 10)
-#>   repair (min_counts): 1+2 -> 3 | n 158, defaults 5 (minimum 30 / 10)
+#>   1     1+2+3      573.55       Inf    375  26.8%    11    2.93%    1.62%    2.93%
+#>   2     4          549.80    573.55    365  26.1%    40   10.96%    4.73%   10.96%
+#>   3     5          524.61    549.80    370  26.4%    57   15.41%    9.91%   15.41%
+#>   4     6          495.48    524.61    222  15.9%    71   31.98%   20.82%   31.98%
+#>   5     7            -Inf    495.48     68   4.9%    24   35.29%   42.11%   35.29%
+#>   repair (min_counts): 1 -> 2 | n 45, defaults 2 (minimum 30 / 10)
+#>   repair (min_counts): 1+2 -> 3 | n 157, defaults 5 (minimum 30 / 10)
 gr$master_scale
-#> <scr_master_scale> 7 grades (geometric) | ratio between midpoints 2.188
+#> <scr_master_scale> 7 grades (geometric) | ratio between midpoints 2.194
 #>   grade  label         pd_lo     pd_mid      pd_hi
-#>   1      1            0.000%     0.423%     0.626%
-#>   2      2            0.626%     0.926%     1.369%
-#>   3      3            1.369%     2.026%     2.996%
-#>   4      4            2.996%     4.432%     6.556%
-#>   5      5            6.556%     9.698%    14.346%
-#>   6      6           14.346%    21.221%    31.391%
-#>   7      7           31.391%    46.435%   100.000%
+#>   1      1            0.000%     0.420%     0.622%
+#>   2      2            0.622%     0.921%     1.364%
+#>   3      3            1.364%     2.020%     2.992%
+#>   4      4            2.992%     4.432%     6.563%
+#>   5      5            6.563%     9.721%    14.397%
+#>   6      6           14.397%    21.323%    31.580%
+#>   7      7           31.580%    46.772%   100.000%
 gr$repairs
 #>          step merged   into                              reason
 #>        <char> <char> <char>                              <char>
-#> 1: min_counts      1      2  n 50, defaults 3 (minimum 30 / 10)
-#> 2: min_counts    1+2      3 n 158, defaults 5 (minimum 30 / 10)
+#> 1: min_counts      1      2  n 45, defaults 2 (minimum 30 / 10)
+#> 2: min_counts    1+2      3 n 157, defaults 5 (minimum 30 / 10)
 ```
 
 Seven grades were asked for and five survive: the two safest grades of
@@ -256,7 +265,7 @@ section 6 compares against.
 
 unlist(gr$concentration)
 #>       hhi        cv        hi         k 
-#> 0.2365388 0.4274270 0.1042568 5.0000000
+#> 0.2370704 0.4305253 0.1056517 5.0000000
 ```
 
 A master scale can also be supplied, when the institution already has
@@ -284,17 +293,17 @@ gs <- scr_grades(sc, cal, method = "supplied", master_scale = ms, min_defaults =
 gs$table[, .(grade, label, score_lo, score_hi, n, defaults, dr, pd_be)]
 #>    grade   label score_lo score_hi     n defaults         dr      pd_be
 #>    <int>  <char>    <num>    <num> <int>    <int>      <num>      <num>
-#> 1:     1 1+2+3+4 561.6578      Inf   528       24 0.04545455 0.04545455
-#> 2:     2       5 542.3952 561.6578   330       45 0.13636364 0.13636364
-#> 3:     3       6 521.9450 542.3952   292       52 0.17808219 0.17808219
-#> 4:     4       7 498.8061 521.9450   165       50 0.30303030 0.30303030
-#> 5:     5       8     -Inf 498.8061    85       32 0.37647059 0.37647059
+#> 1:     1 1+2+3+4 561.5068      Inf   533       24 0.04502814 0.04502814
+#> 2:     2       5 542.2441 561.5068   331       46 0.13897281 0.13897281
+#> 3:     3       6 521.7940 542.2441   283       51 0.18021201 0.18021201
+#> 4:     4       7 498.6550 521.7940   164       48 0.29268293 0.29268293
+#> 5:     5       8     -Inf 498.6550    89       34 0.38202247 0.38202247
 gs$repairs
 #>          step merged   into                              reason
 #>        <char> <char> <char>                              <char>
-#> 1: min_counts      1      2  n 55, defaults 3 (minimum 30 / 10)
-#> 2: min_counts    1+2      3 n 139, defaults 4 (minimum 30 / 10)
-#> 3: min_counts  1+2+3      4 n 289, defaults 8 (minimum 30 / 10)
+#> 1: min_counts      1      2  n 54, defaults 3 (minimum 30 / 10)
+#> 2: min_counts    1+2      3 n 144, defaults 4 (minimum 30 / 10)
+#> 3: min_counts  1+2+3      4 n 294, defaults 9 (minimum 30 / 10)
 ```
 
 ### The two-pass path: grade PDs from the cohort series
@@ -330,11 +339,11 @@ identical(gr2$breaks, gr$breaks)
 gr2$table[, .(grade, label, n, dr, pd_mean, pd_be, n_series, t_series)]
 #>    grade  label     n         dr    pd_mean     pd_be n_series t_series
 #>    <int> <char> <int>      <num>      <num>     <num>    <int>    <int>
-#> 1:     1  1+2+3   374 0.03208556 0.01624829 0.0458954     3113        8
-#> 2:     2      4   358 0.10335196 0.04740790 0.1350180      565        8
-#> 3:     3      5   374 0.15508021 0.09823309 0.1785132      354        8
-#> 4:     4      6   226 0.31858407 0.20634023 0.2193476      391        8
-#> 5:     5      7    68 0.35294118 0.41795483 0.4082335      185        8
+#> 1:     1  1+2+3   375 0.02933333 0.01615046 0.0458954     3113        8
+#> 2:     2      4   365 0.10958904 0.04734623 0.1350180      565        8
+#> 3:     3      5   370 0.15405405 0.09905803 0.1785132      354        8
+#> 4:     4      6   222 0.31981982 0.20817633 0.2193476      391        8
+#> 5:     5      7    68 0.35294118 0.42113931 0.4082335      185        8
 gr2$ledger[action == "grade_pd_source", detail]
 #> [1] "grade PD from the long-run average of 8 cohorts (quarter)"
 ```
@@ -369,15 +378,15 @@ gm <- scr_moc(gm, "A", value = 0.001,
               reason = "unlikeliness-to-pay trigger not available before 2024")
 gm
 #> <scr_grades> target "default" | 5 grades (geometric) on holdout | PD source: lra | higher_is_safer
-#>   concentration: HHI 0.237 | CV 0.427 | HI 0.104 | repairs 2 | calibrated to CT 9.632%
+#>   concentration: HHI 0.237 | CV 0.431 | HI 0.106 | repairs 2 | calibrated to CT 9.632%
 #>   grade label    score_lo  score_hi      n  share   def       dr  pd_mean    pd_be
-#>   1     1+2+3      573.66       Inf    374  26.7%    12    3.21%    1.62%    4.59%
-#>   2     4          549.98    573.66    358  25.6%    37   10.34%    4.74%   13.50%
-#>   3     5          524.88    549.98    374  26.7%    58   15.51%    9.82%   17.85%
-#>   4     6          495.88    524.88    226  16.1%    72   31.86%   20.63%   21.93%
-#>   5     7            -Inf    495.88     68   4.9%    24   35.29%   41.80%   40.82%
-#>   repair (min_counts): 1 -> 2 | n 50, defaults 3 (minimum 30 / 10)
-#>   repair (min_counts): 1+2 -> 3 | n 158, defaults 5 (minimum 30 / 10)
+#>   1     1+2+3      573.55       Inf    375  26.8%    11    2.93%    1.62%    4.59%
+#>   2     4          549.80    573.55    365  26.1%    40   10.96%    4.73%   13.50%
+#>   3     5          524.61    549.80    370  26.4%    57   15.41%    9.91%   17.85%
+#>   4     6          495.48    524.61    222  15.9%    71   31.98%   20.82%   21.93%
+#>   5     7            -Inf    495.48     68   4.9%    24   35.29%   42.11%   40.82%
+#>   repair (min_counts): 1 -> 2 | n 45, defaults 2 (minimum 30 / 10)
+#>   repair (min_counts): 1+2 -> 3 | n 157, defaults 5 (minimum 30 / 10)
 #>   margin of conservatism (active, mean over grades): C 248.1 bp | A 10.0 bp
 ```
 
@@ -407,12 +416,12 @@ pd
 #> <scr_pd> target "default" | bcb | retail_other | floor 0.05% | 5 grades | ttc
 #>   calibration: intercept to CT 9.632% | grades: geometric, PD source lra | HHI 0.237
 #>   grade  score_lo  score_hi      n    pd_be   moc_a   moc_b   moc_c   pd_moc pd_final floor
-#>   1        573.66       Inf    374    4.59%    10.0     0.0    70.1    5.39%    5.39%      
-#>   2        549.98    573.66    358   13.50%    10.0     0.0   339.8   17.00%   17.00%      
-#>   3        524.88    549.98    374   17.85%    10.0     0.0   206.8   20.02%   20.02%      
-#>   4        495.88    524.88    226   21.93%    10.0     0.0   262.8   24.66%   24.66%      
-#>   5          -Inf    495.88     68   40.82%    10.0     0.0   361.1   44.53%   44.53%      
-#>   portfolio: PD_BE 14.971% | MoC 230.8 bp (A/B/C in bp) | PD_final 17.279% | 0.0% of obligors at the floor
+#>   1        573.55       Inf    375    4.59%    10.0     0.0    70.1    5.39%    5.39%      
+#>   2        549.80    573.55    365   13.50%    10.0     0.0   339.8   17.00%   17.00%      
+#>   3        524.61    549.80    370   17.85%    10.0     0.0   206.8   20.02%   20.02%      
+#>   4        495.48    524.61    222   21.93%    10.0     0.0   262.8   24.66%   24.66%      
+#>   5          -Inf    495.48     68   40.82%    10.0     0.0   361.1   44.53%   44.53%      
+#>   portfolio: PD_BE 14.928% | MoC 231.2 bp (A/B/C in bp) | PD_final 17.241% | 0.0% of obligors at the floor
 ```
 
 The floor does not bind on this portfolio, whose safest grade sits above
@@ -424,10 +433,10 @@ follow the number from the sample default rate to the final PD:
 pd$table[, .(grade, label, n, dr, pd_be, moc_a, moc_c, pd_moc, floor, pd_final, floor_applied)]
 #>    grade  label     n         dr     pd_be moc_a      moc_c     pd_moc floor
 #>    <int> <char> <int>      <num>     <num> <num>      <num>      <num> <num>
-#> 1:     1  1+2+3   374 0.03208556 0.0458954 0.001 0.00700703 0.05390243 5e-04
-#> 2:     2      4   358 0.10335196 0.1350180 0.001 0.03397735 0.16999532 5e-04
-#> 3:     3      5   374 0.15508021 0.1785132 0.001 0.02068181 0.20019497 5e-04
-#> 4:     4      6   226 0.31858407 0.2193476 0.001 0.02628224 0.24662989 5e-04
+#> 1:     1  1+2+3   375 0.02933333 0.0458954 0.001 0.00700703 0.05390243 5e-04
+#> 2:     2      4   365 0.10958904 0.1350180 0.001 0.03397735 0.16999532 5e-04
+#> 3:     3      5   370 0.15405405 0.1785132 0.001 0.02068181 0.20019497 5e-04
+#> 4:     4      6   222 0.31981982 0.2193476 0.001 0.02628224 0.24662989 5e-04
 #> 5:     5      7    68 0.35294118 0.4082335 0.001 0.03611214 0.44534566 5e-04
 #>      pd_final floor_applied
 #>         <num>        <lgcl>
@@ -462,11 +471,11 @@ new <- head(scr_demo, 5)
 scr_apply(pd, new)
 #>       score score_points grade         pd     pd_be  pd_final
 #>       <num>        <num> <int>      <num>     <num>     <num>
-#> 1: 547.9025          549     3 0.07012120 0.1785132 0.2001950
-#> 2: 563.4982          563     2 0.04207424 0.1350180 0.1699953
-#> 3: 559.3652          560     2 0.04824125 0.1350180 0.1699953
-#> 4: 503.6397          503     4 0.25907215 0.2193476 0.2466299
-#> 5: 527.7110          528     3 0.13181029 0.1785132 0.2001950
+#> 1: 547.0411          548     3 0.07174358 0.1785132 0.2001950
+#> 2: 564.0232          564     2 0.04113994 0.1350180 0.1699953
+#> 3: 559.6272          560     2 0.04758819 0.1350180 0.1699953
+#> 4: 503.9151          503     4 0.25624478 0.2193476 0.2466299
+#> 5: 528.0718          528     3 0.12979380 0.1785132 0.2001950
 predict(pd, score = c(480, 560, 640), type = "pd_final")
 #> [1] 0.44534566 0.16999532 0.05390243
 ```
@@ -478,8 +487,8 @@ cat(tail(sql, 6), sep = "\n")
 #> -- Block 4: rating grade and final PD from the score cut points (5 grades, higher_is_safer)
 #> SELECT
 #>     s.*,
-#>     CASE WHEN score <= 495.88083627109074 THEN 5 WHEN score <= 524.87754295396064 THEN 4 WHEN score <= 549.9832863858478 THEN 3 WHEN score <= 573.65631557324355 THEN 2 ELSE 1 END AS grade,
-#>     CASE WHEN score <= 495.88083627109074 THEN 0.44534566116911861 WHEN score <= 524.87754295396064 THEN 0.24662988720215417 WHEN score <= 549.9832863858478 THEN 0.20019497169043285 WHEN score <= 573.65631557324355 THEN 0.16999532280897653 ELSE 0.053902431423799725 END AS pd_final
+#>     CASE WHEN score <= 495.47708399116868 THEN 5 WHEN score <= 524.60673797625088 THEN 4 WHEN score <= 549.79804374881564 THEN 3 WHEN score <= 573.54510420756048 THEN 2 ELSE 1 END AS grade,
+#>     CASE WHEN score <= 495.47708399116868 THEN 0.44534566116911861 WHEN score <= 524.60673797625088 THEN 0.24662988720215417 WHEN score <= 549.79804374881564 THEN 0.20019497169043285 WHEN score <= 573.54510420756048 THEN 0.16999532280897653 ELSE 0.053902431423799725 END AS pd_final
 #> FROM score_scr s;
 ```
 
@@ -496,9 +505,9 @@ DBI::dbDisconnect(con, shutdown = TRUE)
 ref <- scr_apply(pd, head(scr_demo, 300))
 head(got[, c("score", "grade", "pd_final")], 3)
 #>      score grade  pd_final
-#> 1 547.9025     3 0.2001950
-#> 2 563.4982     2 0.1699953
-#> 3 559.3652     2 0.1699953
+#> 1 547.0411     3 0.2001950
+#> 2 564.0232     2 0.1699953
+#> 3 559.6272     2 0.1699953
 all.equal(got$score, ref$score)
 #> [1] TRUE
 identical(as.integer(got$grade), ref$grade)
@@ -550,8 +559,8 @@ v
 #>   3         354    63   17.80%   20.02%    0.8524    0.8676 green 
 #>   4         391    86   21.99%   24.66%    0.8905    0.9014 green 
 #>   5         185    76   41.08%   44.53%    0.8276    0.8459 green 
-#>   discrimination (score): AUC 0.7564 [0.7344, 0.7781] vs initial 0.7320 | S -2.07, p 0.9806 | KS 0.4027
-#>   stability: grade PSI 0.8093 (shift, adjusted shift) at cohort 2024-10-01 | MWB up - / down - | CV 1.228 vs 0.427 (p 0.1787)
+#>   discrimination (score): AUC 0.7564 [0.7344, 0.7781] vs initial 0.7323 | S -2.04, p 0.9796 | KS 0.4027
+#>   stability: grade PSI 0.8053 (shift, adjusted shift) at cohort 2024-10-01 | MWB up - / down - | CV 1.228 vs 0.431 (p 0.1797)
 ```
 
 The summary is one row per test with its statistic, p-value and light;
@@ -569,10 +578,10 @@ v$summary
 #>  4:              normal portfolio  -3.25522683 0.9994335  green
 #>  5:     hosmer_lemeshow portfolio  12.39874981 0.0297142  green
 #>  6:        multi_period portfolio -11.37920324 1.0000000  green
-#>  7:      auc_vs_initial portfolio  -2.06711703 0.9806384  green
-#>  8:          psi_grades portfolio   0.80929057        NA    red
+#>  7:      auc_vs_initial portfolio  -2.04478039 0.9795617  green
+#>  8:          psi_grades portfolio   0.80525730        NA    red
 #>  9: migration_mwb_upper portfolio           NA        NA   grey
-#> 10:    concentration_cv portfolio   1.22780076 0.1787422  green
+#> 10:    concentration_cv portfolio   1.22780076 0.1796742  green
 ```
 
 One red, and it is readable. The one-sided tests are green on every
@@ -604,9 +613,9 @@ v$portfolio[, .(cohort, n, d, pd, dr, p_jeffreys, light)]
 head(v$stability$psi, 3)
 #>        cohort     n       psi flag_fixed   critical flag_adjusted
 #>        <Date> <int>     <num>     <char>      <num>        <char>
-#> 1: 2023-01-01   600 0.7193077      shift 0.02258983         shift
-#> 2: 2023-04-01   590 0.7350517      shift 0.02285785         shift
-#> 3: 2023-07-01   572 0.7637185      shift 0.02336389         shift
+#> 1: 2023-01-01   600 0.7156003      shift 0.02258983         shift
+#> 2: 2023-04-01   590 0.7312906      shift 0.02285785         shift
+#> 3: 2023-07-01   572 0.7595381      shift 0.02336389         shift
 ```
 
 ### Migration
@@ -768,8 +777,8 @@ pd$moc_ledger[, .(id, category, method, level, grade, value, reason, active)]
 pd$repairs
 #>          step merged   into                              reason
 #>        <char> <char> <char>                              <char>
-#> 1: min_counts      1      2  n 50, defaults 3 (minimum 30 / 10)
-#> 2: min_counts    1+2      3 n 158, defaults 5 (minimum 30 / 10)
+#> 1: min_counts      1      2  n 45, defaults 2 (minimum 30 / 10)
+#> 2: min_counts    1+2      3 n 157, defaults 5 (minimum 30 / 10)
 pd$ledger[, .(action, detail)]
 #>             action
 #>             <char>
@@ -782,9 +791,9 @@ pd$ledger[, .(action, detail)]
 #>                                                                                                                            detail
 #>                                                                                                                            <char>
 #> 1:                                                                      grade PD from the long-run average of 8 cohorts (quarter)
-#> 2: 5 grades (geometric, from 7) on sample holdout | min obligors 30, min defaults 10 | 2 merge(s) | HHI 0.237, CV 0.427, HI 0.104
+#> 2: 5 grades (geometric, from 7) on sample holdout | min obligors 30, min defaults 10 | 2 merge(s) | HHI 0.237, CV 0.431, HI 0.106
 #> 3:                                               ci_timeseries | mean 248.1 bp | estimation error, ci_timeseries at 95% one-sided
 #> 4:                                                  manual | mean 10.0 bp | unlikeliness-to-pay trigger not available before 2024
 #> 5:                                                                                             PD floor 0.05% (retail_other, bcb)
-#> 6:                                       5 grades | portfolio PD 14.971% -> 17.279% (MoC 230.8 bp) -> 17.279% | 0.0% at the floor
+#> 6:                                       5 grades | portfolio PD 14.928% -> 17.241% (MoC 231.2 bp) -> 17.241% | 0.0% at the floor
 ```

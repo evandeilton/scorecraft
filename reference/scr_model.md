@@ -62,11 +62,12 @@ cfg <- scr_config(verbose = FALSE, nthread = 1, use_ranger = FALSE,
 sp <- scr_split(scr_demo, "default", date_col = "ref_date", drop = "id")
 #>   OOT: 4 period(s) in train, 2 in hold-out (hold-out starts at 2026-05-01, 33.3% of rows)
 md <- scr_model(scr_bin(scr_triage(sp, cfg), cfg), cfg)
+#> Warning: 7 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.
 md
 #> <scr_models> 3 model(s) | pool 12 | approved 12 | relaxation: none
-#>   glmnet    AUC 0.7267 [0.6893, 0.7663]  KS 0.3335  votes 12
-#>   xgboost   AUC 0.7294 [0.6859, 0.7716]  KS 0.3540  votes 12
-#>   lightgbm  AUC 0.7206 [0.6782, 0.7615]  KS 0.3410  votes 12
+#>   glmnet    AUC 0.7267 [0.6889, 0.7663]  KS 0.3357  votes 12
+#>   xgboost   AUC 0.7298 [0.6889, 0.7712]  KS 0.3535  votes 12
+#>   lightgbm  AUC 0.7236 [0.6810, 0.7642]  KS 0.3440  votes 12
 md$consensus$selected
 #>  [1] "vl_score_01"  "vl_redundant" "vl_score_04"  "ds_band"      "vl_late"     
 #>  [6] "ds_region"    "vl_score_06"  "vl_score_05"  "vl_score_07"  "ds_channel"  

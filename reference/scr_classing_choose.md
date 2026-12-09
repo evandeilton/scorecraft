@@ -74,10 +74,11 @@ cfg <- scr_config(verbose = FALSE, nthread = 1, use_ranger = FALSE,
 d <- scr_demo[, c("default", "ref_date", "ds_region", "ds_band", "vl_score_01",
                   "vl_score_02", "vl_score_05", "vl_score_10", "vl_hist_01")]
 res <- scr_select(d, "default", config = cfg, date_col = "ref_date")
+#> Warning: 1 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp.
 lab <- scr_coarse_classing(res)
 lab <- scr_classing_choose(lab, drop = "vl_score_10",
                            reason = "not available at decision time")
 lab
-#> <scr_classing> target "default" | opened 2026-12-06 00:15 by runner | 8 variables | 0 proposals: 0 accepted, 0 discarded
+#> <scr_classing> target "default" | opened 2026-12-09 21:03 by runner | 8 variables | 0 proposals: 0 accepted, 0 discarded
 #>   final choice: 5 variables | consensus 6 | force: (none) | drop: vl_score_10
 ```
