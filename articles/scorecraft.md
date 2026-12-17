@@ -108,7 +108,7 @@ res <- scr_select(scr_demo, "default", config = cfg, drop = c("id", "churn"),
 res
 #> <scr_result> target "default"
 #>   4,200 rows (train 2,800 / hold-out 1,400) | split out-of-time at 2026-05-01
-#>   event: 14.25% on train, 14.50% on hold-out | 1.1s
+#>   event: 14.25% on train, 14.50% on hold-out | 0.9s
 #>   convention: risk (target=1 is the bad case)
 #> 
 #> Funnel
@@ -475,16 +475,16 @@ length(sql)
 #> [1] 576
 cat(grep("^-- (Scale|score =)", sql, value = TRUE), sep = "\n")
 #> -- Scale: 600 points at odds 50:1 (safe:event), PDO 20 | higher_is_safer
-#> -- score = 488.64500847177516 + -27.731628030542165 * logit | base_points = 539
+#> -- score = 488.6450084717751 + -27.731628030542179 * logit | base_points = 539
 i <- max(which(sql == "SELECT"))
 cat(sql[i:(i + 6)], sep = "\n")
 #> SELECT
 #>     id,
 #>     ref_date,
-#>     538.71171457023888
-#>       + -33.171157784988416 * vl_score_01_woe
-#>       + -29.393716290733909 * vl_redundant_woe
-#>       + -33.6443860911372 * vl_score_03_woe
+#>     538.71171457023877
+#>       + -33.171157784988424 * vl_score_01_woe
+#>       + -29.393716290733934 * vl_redundant_woe
+#>       + -33.644386091137221 * vl_score_03_woe
 ```
 
 The claim that R and SQL agree is tested in the package; here it is also
@@ -707,11 +707,11 @@ d$ref_date <- as.character(d$ref_date)
 DBI::dbWriteTable(con, "dtm", d)
 nrow(scr_fetch(con, "dtm", sample_frac = 0.5, seed = 42))
 #> SQL: select * from dtm where ((abs(random()) % 1000000) / 1000000.0) <= 0.5
-#> [1] 2122
+#> [1] 2113
 nrow(scr_fetch(con, "dtm", max_rows = 1000))
 #>   cap of 1,000 rows: fraction reduced from 1.0000 to 0.2381 (table has 4,200)
 #> SQL: select * from dtm where ((abs(random()) % 1000000) / 1000000.0) <= 0.23809523809523808
-#> [1] 1014
+#> [1] 1021
 ```
 
 [`scr_fetch()`](https://evandeilton.github.io/scorecraft/reference/scr_fetch.md)

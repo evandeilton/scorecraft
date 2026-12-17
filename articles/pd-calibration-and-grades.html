@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">scorecraft</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -76,7 +76,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>PD calibration and rating grades</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/evandeilton/scorecraft/blob/v0.3.4/vignettes/articles/pd-calibration-and-grades.Rmd" class="external-link"><code>vignettes/articles/pd-calibration-and-grades.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/evandeilton/scorecraft/blob/main/vignettes/articles/pd-calibration-and-grades.Rmd" class="external-link"><code>vignettes/articles/pd-calibration-and-grades.Rmd</code></a></small>
       <div class="d-none name"><code>pd-calibration-and-grades.Rmd</code></div>
     </div>
 
@@ -520,8 +520,8 @@ another for the final PD.</p>
 <span><span class="co">#&gt; -- Block 4: rating grade and final PD from the score cut points (5 grades, higher_is_safer)</span></span>
 <span><span class="co">#&gt; SELECT</span></span>
 <span><span class="co">#&gt;     s.*,</span></span>
-<span><span class="co">#&gt;     CASE WHEN score &lt;= 490.62059268984075 THEN 5 WHEN score &lt;= 524.654883759177 THEN 4 WHEN score &lt;= 553.50479714904179 THEN 3 WHEN score &lt;= 580.71562273023721 THEN 2 ELSE 1 END AS grade,</span></span>
-<span><span class="co">#&gt;     CASE WHEN score &lt;= 490.62059268984075 THEN 0.45004848320152935 WHEN score &lt;= 524.654883759177 THEN 0.25266640904865828 WHEN score &lt;= 553.50479714904179 THEN 0.19464173305366364 WHEN score &lt;= 580.71562273023721 THEN 0.13968429846983249 ELSE 0.0512398383380319 END AS pd_final</span></span>
+<span><span class="co">#&gt;     CASE WHEN score &lt;= 490.62059268984075 THEN 5 WHEN score &lt;= 524.654883759177 THEN 4 WHEN score &lt;= 553.50479714904168 THEN 3 WHEN score &lt;= 580.71562273023721 THEN 2 ELSE 1 END AS grade,</span></span>
+<span><span class="co">#&gt;     CASE WHEN score &lt;= 490.62059268984075 THEN 0.45004848320152935 WHEN score &lt;= 524.654883759177 THEN 0.25266640904865828 WHEN score &lt;= 553.50479714904168 THEN 0.19464173305366364 WHEN score &lt;= 580.71562273023721 THEN 0.13968429846983249 ELSE 0.0512398383380319 END AS pd_final</span></span>
 <span><span class="co">#&gt; FROM score_scr s;</span></span></code></pre></div>
 <p>The SQL is run on a few hundred rows in DuckDB and compared with
 <code><a href="../reference/scr_apply.html">scr_apply()</a></code>: the score, the grade and the final PD are the
