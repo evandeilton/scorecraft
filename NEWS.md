@@ -1,3 +1,9 @@
+# scorecraft 0.3.5
+
+* The 21 slowest test files are skipped on CRAN to keep the check under 10
+  minutes on Windows. They run in GitHub Actions and locally with
+  `NOT_CRAN = "true"`. The functions are the same as in 0.3.4.
+
 # scorecraft 0.3.4
 
 * The tests of `scr_calibrate()` and `scr_score_gains()` check properties that

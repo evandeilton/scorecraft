@@ -20,6 +20,9 @@ jobs:
         config:
           - {os: macos-latest,   r: 'release'}
           - {os: windows-latest, r: 'release'}
+          # Checks as CRAN does on Windows r-devel: NOT_CRAN=false skips the slow
+          # test files, so this job tracks CRAN's 10-minute limit.
+          - {os: windows-latest, r: 'devel', cran-mode: true}
           # R-devel has no binaries: every dependency compiles from source. The
           # heavy optional Suggests (duckdb, lightgbm) are left out there; the
           # tests and vignettes that need them skip themselves.
@@ -49,6 +52,12 @@ jobs:
         with:
           extra-packages: any::rcmdcheck, github::evandeilton/OptimalBinningWoE ${{ matrix.config.skip-pkgs && format(', {0}', matrix.config.skip-pkgs) || '' }}
           needs: check
+
+      # setup-r sets NOT_CRAN=true; only the CRAN-mode job switches it to false.
+      - name: Check as CRAN does (NOT_CRAN=false)
+        if: matrix.config.cran-mode
+        shell: bash
+        run: echo "NOT_CRAN=false" >> "$GITHUB_ENV"
 
       - uses: r-lib/actions/check-r-package@v2
         with:
