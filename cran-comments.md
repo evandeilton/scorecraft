@@ -11,7 +11,7 @@ in GitHub Actions.
 
 * This update changes tests only. Some expectations of version 0.3.3 depend on
   the cut points and other output of 'OptimalBinningWoE' and fail with its
-  version 1.16.1 (in submission). They now check properties that hold for any
+  next version, 1.16.1. They now check properties that hold for any
   bins, and two tests tied to the engine's output are skipped. The tests pass
   with 'OptimalBinningWoE' 1.15.0 and 1.16.1.
 
