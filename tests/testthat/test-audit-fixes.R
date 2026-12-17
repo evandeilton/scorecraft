@@ -1,3 +1,7 @@
+# Slow file: runs when NOT_CRAN is "true", skipped on CRAN to keep the check
+# under 10 minutes on Windows.
+skip_on_cran()
+
 # The eleven items the documentation audit flagged as needing a code change:
 # each one with its argument validation and the flow it changes.
 

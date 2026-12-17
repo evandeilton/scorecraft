@@ -1,3 +1,7 @@
+# Slow file: runs when NOT_CRAN is "true", skipped on CRAN to keep the check
+# under 10 minutes on Windows.
+skip_on_cran()
+
 # PD module: master scale, calibration of the alignment, grades on the score,
 # margin of conservatism, floors, migration, validation battery, PIT/TTC
 # bridge, SQL equivalence, backends and the workbook.

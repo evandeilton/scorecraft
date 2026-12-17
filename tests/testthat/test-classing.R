@@ -1,3 +1,7 @@
+# Slow file: runs when NOT_CRAN is "true", skipped on CRAN to keep the check
+# under 10 minutes on Windows.
+skip_on_cran()
+
 lab_demo <- function() scr_coarse_classing(res_demo(), author = "tester")
 
 test_that("the lab opens on every binned variable and views a variable", {
