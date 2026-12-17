@@ -1,3 +1,10 @@
+# scorecraft 0.3.4
+
+* The tests of `scr_calibrate()` and `scr_score_gains()` check properties that
+  hold for any bins fitted by 'OptimalBinningWoE', and two tests tied to the
+  output of the binning engine are skipped. No change to the functions of the
+  package.
+
 # scorecraft 0.3.3
 
 * The test of `scr_cutoff()` checks that the KS at any cut does not exceed
