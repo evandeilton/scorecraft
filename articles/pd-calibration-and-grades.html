@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">scorecraft</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -207,23 +207,23 @@ the cycle.</p>
 <span><span class="co">#&gt; vl_hist_05__sp.</span></span>
 <span><span class="va">sc</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scr_scorecard.html">scr_scorecard</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span>
 <span><span class="va">sc</span></span>
-<span><span class="co">#&gt; &lt;scr_scorecard&gt; target "default" | 12 variables | higher_is_safer</span></span>
+<span><span class="co">#&gt; &lt;scr_scorecard&gt; target "default" | 15 variables | higher_is_safer</span></span>
 <span><span class="co">#&gt;   scale: 600 points at odds 50:1 (safe:event), PDO 20 | alignment regression</span></span>
-<span><span class="co">#&gt;   score = 489.0074 + -27.6025 * logit | base_points = 539</span></span>
-<span><span class="co">#&gt;   train    n 2,800   AUC 0.7935 [0.7712, 0.8168]  KS 0.4497  Gini 0.5870</span></span>
-<span><span class="co">#&gt;   holdout  n 1,400   AUC 0.7323 [0.7029, 0.7658]  KS 0.3555  Gini 0.4645</span></span>
-<span><span class="co">#&gt;   score PSI (hold-out): 0.0190 - fixed: stable | adjusted (0.0181): shift</span></span>
+<span><span class="co">#&gt;   score = 488.6450 + -27.7316 * logit | base_points = 539</span></span>
+<span><span class="co">#&gt;   train    n 2,800   AUC 0.8176 [0.7927, 0.8383]  KS 0.4958  Gini 0.6352</span></span>
+<span><span class="co">#&gt;   holdout  n 1,400   AUC 0.7510 [0.7205, 0.7847]  KS 0.3853  Gini 0.5021</span></span>
+<span><span class="co">#&gt;   score PSI (hold-out): 0.0078 - fixed: stable | adjusted (0.0181): stable</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Points (first rows)</span></span>
-<span><span class="co">#&gt;   vl_score_01                  (-Inf;33.36]                 -1.919      61</span></span>
-<span><span class="co">#&gt;   vl_score_01                  (33.36;48.06]                -0.621      20</span></span>
+<span><span class="co">#&gt;   vl_score_01                  (-Inf;33.36]                 -1.919      64</span></span>
+<span><span class="co">#&gt;   vl_score_01                  (33.36;48.06]                -0.621      21</span></span>
 <span><span class="co">#&gt;   vl_score_01                  (48.06;53.88]                -0.429      14</span></span>
 <span><span class="co">#&gt;   vl_score_01                  (53.88;57.4]                  0.152      -5</span></span>
-<span><span class="co">#&gt;   vl_score_01                  (57.4;59.75]                  0.317     -10</span></span>
+<span><span class="co">#&gt;   vl_score_01                  (57.4;59.75]                  0.317     -11</span></span>
 <span><span class="co">#&gt;   vl_score_01                  (59.75;63.94]                 0.373     -12</span></span>
-<span><span class="co">#&gt;   vl_score_01                  (63.94;+Inf]                  0.791     -25</span></span>
-<span><span class="co">#&gt;   vl_redundant                 (-Inf;42.78]                 -0.819      23</span></span>
-<span><span class="co">#&gt;   ... (+56 rows)</span></span></code></pre></div>
+<span><span class="co">#&gt;   vl_score_01                  (63.94;+Inf]                  0.791     -26</span></span>
+<span><span class="co">#&gt;   vl_redundant                 (-Inf;42.78]                 -0.819      24</span></span>
+<span><span class="co">#&gt;   ... (+80 rows)</span></span></code></pre></div>
 <p><code><a href="../reference/scr_calibrate.html">scr_calibrate()</a></code> re-anchors the probability to the
 central tendency (CT) without touching the points: it returns a
 <strong>new</strong> alignment <code>(I*, S*)</code> whose
@@ -235,9 +235,9 @@ average and records where the CT came from.</p>
 <code class="sourceCode R"><span><span class="va">cal</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scr_calibrate.html">scr_calibrate</a></span><span class="op">(</span><span class="va">sc</span>, target <span class="op">=</span> <span class="va">dr</span><span class="op">)</span></span>
 <span><span class="va">cal</span></span>
 <span><span class="co">#&gt; &lt;scr_pd_calibration&gt; method intercept | CT 9.632% (scr_dr long-run average (8 quarterly cohorts)) | sample rate 14.500% | n 1,400</span></span>
-<span><span class="co">#&gt;   event ln(odds)* = -0.483603 +1.000000 * ln(odds)   [prior shift -0.464482]</span></span>
-<span><span class="co">#&gt;   alignment: I 0.065313 -&gt; 0.548916 | S -0.956631 -&gt; -0.956631</span></span>
-<span><span class="co">#&gt;   mean PD 13.947% -&gt; 9.632% | AR observed 0.4645 -&gt; 0.4645 | AR implied 0.5598 -&gt; 0.5658</span></span></code></pre></div>
+<span><span class="co">#&gt;   event ln(odds)* = -0.529340 +1.000000 * ln(odds)   [prior shift -0.464482]</span></span>
+<span><span class="co">#&gt;   alignment: I 0.052753 -&gt; 0.582093 | S -0.961105 -&gt; -0.961105</span></span>
+<span><span class="co">#&gt;   mean PD 14.175% -&gt; 9.632% | AR observed 0.5021 -&gt; 0.5021 | AR implied 0.6187 -&gt; 0.6265</span></span></code></pre></div>
 <p>Four methods are available. <code>"intercept"</code> is the
 prior-correction shift of King and Zeng, refined by a one-dimensional
 root so that the mean PD equals the CT exactly; the slope is untouched,
@@ -266,10 +266,10 @@ ln(odds) never changes the AUC of the hold-out.</p>
 <span><span class="va">compare</span></span>
 <span><span class="co">#&gt;        method mean_pd_before mean_pd_after slope_ratio auc_before auc_after</span></span>
 <span><span class="co">#&gt;        &lt;char&gt;          &lt;num&gt;         &lt;num&gt;       &lt;num&gt;      &lt;num&gt;     &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:  intercept      0.1394692    0.09631563   1.0000000  0.7322699 0.7322699</span></span>
-<span><span class="co">#&gt; 2: logodds_ab      0.1394692    0.09631563   0.7695484  0.7322699 0.7322699</span></span>
-<span><span class="co">#&gt; 3:        qmm      0.1394692    0.09631563   0.9849859  0.7322699 0.7322699</span></span>
-<span><span class="co">#&gt; 4:    scaling      0.1394692    0.09631563   0.9451833  0.7322699 0.7322699</span></span></code></pre></div>
+<span><span class="co">#&gt; 1:  intercept      0.1417526    0.09631563   1.0000000  0.7510278 0.7510278</span></span>
+<span><span class="co">#&gt; 2: logodds_ab      0.1417526    0.09631563   0.7323641  0.7510278 0.7510278</span></span>
+<span><span class="co">#&gt; 3:        qmm      0.1417526    0.09631563   0.9806360  0.7510278 0.7510278</span></span>
+<span><span class="co">#&gt; 4:    scaling      0.1417526    0.09631563   0.9412813  0.7510278 0.7510278</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="rating-grades">3. Rating grades<a class="anchor" aria-label="anchor" href="#rating-grades"></a>
@@ -290,30 +290,30 @@ monotone. Every merge is recorded in <code>repairs</code>.</p>
 <code class="sourceCode R"><span><span class="va">gr</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scr_grades.html">scr_grades</a></span><span class="op">(</span><span class="va">sc</span>, <span class="va">cal</span>, n_grades <span class="op">=</span> <span class="fl">7</span>, min_obligors <span class="op">=</span> <span class="fl">30</span>, min_defaults <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
 <span><span class="va">gr</span></span>
 <span><span class="co">#&gt; &lt;scr_grades&gt; target "default" | 5 grades (geometric) on holdout | PD source: lra (sample default rate; pass `dr` for the series) | higher_is_safer</span></span>
-<span><span class="co">#&gt;   concentration: HHI 0.237 | CV 0.431 | HI 0.106 | repairs 2 | calibrated to CT 9.632%</span></span>
+<span><span class="co">#&gt;   concentration: HHI 0.234 | CV 0.413 | HI 0.098 | repairs 2 | calibrated to CT 9.632%</span></span>
 <span><span class="co">#&gt;   grade label    score_lo  score_hi      n  share   def       dr  pd_mean    pd_be</span></span>
-<span><span class="co">#&gt;   1     1+2+3      573.55       Inf    375  26.8%    11    2.93%    1.62%    2.93%</span></span>
-<span><span class="co">#&gt;   2     4          549.80    573.55    365  26.1%    40   10.96%    4.73%   10.96%</span></span>
-<span><span class="co">#&gt;   3     5          524.61    549.80    370  26.4%    57   15.41%    9.91%   15.41%</span></span>
-<span><span class="co">#&gt;   4     6          495.48    524.61    222  15.9%    71   31.98%   20.82%   31.98%</span></span>
-<span><span class="co">#&gt;   5     7            -Inf    495.48     68   4.9%    24   35.29%   42.11%   35.29%</span></span>
-<span><span class="co">#&gt;   repair (min_counts): 1 -&gt; 2 | n 45, defaults 2 (minimum 30 / 10)</span></span>
-<span><span class="co">#&gt;   repair (min_counts): 1+2 -&gt; 3 | n 157, defaults 5 (minimum 30 / 10)</span></span>
+<span><span class="co">#&gt;   1     1+2+3      580.72       Inf    376  26.9%    12    3.19%    1.19%    3.19%</span></span>
+<span><span class="co">#&gt;   2     4          553.50    580.72    345  24.6%    31    8.99%    3.76%    8.99%</span></span>
+<span><span class="co">#&gt;   3     5          524.65    553.50    376  26.9%    60   15.96%    8.83%   15.96%</span></span>
+<span><span class="co">#&gt;   4     6          490.62    524.65    226  16.1%    69   30.53%   21.61%   30.53%</span></span>
+<span><span class="co">#&gt;   5     7            -Inf    490.62     77   5.5%    31   40.26%   45.90%   40.26%</span></span>
+<span><span class="co">#&gt;   repair (min_counts): 1 -&gt; 2 | n 36, defaults 1 (minimum 30 / 10)</span></span>
+<span><span class="co">#&gt;   repair (min_counts): 1+2 -&gt; 3 | n 136, defaults 4 (minimum 30 / 10)</span></span>
 <span><span class="va">gr</span><span class="op">$</span><span class="va">master_scale</span></span>
-<span><span class="co">#&gt; &lt;scr_master_scale&gt; 7 grades (geometric) | ratio between midpoints 2.194</span></span>
+<span><span class="co">#&gt; &lt;scr_master_scale&gt; 7 grades (geometric) | ratio between midpoints 2.480</span></span>
 <span><span class="co">#&gt;   grade  label         pd_lo     pd_mid      pd_hi</span></span>
-<span><span class="co">#&gt;   1      1            0.000%     0.420%     0.622%</span></span>
-<span><span class="co">#&gt;   2      2            0.622%     0.921%     1.364%</span></span>
-<span><span class="co">#&gt;   3      3            1.364%     2.020%     2.992%</span></span>
-<span><span class="co">#&gt;   4      4            2.992%     4.432%     6.563%</span></span>
-<span><span class="co">#&gt;   5      5            6.563%     9.721%    14.397%</span></span>
-<span><span class="co">#&gt;   6      6           14.397%    21.323%    31.580%</span></span>
-<span><span class="co">#&gt;   7      7           31.580%    46.772%   100.000%</span></span>
+<span><span class="co">#&gt;   1      1            0.000%     0.232%     0.365%</span></span>
+<span><span class="co">#&gt;   2      2            0.365%     0.575%     0.906%</span></span>
+<span><span class="co">#&gt;   3      3            0.906%     1.426%     2.247%</span></span>
+<span><span class="co">#&gt;   4      4            2.247%     3.538%     5.573%</span></span>
+<span><span class="co">#&gt;   5      5            5.573%     8.777%    13.823%</span></span>
+<span><span class="co">#&gt;   6      6           13.823%    21.770%    34.286%</span></span>
+<span><span class="co">#&gt;   7      7           34.286%    53.999%   100.000%</span></span>
 <span><span class="va">gr</span><span class="op">$</span><span class="va">repairs</span></span>
 <span><span class="co">#&gt;          step merged   into                              reason</span></span>
 <span><span class="co">#&gt;        &lt;char&gt; &lt;char&gt; &lt;char&gt;                              &lt;char&gt;</span></span>
-<span><span class="co">#&gt; 1: min_counts      1      2  n 45, defaults 2 (minimum 30 / 10)</span></span>
-<span><span class="co">#&gt; 2: min_counts    1+2      3 n 157, defaults 5 (minimum 30 / 10)</span></span></code></pre></div>
+<span><span class="co">#&gt; 1: min_counts      1      2  n 36, defaults 1 (minimum 30 / 10)</span></span>
+<span><span class="co">#&gt; 2: min_counts    1+2      3 n 136, defaults 4 (minimum 30 / 10)</span></span></code></pre></div>
 <p>Seven grades were asked for and five survive: the two safest grades
 of the scale hold too few defaults on the hold-out and are folded into
 the third. Concentration is reported as the Herfindahl index of the
@@ -322,8 +322,8 @@ Herfindahl-based <code>hi</code> index, the three numbers the stability
 test of section 6 compares against.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="va">gr</span><span class="op">$</span><span class="va">concentration</span><span class="op">)</span></span>
-<span><span class="co">#&gt;       hhi        cv        hi         k </span></span>
-<span><span class="co">#&gt; 0.2370704 0.4305253 0.1056517 5.0000000</span></span></code></pre></div>
+<span><span class="co">#&gt;        hhi         cv         hi          k </span></span>
+<span><span class="co">#&gt; 0.23407245 0.41274962 0.09774426 5.00000000</span></span></code></pre></div>
 <p>A master scale can also be supplied, when the institution already has
 one. <code><a href="../reference/scr_master_scale.html">scr_master_scale()</a></code> builds it from the first and last
 midpoints (or from supplied midpoints or bands);
@@ -344,19 +344,19 @@ labels through the merges.</p>
 <span><span class="co">#&gt;   8      8           29.250%    40.000%   100.000%</span></span>
 <span><span class="va">gs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scr_grades.html">scr_grades</a></span><span class="op">(</span><span class="va">sc</span>, <span class="va">cal</span>, method <span class="op">=</span> <span class="st">"supplied"</span>, master_scale <span class="op">=</span> <span class="va">ms</span>, min_defaults <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
 <span><span class="va">gs</span><span class="op">$</span><span class="va">table</span><span class="op">[</span>, <span class="fu">.</span><span class="op">(</span><span class="va">grade</span>, <span class="va">label</span>, <span class="va">score_lo</span>, <span class="va">score_hi</span>, <span class="va">n</span>, <span class="va">defaults</span>, <span class="va">dr</span>, <span class="va">pd_be</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;    grade   label score_lo score_hi     n defaults         dr      pd_be</span></span>
-<span><span class="co">#&gt;    &lt;int&gt;  &lt;char&gt;    &lt;num&gt;    &lt;num&gt; &lt;int&gt;    &lt;int&gt;      &lt;num&gt;      &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:     1 1+2+3+4 561.5068      Inf   533       24 0.04502814 0.04502814</span></span>
-<span><span class="co">#&gt; 2:     2       5 542.2441 561.5068   331       46 0.13897281 0.13897281</span></span>
-<span><span class="co">#&gt; 3:     3       6 521.7940 542.2441   283       51 0.18021201 0.18021201</span></span>
-<span><span class="co">#&gt; 4:     4       7 498.6550 521.7940   164       48 0.29268293 0.29268293</span></span>
-<span><span class="co">#&gt; 5:     5       8     -Inf 498.6550    89       34 0.38202247 0.38202247</span></span>
+<span><span class="co">#&gt;    grade  label score_lo score_hi     n defaults         dr      pd_be</span></span>
+<span><span class="co">#&gt;    &lt;int&gt; &lt;char&gt;    &lt;num&gt;    &lt;num&gt; &lt;int&gt;    &lt;int&gt;      &lt;num&gt;      &lt;num&gt;</span></span>
+<span><span class="co">#&gt; 1:     1  1+2+3 578.8715      Inf   392       13 0.03316327 0.03316327</span></span>
+<span><span class="co">#&gt; 2:     2      4 560.1871 578.8715   225       16 0.07111111 0.07111111</span></span>
+<span><span class="co">#&gt; 3:     3      5 540.9244 560.1871   288       37 0.12847222 0.12847222</span></span>
+<span><span class="co">#&gt; 4:     4      6 520.4743 540.9244   227       42 0.18502203 0.18502203</span></span>
+<span><span class="co">#&gt; 5:     5      7 497.3353 520.4743   159       49 0.30817610 0.30817610</span></span>
+<span><span class="co">#&gt; 6:     6      8     -Inf 497.3353   109       46 0.42201835 0.42201835</span></span>
 <span><span class="va">gs</span><span class="op">$</span><span class="va">repairs</span></span>
 <span><span class="co">#&gt;          step merged   into                              reason</span></span>
 <span><span class="co">#&gt;        &lt;char&gt; &lt;char&gt; &lt;char&gt;                              &lt;char&gt;</span></span>
-<span><span class="co">#&gt; 1: min_counts      1      2  n 54, defaults 3 (minimum 30 / 10)</span></span>
-<span><span class="co">#&gt; 2: min_counts    1+2      3 n 144, defaults 4 (minimum 30 / 10)</span></span>
-<span><span class="co">#&gt; 3: min_counts  1+2+3      4 n 294, defaults 9 (minimum 30 / 10)</span></span></code></pre></div>
+<span><span class="co">#&gt; 1: min_counts      1      2  n 94, defaults 4 (minimum 30 / 10)</span></span>
+<span><span class="co">#&gt; 2: min_counts      3    1+2 n 178, defaults 7 (minimum 30 / 10)</span></span></code></pre></div>
 <div class="section level3">
 <h3 id="the-two-pass-path-grade-pds-from-the-cohort-series">The two-pass path: grade PDs from the cohort series<a class="anchor" aria-label="anchor" href="#the-two-pass-path-grade-pds-from-the-cohort-series"></a>
 </h3>
@@ -377,22 +377,22 @@ the source of <code>pd_be</code> changes, and the ledger says so.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">drg</span><span class="op">$</span><span class="va">table</span>, <span class="fl">5</span><span class="op">)</span></span>
 <span><span class="co">#&gt;        cohort  grade     n defaults         dr</span></span>
 <span><span class="co">#&gt;        &lt;Date&gt; &lt;char&gt; &lt;int&gt;    &lt;int&gt;      &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1: 2023-01-01      1   396       20 0.05050505</span></span>
-<span><span class="co">#&gt; 2: 2023-01-01      2    74        6 0.08108108</span></span>
-<span><span class="co">#&gt; 3: 2023-01-01      3    48        8 0.16666667</span></span>
-<span><span class="co">#&gt; 4: 2023-01-01      4    54       12 0.22222222</span></span>
-<span><span class="co">#&gt; 5: 2023-01-01      5    28       13 0.46428571</span></span>
+<span><span class="co">#&gt; 1: 2023-01-01      1   376       16 0.04255319</span></span>
+<span><span class="co">#&gt; 2: 2023-01-01      2    85       10 0.11764706</span></span>
+<span><span class="co">#&gt; 3: 2023-01-01      3    57        8 0.14035088</span></span>
+<span><span class="co">#&gt; 4: 2023-01-01      4    56       13 0.23214286</span></span>
+<span><span class="co">#&gt; 5: 2023-01-01      5    26       12 0.46153846</span></span>
 <span><span class="va">gr2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scr_grades.html">scr_grades</a></span><span class="op">(</span><span class="va">sc</span>, <span class="va">cal</span>, n_grades <span class="op">=</span> <span class="fl">7</span>, min_obligors <span class="op">=</span> <span class="fl">30</span>, min_defaults <span class="op">=</span> <span class="fl">10</span>, dr <span class="op">=</span> <span class="va">drg</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">gr2</span><span class="op">$</span><span class="va">breaks</span>, <span class="va">gr</span><span class="op">$</span><span class="va">breaks</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span>
 <span><span class="va">gr2</span><span class="op">$</span><span class="va">table</span><span class="op">[</span>, <span class="fu">.</span><span class="op">(</span><span class="va">grade</span>, <span class="va">label</span>, <span class="va">n</span>, <span class="va">dr</span>, <span class="va">pd_mean</span>, <span class="va">pd_be</span>, <span class="va">n_series</span>, <span class="va">t_series</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;    grade  label     n         dr    pd_mean     pd_be n_series t_series</span></span>
-<span><span class="co">#&gt;    &lt;int&gt; &lt;char&gt; &lt;int&gt;      &lt;num&gt;      &lt;num&gt;     &lt;num&gt;    &lt;int&gt;    &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1:     1  1+2+3   375 0.02933333 0.01615046 0.0458954     3113        8</span></span>
-<span><span class="co">#&gt; 2:     2      4   365 0.10958904 0.04734623 0.1350180      565        8</span></span>
-<span><span class="co">#&gt; 3:     3      5   370 0.15405405 0.09905803 0.1785132      354        8</span></span>
-<span><span class="co">#&gt; 4:     4      6   222 0.31981982 0.20817633 0.2193476      391        8</span></span>
-<span><span class="co">#&gt; 5:     5      7    68 0.35294118 0.42113931 0.4082335      185        8</span></span>
+<span><span class="co">#&gt;    grade  label     n         dr    pd_mean      pd_be n_series t_series</span></span>
+<span><span class="co">#&gt;    &lt;int&gt; &lt;char&gt; &lt;int&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt;    &lt;int&gt;    &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1:     1  1+2+3   376 0.03191489 0.01188820 0.04455235     2961        8</span></span>
+<span><span class="co">#&gt; 2:     2      4   345 0.08985507 0.03759835 0.12395734      645        8</span></span>
+<span><span class="co">#&gt; 3:     3      5   376 0.15957447 0.08833639 0.16519198      426        8</span></span>
+<span><span class="co">#&gt; 4:     4      6   226 0.30530973 0.21611506 0.22181399      404        8</span></span>
+<span><span class="co">#&gt; 5:     5      7    77 0.40259740 0.45901308 0.41646851      172        8</span></span>
 <span><span class="va">gr2</span><span class="op">$</span><span class="va">ledger</span><span class="op">[</span><span class="va">action</span> <span class="op">==</span> <span class="st">"grade_pd_source"</span>, <span class="va">detail</span><span class="op">]</span></span>
 <span><span class="co">#&gt; [1] "grade PD from the long-run average of 8 cohorts (quarter)"</span></span></code></pre></div>
 </div>
@@ -426,16 +426,16 @@ why the quarterly series is kept.</p>
 <span>              reason <span class="op">=</span> <span class="st">"unlikeliness-to-pay trigger not available before 2024"</span><span class="op">)</span></span>
 <span><span class="va">gm</span></span>
 <span><span class="co">#&gt; &lt;scr_grades&gt; target "default" | 5 grades (geometric) on holdout | PD source: lra | higher_is_safer</span></span>
-<span><span class="co">#&gt;   concentration: HHI 0.237 | CV 0.431 | HI 0.106 | repairs 2 | calibrated to CT 9.632%</span></span>
+<span><span class="co">#&gt;   concentration: HHI 0.234 | CV 0.413 | HI 0.098 | repairs 2 | calibrated to CT 9.632%</span></span>
 <span><span class="co">#&gt;   grade label    score_lo  score_hi      n  share   def       dr  pd_mean    pd_be</span></span>
-<span><span class="co">#&gt;   1     1+2+3      573.55       Inf    375  26.8%    11    2.93%    1.62%    4.59%</span></span>
-<span><span class="co">#&gt;   2     4          549.80    573.55    365  26.1%    40   10.96%    4.73%   13.50%</span></span>
-<span><span class="co">#&gt;   3     5          524.61    549.80    370  26.4%    57   15.41%    9.91%   17.85%</span></span>
-<span><span class="co">#&gt;   4     6          495.48    524.61    222  15.9%    71   31.98%   20.82%   21.93%</span></span>
-<span><span class="co">#&gt;   5     7            -Inf    495.48     68   4.9%    24   35.29%   42.11%   40.82%</span></span>
-<span><span class="co">#&gt;   repair (min_counts): 1 -&gt; 2 | n 45, defaults 2 (minimum 30 / 10)</span></span>
-<span><span class="co">#&gt;   repair (min_counts): 1+2 -&gt; 3 | n 157, defaults 5 (minimum 30 / 10)</span></span>
-<span><span class="co">#&gt;   margin of conservatism (active, mean over grades): C 248.1 bp | A 10.0 bp</span></span></code></pre></div>
+<span><span class="co">#&gt;   1     1+2+3      580.72       Inf    376  26.9%    12    3.19%    1.19%    4.46%</span></span>
+<span><span class="co">#&gt;   2     4          553.50    580.72    345  24.6%    31    8.99%    3.76%   12.40%</span></span>
+<span><span class="co">#&gt;   3     5          524.65    553.50    376  26.9%    60   15.96%    8.83%   16.52%</span></span>
+<span><span class="co">#&gt;   4     6          490.62    524.65    226  16.1%    69   30.53%   21.61%   22.18%</span></span>
+<span><span class="co">#&gt;   5     7            -Inf    490.62     77   5.5%    31   40.26%   45.90%   41.65%</span></span>
+<span><span class="co">#&gt;   repair (min_counts): 1 -&gt; 2 | n 36, defaults 1 (minimum 30 / 10)</span></span>
+<span><span class="co">#&gt;   repair (min_counts): 1+2 -&gt; 3 | n 136, defaults 4 (minimum 30 / 10)</span></span>
+<span><span class="co">#&gt;   margin of conservatism (active, mean over grades): C 222.6 bp | A 10.0 bp</span></span></code></pre></div>
 <p><code><a href="../reference/scr_pd.html">scr_pd()</a></code> assembles the PD model:
 <code>pd_moc = pd_be + A + B + C</code>, then the floor of the asset
 class under the framework of <code>params</code>, and
@@ -458,33 +458,33 @@ is flagged in the ledger.</p>
 <span><span class="va">pd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scr_pd.html">scr_pd</a></span><span class="op">(</span><span class="va">gm</span>, params <span class="op">=</span> <span class="va">prm</span>, asset_class <span class="op">=</span> <span class="st">"retail_other"</span><span class="op">)</span></span>
 <span><span class="va">pd</span></span>
 <span><span class="co">#&gt; &lt;scr_pd&gt; target "default" | bcb | retail_other | floor 0.05% | 5 grades | ttc</span></span>
-<span><span class="co">#&gt;   calibration: intercept to CT 9.632% | grades: geometric, PD source lra | HHI 0.237</span></span>
+<span><span class="co">#&gt;   calibration: intercept to CT 9.632% | grades: geometric, PD source lra | HHI 0.234</span></span>
 <span><span class="co">#&gt;   grade  score_lo  score_hi      n    pd_be   moc_a   moc_b   moc_c   pd_moc pd_final floor</span></span>
-<span><span class="co">#&gt;   1        573.55       Inf    375    4.59%    10.0     0.0    70.1    5.39%    5.39%      </span></span>
-<span><span class="co">#&gt;   2        549.80    573.55    365   13.50%    10.0     0.0   339.8   17.00%   17.00%      </span></span>
-<span><span class="co">#&gt;   3        524.61    549.80    370   17.85%    10.0     0.0   206.8   20.02%   20.02%      </span></span>
-<span><span class="co">#&gt;   4        495.48    524.61    222   21.93%    10.0     0.0   262.8   24.66%   24.66%      </span></span>
-<span><span class="co">#&gt;   5          -Inf    495.48     68   40.82%    10.0     0.0   361.1   44.53%   44.53%      </span></span>
-<span><span class="co">#&gt;   portfolio: PD_BE 14.928% | MoC 231.2 bp (A/B/C in bp) | PD_final 17.241% | 0.0% of obligors at the floor</span></span></code></pre></div>
+<span><span class="co">#&gt;   1        580.72       Inf    376    4.46%    10.0     0.0    56.9    5.12%    5.12%      </span></span>
+<span><span class="co">#&gt;   2        553.50    580.72    345   12.40%    10.0     0.0   147.3   13.97%   13.97%      </span></span>
+<span><span class="co">#&gt;   3        524.65    553.50    376   16.52%    10.0     0.0   284.5   19.46%   19.46%      </span></span>
+<span><span class="co">#&gt;   4        490.62    524.65    226   22.18%    10.0     0.0   298.5   25.27%   25.27%      </span></span>
+<span><span class="co">#&gt;   5          -Inf    490.62     77   41.65%    10.0     0.0   325.8   45.00%   45.00%      </span></span>
+<span><span class="co">#&gt;   portfolio: PD_BE 14.559% | MoC 204.1 bp (A/B/C in bp) | PD_final 16.600% | 0.0% of obligors at the floor</span></span></code></pre></div>
 <p>The floor does not bind on this portfolio, whose safest grade sits
 above 5%. The table carries every intermediate column, so a validator
 can follow the number from the sample default rate to the final PD:</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pd</span><span class="op">$</span><span class="va">table</span><span class="op">[</span>, <span class="fu">.</span><span class="op">(</span><span class="va">grade</span>, <span class="va">label</span>, <span class="va">n</span>, <span class="va">dr</span>, <span class="va">pd_be</span>, <span class="va">moc_a</span>, <span class="va">moc_c</span>, <span class="va">pd_moc</span>, <span class="va">floor</span>, <span class="va">pd_final</span>, <span class="va">floor_applied</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;    grade  label     n         dr     pd_be moc_a      moc_c     pd_moc floor</span></span>
-<span><span class="co">#&gt;    &lt;int&gt; &lt;char&gt; &lt;int&gt;      &lt;num&gt;     &lt;num&gt; &lt;num&gt;      &lt;num&gt;      &lt;num&gt; &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:     1  1+2+3   375 0.02933333 0.0458954 0.001 0.00700703 0.05390243 5e-04</span></span>
-<span><span class="co">#&gt; 2:     2      4   365 0.10958904 0.1350180 0.001 0.03397735 0.16999532 5e-04</span></span>
-<span><span class="co">#&gt; 3:     3      5   370 0.15405405 0.1785132 0.001 0.02068181 0.20019497 5e-04</span></span>
-<span><span class="co">#&gt; 4:     4      6   222 0.31981982 0.2193476 0.001 0.02628224 0.24662989 5e-04</span></span>
-<span><span class="co">#&gt; 5:     5      7    68 0.35294118 0.4082335 0.001 0.03611214 0.44534566 5e-04</span></span>
+<span><span class="co">#&gt;    grade  label     n         dr      pd_be moc_a       moc_c     pd_moc floor</span></span>
+<span><span class="co">#&gt;    &lt;int&gt; &lt;char&gt; &lt;int&gt;      &lt;num&gt;      &lt;num&gt; &lt;num&gt;       &lt;num&gt;      &lt;num&gt; &lt;num&gt;</span></span>
+<span><span class="co">#&gt; 1:     1  1+2+3   376 0.03191489 0.04455235 0.001 0.005687493 0.05123984 5e-04</span></span>
+<span><span class="co">#&gt; 2:     2      4   345 0.08985507 0.12395734 0.001 0.014726959 0.13968430 5e-04</span></span>
+<span><span class="co">#&gt; 3:     3      5   376 0.15957447 0.16519198 0.001 0.028449758 0.19464173 5e-04</span></span>
+<span><span class="co">#&gt; 4:     4      6   226 0.30530973 0.22181399 0.001 0.029852418 0.25266641 5e-04</span></span>
+<span><span class="co">#&gt; 5:     5      7    77 0.40259740 0.41646851 0.001 0.032579974 0.45004848 5e-04</span></span>
 <span><span class="co">#&gt;      pd_final floor_applied</span></span>
 <span><span class="co">#&gt;         &lt;num&gt;        &lt;lgcl&gt;</span></span>
-<span><span class="co">#&gt; 1: 0.05390243         FALSE</span></span>
-<span><span class="co">#&gt; 2: 0.16999532         FALSE</span></span>
-<span><span class="co">#&gt; 3: 0.20019497         FALSE</span></span>
-<span><span class="co">#&gt; 4: 0.24662989         FALSE</span></span>
-<span><span class="co">#&gt; 5: 0.44534566         FALSE</span></span></code></pre></div>
+<span><span class="co">#&gt; 1: 0.05123984         FALSE</span></span>
+<span><span class="co">#&gt; 2: 0.13968430         FALSE</span></span>
+<span><span class="co">#&gt; 3: 0.19464173         FALSE</span></span>
+<span><span class="co">#&gt; 4: 0.25266641         FALSE</span></span>
+<span><span class="co">#&gt; 5: 0.45004848         FALSE</span></span></code></pre></div>
 <p>Two readings of this table would stop a validator. Grades 2 and 3 end
 within half a point of each other (18.4% and 18.7%), which is not a
 meaningful differentiation of risk: the long-run series of grade 2 is
@@ -507,21 +507,21 @@ another for the final PD.</p>
 <span><span class="fu"><a href="../reference/scr_apply.html">scr_apply</a></span><span class="op">(</span><span class="va">pd</span>, <span class="va">new</span><span class="op">)</span></span>
 <span><span class="co">#&gt;       score score_points grade         pd     pd_be  pd_final</span></span>
 <span><span class="co">#&gt;       &lt;num&gt;        &lt;num&gt; &lt;int&gt;      &lt;num&gt;     &lt;num&gt;     &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1: 547.0411          548     3 0.07174358 0.1785132 0.2001950</span></span>
-<span><span class="co">#&gt; 2: 564.0232          564     2 0.04113994 0.1350180 0.1699953</span></span>
-<span><span class="co">#&gt; 3: 559.6272          560     2 0.04758819 0.1350180 0.1699953</span></span>
-<span><span class="co">#&gt; 4: 503.9151          503     4 0.25624478 0.2193476 0.2466299</span></span>
-<span><span class="co">#&gt; 5: 528.0718          528     3 0.12979380 0.1785132 0.2001950</span></span>
+<span><span class="co">#&gt; 1: 574.7757          575     2 0.02746071 0.1239573 0.1396843</span></span>
+<span><span class="co">#&gt; 2: 573.1302          574     2 0.02902542 0.1239573 0.1396843</span></span>
+<span><span class="co">#&gt; 3: 519.5645          521     4 0.16061188 0.2218140 0.2526664</span></span>
+<span><span class="co">#&gt; 4: 505.8953          505     4 0.23506280 0.2218140 0.2526664</span></span>
+<span><span class="co">#&gt; 5: 512.6283          511     4 0.19571547 0.2218140 0.2526664</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">pd</span>, score <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">480</span>, <span class="fl">560</span>, <span class="fl">640</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"pd_final"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.44534566 0.16999532 0.05390243</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 0.45004848 0.13968430 0.05123984</span></span></code></pre></div>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sql</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scr_sql.html">scr_sql</a></span><span class="op">(</span><span class="va">pd</span>, table <span class="op">=</span> <span class="st">"customers"</span>, dialect <span class="op">=</span> <span class="st">"duckdb"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="va">sql</span>, <span class="fl">6</span><span class="op">)</span>, sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; -- Block 4: rating grade and final PD from the score cut points (5 grades, higher_is_safer)</span></span>
 <span><span class="co">#&gt; SELECT</span></span>
 <span><span class="co">#&gt;     s.*,</span></span>
-<span><span class="co">#&gt;     CASE WHEN score &lt;= 495.47708399116868 THEN 5 WHEN score &lt;= 524.60673797625088 THEN 4 WHEN score &lt;= 549.79804374881564 THEN 3 WHEN score &lt;= 573.54510420756048 THEN 2 ELSE 1 END AS grade,</span></span>
-<span><span class="co">#&gt;     CASE WHEN score &lt;= 495.47708399116868 THEN 0.44534566116911861 WHEN score &lt;= 524.60673797625088 THEN 0.24662988720215417 WHEN score &lt;= 549.79804374881564 THEN 0.20019497169043285 WHEN score &lt;= 573.54510420756048 THEN 0.16999532280897653 ELSE 0.053902431423799725 END AS pd_final</span></span>
+<span><span class="co">#&gt;     CASE WHEN score &lt;= 490.62059268984075 THEN 5 WHEN score &lt;= 524.654883759177 THEN 4 WHEN score &lt;= 553.50479714904168 THEN 3 WHEN score &lt;= 580.71562273023721 THEN 2 ELSE 1 END AS grade,</span></span>
+<span><span class="co">#&gt;     CASE WHEN score &lt;= 490.62059268984075 THEN 0.45004848320152935 WHEN score &lt;= 524.654883759177 THEN 0.25266640904865828 WHEN score &lt;= 553.50479714904168 THEN 0.19464173305366364 WHEN score &lt;= 580.71562273023721 THEN 0.13968429846983249 ELSE 0.0512398383380319 END AS pd_final</span></span>
 <span><span class="co">#&gt; FROM score_scr s;</span></span></code></pre></div>
 <p>The SQL is run on a few hundred rows in DuckDB and compared with
 <code><a href="../reference/scr_apply.html">scr_apply()</a></code>: the score, the grade and the final PD are the
@@ -534,9 +534,9 @@ same numbers.</p>
 <span><span class="va">ref</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scr_apply.html">scr_apply</a></span><span class="op">(</span><span class="va">pd</span>, <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">scr_demo</span>, <span class="fl">300</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">got</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"score"</span>, <span class="st">"grade"</span>, <span class="st">"pd_final"</span><span class="op">)</span><span class="op">]</span>, <span class="fl">3</span><span class="op">)</span></span>
 <span><span class="co">#&gt;      score grade  pd_final</span></span>
-<span><span class="co">#&gt; 1 547.0411     3 0.2001950</span></span>
-<span><span class="co">#&gt; 2 564.0232     2 0.1699953</span></span>
-<span><span class="co">#&gt; 3 559.6272     2 0.1699953</span></span>
+<span><span class="co">#&gt; 1 574.7757     2 0.1396843</span></span>
+<span><span class="co">#&gt; 2 573.1302     2 0.1396843</span></span>
+<span><span class="co">#&gt; 3 519.5645     4 0.2526664</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="va">got</span><span class="op">$</span><span class="va">score</span>, <span class="va">ref</span><span class="op">$</span><span class="va">score</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">as.integer</a></span><span class="op">(</span><span class="va">got</span><span class="op">$</span><span class="va">grade</span><span class="op">)</span>, <span class="va">ref</span><span class="op">$</span><span class="va">grade</span><span class="op">)</span></span>
@@ -582,15 +582,15 @@ when the series is long enough.</p>
 <span>                     grade <span class="op">=</span> <span class="st">"grade"</span>, score <span class="op">=</span> <span class="st">"score"</span>, by <span class="op">=</span> <span class="st">"quarter"</span><span class="op">)</span></span>
 <span><span class="va">v</span></span>
 <span><span class="co">#&gt; &lt;scr_pd_validation&gt; target "default" | 8 quarterly cohorts, 12-month window | overall light: RED</span></span>
-<span><span class="co">#&gt;   portfolio: N 4,608 | D 444 | DR 9.64% vs pd_final 11.14% | Jeffreys p 0.9995 | binomial p 0.9996 (critical 550) | HL chi2 12.40 (p 0.0297) | multi-period z -11.38</span></span>
+<span><span class="co">#&gt;   portfolio: N 4,608 | D 444 | DR 9.64% vs pd_final 10.94% | Jeffreys p 0.9981 | binomial p 0.9982 (critical 540) | HL chi2 9.11 (p 0.1046) | multi-period z -9.93</span></span>
 <span><span class="co">#&gt;   grade       n     d       dr       pd    p_jeff   p_binom light </span></span>
-<span><span class="co">#&gt;   1        3113   143    4.59%    5.39%    0.9775    0.9796 green </span></span>
-<span><span class="co">#&gt;   2         565    76   13.45%   17.00%    0.9893    0.9909 green </span></span>
-<span><span class="co">#&gt;   3         354    63   17.80%   20.02%    0.8524    0.8676 green </span></span>
-<span><span class="co">#&gt;   4         391    86   21.99%   24.66%    0.8905    0.9014 green </span></span>
-<span><span class="co">#&gt;   5         185    76   41.08%   44.53%    0.8276    0.8459 green </span></span>
-<span><span class="co">#&gt;   discrimination (score): AUC 0.7564 [0.7344, 0.7781] vs initial 0.7323 | S -2.04, p 0.9796 | KS 0.4027</span></span>
-<span><span class="co">#&gt;   stability: grade PSI 0.8053 (shift, adjusted shift) at cohort 2024-10-01 | MWB up - / down - | CV 1.228 vs 0.431 (p 0.1797)</span></span></code></pre></div>
+<span><span class="co">#&gt;   1        2961   132    4.46%    5.12%    0.9522    0.9564 green </span></span>
+<span><span class="co">#&gt;   2         645    80   12.40%   13.97%    0.8753    0.8869 green </span></span>
+<span><span class="co">#&gt;   3         426    70   16.43%   19.46%    0.9453    0.9521 green </span></span>
+<span><span class="co">#&gt;   4         404    90   22.28%   25.27%    0.9181    0.9266 green </span></span>
+<span><span class="co">#&gt;   5         172    72   41.86%   45.00%    0.7962    0.8173 green </span></span>
+<span><span class="co">#&gt;   discrimination (score): AUC 0.7564 [0.7344, 0.7781] vs initial 0.7510 | S -0.45, p 0.6751 | KS 0.4027</span></span>
+<span><span class="co">#&gt;   stability: grade PSI 0.6583 (shift, adjusted shift) at cohort 2024-10-01 | MWB up - / down - | CV 1.144 vs 0.413 (p 0.1709)</span></span></code></pre></div>
 <p>The summary is one row per test with its statistic, p-value and
 light; the overall light is the worst of them. A row without a testable
 result is grey, and grey never counts as green.</p>
@@ -598,16 +598,16 @@ result is grey, and grey never counts as green.</p>
 <code class="sourceCode R"><span><span class="va">v</span><span class="op">$</span><span class="va">summary</span></span>
 <span><span class="co">#&gt;                    test     level    statistic   p_value  light</span></span>
 <span><span class="co">#&gt;                  &lt;char&gt;    &lt;char&gt;        &lt;num&gt;     &lt;num&gt; &lt;char&gt;</span></span>
-<span><span class="co">#&gt;  1:            jeffreys portfolio   0.09635417 0.9995456  green</span></span>
-<span><span class="co">#&gt;  2: jeffreys_grades_red     grade   0.00000000 0.8276146  green</span></span>
-<span><span class="co">#&gt;  3:            binomial portfolio 550.00000000 0.9995837  green</span></span>
-<span><span class="co">#&gt;  4:              normal portfolio  -3.25522683 0.9994335  green</span></span>
-<span><span class="co">#&gt;  5:     hosmer_lemeshow portfolio  12.39874981 0.0297142  green</span></span>
-<span><span class="co">#&gt;  6:        multi_period portfolio -11.37920324 1.0000000  green</span></span>
-<span><span class="co">#&gt;  7:      auc_vs_initial portfolio  -2.04478039 0.9795617  green</span></span>
-<span><span class="co">#&gt;  8:          psi_grades portfolio   0.80525730        NA    red</span></span>
+<span><span class="co">#&gt;  1:            jeffreys portfolio   0.09635417 0.9980609  green</span></span>
+<span><span class="co">#&gt;  2: jeffreys_grades_red     grade   0.00000000 0.7961594  green</span></span>
+<span><span class="co">#&gt;  3:            binomial portfolio 540.00000000 0.9982066  green</span></span>
+<span><span class="co">#&gt;  4:              normal portfolio  -2.84183069 0.9977572  green</span></span>
+<span><span class="co">#&gt;  5:     hosmer_lemeshow portfolio   9.11478543 0.1045724  green</span></span>
+<span><span class="co">#&gt;  6:        multi_period portfolio  -9.93415403 1.0000000  green</span></span>
+<span><span class="co">#&gt;  7:      auc_vs_initial portfolio  -0.45399303 0.6750831  green</span></span>
+<span><span class="co">#&gt;  8:          psi_grades portfolio   0.65828248        NA    red</span></span>
 <span><span class="co">#&gt;  9: migration_mwb_upper portfolio           NA        NA   grey</span></span>
-<span><span class="co">#&gt; 10:    concentration_cv portfolio   1.22780076 0.1796742  green</span></span></code></pre></div>
+<span><span class="co">#&gt; 10:    concentration_cv portfolio   1.14435421 0.1709242  green</span></span></code></pre></div>
 <p>One red, and it is readable. The one-sided tests are green on every
 grade because the tested PD is <code>pd_final</code>, which carries the
 margin of conservatism: the observed default rates sit below it, as they
@@ -624,20 +624,20 @@ population at all.</p>
 <code class="sourceCode R"><span><span class="va">v</span><span class="op">$</span><span class="va">portfolio</span><span class="op">[</span>, <span class="fu">.</span><span class="op">(</span><span class="va">cohort</span>, <span class="va">n</span>, <span class="va">d</span>, <span class="va">pd</span>, <span class="va">dr</span>, <span class="va">p_jeffreys</span>, <span class="va">light</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;        cohort     n     d        pd         dr p_jeffreys  light</span></span>
 <span><span class="co">#&gt;        &lt;Date&gt; &lt;int&gt; &lt;int&gt;     &lt;num&gt;      &lt;num&gt;      &lt;num&gt; &lt;char&gt;</span></span>
-<span><span class="co">#&gt; 1: 2023-01-01   600    59 0.1155368 0.09833333  0.9085229  green</span></span>
-<span><span class="co">#&gt; 2: 2023-04-01   590    59 0.1139597 0.10000000  0.8576857  green</span></span>
-<span><span class="co">#&gt; 3: 2023-07-01   572    55 0.1104469 0.09615385  0.8631455  green</span></span>
-<span><span class="co">#&gt; 4: 2023-10-01   570    53 0.1109939 0.09298246  0.9171071  green</span></span>
-<span><span class="co">#&gt; 5: 2024-01-01   572    53 0.1107943 0.09265734  0.9191826  green</span></span>
-<span><span class="co">#&gt; 6: 2024-04-01   574    59 0.1111445 0.10278746  0.7345705  green</span></span>
-<span><span class="co">#&gt; 7: 2024-07-01   565    51 0.1094237 0.09026549  0.9306913  green</span></span>
-<span><span class="co">#&gt; 8: 2024-10-01   565    55 0.1089200 0.09734513  0.8104270  green</span></span>
+<span><span class="co">#&gt; 1: 2023-01-01   600    59 0.1134742 0.09833333  0.8802590  green</span></span>
+<span><span class="co">#&gt; 2: 2023-04-01   590    59 0.1116516 0.10000000  0.8147690  green</span></span>
+<span><span class="co">#&gt; 3: 2023-07-01   572    55 0.1081034 0.09615385  0.8206871  green</span></span>
+<span><span class="co">#&gt; 4: 2023-10-01   570    53 0.1086492 0.09298246  0.8870222  green</span></span>
+<span><span class="co">#&gt; 5: 2024-01-01   572    53 0.1087936 0.09265734  0.8943562  green</span></span>
+<span><span class="co">#&gt; 6: 2024-04-01   574    59 0.1093992 0.10278746  0.6894902  green</span></span>
+<span><span class="co">#&gt; 7: 2024-07-01   565    51 0.1078757 0.09026549  0.9139784  green</span></span>
+<span><span class="co">#&gt; 8: 2024-10-01   565    55 0.1071177 0.09734513  0.7713685  green</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">v</span><span class="op">$</span><span class="va">stability</span><span class="op">$</span><span class="va">psi</span>, <span class="fl">3</span><span class="op">)</span></span>
 <span><span class="co">#&gt;        cohort     n       psi flag_fixed   critical flag_adjusted</span></span>
 <span><span class="co">#&gt;        &lt;Date&gt; &lt;int&gt;     &lt;num&gt;     &lt;char&gt;      &lt;num&gt;        &lt;char&gt;</span></span>
-<span><span class="co">#&gt; 1: 2023-01-01   600 0.7156003      shift 0.02258983         shift</span></span>
-<span><span class="co">#&gt; 2: 2023-04-01   590 0.7312906      shift 0.02285785         shift</span></span>
-<span><span class="co">#&gt; 3: 2023-07-01   572 0.7595381      shift 0.02336389         shift</span></span></code></pre></div>
+<span><span class="co">#&gt; 1: 2023-01-01   600 0.5818813      shift 0.02258983         shift</span></span>
+<span><span class="co">#&gt; 2: 2023-04-01   590 0.6046259      shift 0.02285785         shift</span></span>
+<span><span class="co">#&gt; 3: 2023-07-01   572 0.6314120      shift 0.02336389         shift</span></span></code></pre></div>
 <div class="section level3">
 <h3 id="migration">Migration<a class="anchor" aria-label="anchor" href="#migration"></a>
 </h3>
@@ -657,11 +657,11 @@ move.</p>
 <span><span class="co">#&gt; &lt;scr_migration&gt; 5 grades | 4,608 obligors | stable 100.0% | up 0.0% | down 0.0% | default 9.6% | closed 0.0%</span></span>
 <span><span class="co">#&gt;   MWB upper - | MWB lower - | mean distance 0.000 | 0 cell(s) not decaying from the diagonal (z &gt; 1.645)</span></span>
 <span><span class="co">#&gt;   from        1       2       3       4       5 default  closed </span></span>
-<span><span class="co">#&gt;   1       95.4%    0.0%    0.0%    0.0%    0.0%    4.6%    0.0% </span></span>
-<span><span class="co">#&gt;   2        0.0%   86.5%    0.0%    0.0%    0.0%   13.5%    0.0% </span></span>
-<span><span class="co">#&gt;   3        0.0%    0.0%   82.2%    0.0%    0.0%   17.8%    0.0% </span></span>
-<span><span class="co">#&gt;   4        0.0%    0.0%    0.0%   78.0%    0.0%   22.0%    0.0% </span></span>
-<span><span class="co">#&gt;   5        0.0%    0.0%    0.0%    0.0%   58.9%   41.1%    0.0%</span></span></code></pre></div>
+<span><span class="co">#&gt;   1       95.5%    0.0%    0.0%    0.0%    0.0%    4.5%    0.0% </span></span>
+<span><span class="co">#&gt;   2        0.0%   87.6%    0.0%    0.0%    0.0%   12.4%    0.0% </span></span>
+<span><span class="co">#&gt;   3        0.0%    0.0%   83.6%    0.0%    0.0%   16.4%    0.0% </span></span>
+<span><span class="co">#&gt;   4        0.0%    0.0%    0.0%   77.7%    0.0%   22.3%    0.0% </span></span>
+<span><span class="co">#&gt;   5        0.0%    0.0%    0.0%    0.0%   58.1%   41.9%    0.0%</span></span></code></pre></div>
 <p>On a panel where grades move, the same function on two grade vectors
 gives the full reading:</p>
 <div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
@@ -670,14 +670,14 @@ gives the full reading:</p>
 <span><span class="va">g1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">pmin</a></span><span class="op">(</span><span class="fl">5L</span>, <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">pmax</a></span><span class="op">(</span><span class="fl">1L</span>, <span class="va">g0</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1L</span>, <span class="fl">0L</span>, <span class="fl">0L</span>, <span class="fl">0L</span>, <span class="fl">1L</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">g0</span><span class="op">)</span>, <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">g1</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">g1</span><span class="op">)</span>, <span class="fl">25</span><span class="op">)</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="cn">NA</span></span>
 <span><span class="fu"><a href="../reference/scr_migration.html">scr_migration</a></span><span class="op">(</span><span class="va">g0</span>, <span class="va">g1</span>, K <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
-<span><span class="co">#&gt; &lt;scr_migration&gt; 5 grades | 600 obligors | stable 70.8% | up 22.3% | down 7.0% | default 0.0% | closed 4.2%</span></span>
-<span><span class="co">#&gt;   MWB upper 0.2735 | MWB lower 0.3252 | mean distance 0.292 | 0 cell(s) not decaying from the diagonal (z &gt; 1.645)</span></span>
+<span><span class="co">#&gt; &lt;scr_migration&gt; 5 grades | 600 obligors | stable 70.3% | up 22.3% | down 7.5% | default 0.0% | closed 4.2%</span></span>
+<span><span class="co">#&gt;   MWB upper 0.2795 | MWB lower 0.3258 | mean distance 0.297 | 0 cell(s) not decaying from the diagonal (z &gt; 1.645)</span></span>
 <span><span class="co">#&gt;   from        1       2       3       4       5 default  closed </span></span>
-<span><span class="co">#&gt;   1       72.0%   23.2%    0.0%    0.0%    0.0%    0.0%    4.8% </span></span>
-<span><span class="co">#&gt;   2       21.6%   55.4%   20.3%    0.0%    0.0%    0.0%    2.7% </span></span>
-<span><span class="co">#&gt;   3        0.0%   10.4%   70.8%   16.7%    0.0%    0.0%    2.1% </span></span>
-<span><span class="co">#&gt;   4        0.0%    0.0%   20.4%   53.7%   24.1%    0.0%    1.9% </span></span>
-<span><span class="co">#&gt;   5        0.0%    0.0%    0.0%   28.6%   64.3%    0.0%    7.1%</span></span></code></pre></div>
+<span><span class="co">#&gt;   1       73.1%   22.1%    0.0%    0.0%    0.0%    0.0%    4.8% </span></span>
+<span><span class="co">#&gt;   2       22.4%   47.1%   27.1%    0.0%    0.0%    0.0%    3.5% </span></span>
+<span><span class="co">#&gt;   3        0.0%    8.8%   73.7%   15.8%    0.0%    0.0%    1.8% </span></span>
+<span><span class="co">#&gt;   4        0.0%    0.0%   19.6%   55.4%   23.2%    0.0%    1.8% </span></span>
+<span><span class="co">#&gt;   5        0.0%    0.0%    0.0%   30.8%   61.5%    0.0%    7.7%</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="the-point-in-time-view">The point-in-time view<a class="anchor" aria-label="anchor" href="#the-point-in-time-view"></a>
@@ -703,13 +703,13 @@ series long enough to contain a cycle.</p>
 <span><span class="va">pit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scr_pd_pit_ttc.html">scr_pd_pit_ttc</a></span><span class="op">(</span><span class="va">pd</span><span class="op">$</span><span class="va">table</span><span class="op">$</span><span class="va">pd_be</span>, z <span class="op">=</span> <span class="op">-</span><span class="fl">1</span>, rho <span class="op">=</span> <span class="va">rho</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></span><span class="op">(</span>grade <span class="op">=</span> <span class="va">pd</span><span class="op">$</span><span class="va">table</span><span class="op">$</span><span class="va">grade</span>, pd_be <span class="op">=</span> <span class="va">pd</span><span class="op">$</span><span class="va">table</span><span class="op">$</span><span class="va">pd_be</span>, pd_pit_stressed <span class="op">=</span> <span class="va">pit</span>,</span>
 <span>           back_to_ttc <span class="op">=</span> <span class="fu"><a href="../reference/scr_pd_pit_ttc.html">scr_pd_pit_ttc</a></span><span class="op">(</span><span class="va">pit</span>, z <span class="op">=</span> <span class="op">-</span><span class="fl">1</span>, rho <span class="op">=</span> <span class="va">rho</span>, to <span class="op">=</span> <span class="st">"ttc"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt;    grade     pd_be pd_pit_stressed back_to_ttc</span></span>
-<span><span class="co">#&gt;    &lt;int&gt;     &lt;num&gt;           &lt;num&gt;       &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:     1 0.0458954      0.06675407   0.0458954</span></span>
-<span><span class="co">#&gt; 2:     2 0.1350180      0.18347063   0.1350180</span></span>
-<span><span class="co">#&gt; 3:     3 0.1785132      0.23713225   0.1785132</span></span>
-<span><span class="co">#&gt; 4:     4 0.2193476      0.28600282   0.2193476</span></span>
-<span><span class="co">#&gt; 5:     5 0.4082335      0.49652726   0.4082335</span></span></code></pre></div>
+<span><span class="co">#&gt;    grade      pd_be pd_pit_stressed back_to_ttc</span></span>
+<span><span class="co">#&gt;    &lt;int&gt;      &lt;num&gt;           &lt;num&gt;       &lt;num&gt;</span></span>
+<span><span class="co">#&gt; 1:     1 0.04455235      0.06490006  0.04455235</span></span>
+<span><span class="co">#&gt; 2:     2 0.12395734      0.16952862  0.12395734</span></span>
+<span><span class="co">#&gt; 3:     3 0.16519198      0.22088407  0.16519198</span></span>
+<span><span class="co">#&gt; 4:     4 0.22181399      0.28891165  0.22181399</span></span>
+<span><span class="co">#&gt; 5:     5 0.41646851      0.50518599  0.41646851</span></span></code></pre></div>
 <p><code>scr_pd(philosophy = "pit")</code> applies the same map inside
 the PD model, to <code>pd_moc</code> and before the floor, for a
 regulatory-style point-in-time grade PD:</p>
@@ -718,11 +718,11 @@ regulatory-style point-in-time grade PD:</p>
 <span><span class="va">pd_pit</span><span class="op">$</span><span class="va">table</span><span class="op">[</span>, <span class="fu">.</span><span class="op">(</span><span class="va">grade</span>, <span class="va">pd_ttc</span>, <span class="va">pd_pit</span>, <span class="va">pd_final</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;    grade     pd_ttc     pd_pit   pd_final</span></span>
 <span><span class="co">#&gt;    &lt;int&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:     1 0.05390243 0.07773116 0.07773116</span></span>
-<span><span class="co">#&gt; 2:     2 0.16999532 0.22676104 0.22676104</span></span>
-<span><span class="co">#&gt; 3:     3 0.20019497 0.26325088 0.26325088</span></span>
-<span><span class="co">#&gt; 4:     4 0.24662989 0.31792245 0.31792245</span></span>
-<span><span class="co">#&gt; 5:     5 0.44534566 0.53522700 0.53522700</span></span></code></pre></div>
+<span><span class="co">#&gt; 1:     1 0.05123984 0.07409494 0.07409494</span></span>
+<span><span class="co">#&gt; 2:     2 0.13968430 0.18931459 0.18931459</span></span>
+<span><span class="co">#&gt; 3:     3 0.19464173 0.25659874 0.25659874</span></span>
+<span><span class="co">#&gt; 4:     4 0.25266641 0.32491027 0.32491027</span></span>
+<span><span class="co">#&gt; 5:     5 0.45004848 0.54007219 0.54007219</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">
@@ -756,18 +756,18 @@ repairs keep every merge with the count that forced it; the decision
 ledger of the model strings the stages together.</p>
 <div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pd</span><span class="op">$</span><span class="va">moc_ledger</span><span class="op">[</span>, <span class="fu">.</span><span class="op">(</span><span class="va">id</span>, <span class="va">category</span>, <span class="va">method</span>, <span class="va">level</span>, <span class="va">grade</span>, <span class="va">value</span>, <span class="va">reason</span>, <span class="va">active</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;        id category        method level grade      value</span></span>
-<span><span class="co">#&gt;     &lt;int&gt;   &lt;char&gt;        &lt;char&gt; &lt;num&gt; &lt;int&gt;      &lt;num&gt;</span></span>
-<span><span class="co">#&gt;  1:     1        C ci_timeseries  0.95     1 0.00700703</span></span>
-<span><span class="co">#&gt;  2:     1        C ci_timeseries  0.95     2 0.03397735</span></span>
-<span><span class="co">#&gt;  3:     1        C ci_timeseries  0.95     3 0.02068181</span></span>
-<span><span class="co">#&gt;  4:     1        C ci_timeseries  0.95     4 0.02628224</span></span>
-<span><span class="co">#&gt;  5:     1        C ci_timeseries  0.95     5 0.03611214</span></span>
-<span><span class="co">#&gt;  6:     2        A        manual    NA     1 0.00100000</span></span>
-<span><span class="co">#&gt;  7:     2        A        manual    NA     2 0.00100000</span></span>
-<span><span class="co">#&gt;  8:     2        A        manual    NA     3 0.00100000</span></span>
-<span><span class="co">#&gt;  9:     2        A        manual    NA     4 0.00100000</span></span>
-<span><span class="co">#&gt; 10:     2        A        manual    NA     5 0.00100000</span></span>
+<span><span class="co">#&gt;        id category        method level grade       value</span></span>
+<span><span class="co">#&gt;     &lt;int&gt;   &lt;char&gt;        &lt;char&gt; &lt;num&gt; &lt;int&gt;       &lt;num&gt;</span></span>
+<span><span class="co">#&gt;  1:     1        C ci_timeseries  0.95     1 0.005687493</span></span>
+<span><span class="co">#&gt;  2:     1        C ci_timeseries  0.95     2 0.014726959</span></span>
+<span><span class="co">#&gt;  3:     1        C ci_timeseries  0.95     3 0.028449758</span></span>
+<span><span class="co">#&gt;  4:     1        C ci_timeseries  0.95     4 0.029852418</span></span>
+<span><span class="co">#&gt;  5:     1        C ci_timeseries  0.95     5 0.032579974</span></span>
+<span><span class="co">#&gt;  6:     2        A        manual    NA     1 0.001000000</span></span>
+<span><span class="co">#&gt;  7:     2        A        manual    NA     2 0.001000000</span></span>
+<span><span class="co">#&gt;  8:     2        A        manual    NA     3 0.001000000</span></span>
+<span><span class="co">#&gt;  9:     2        A        manual    NA     4 0.001000000</span></span>
+<span><span class="co">#&gt; 10:     2        A        manual    NA     5 0.001000000</span></span>
 <span><span class="co">#&gt;                                                    reason active</span></span>
 <span><span class="co">#&gt;                                                    &lt;char&gt; &lt;lgcl&gt;</span></span>
 <span><span class="co">#&gt;  1:      estimation error, ci_timeseries at 95% one-sided   TRUE</span></span>
@@ -783,8 +783,8 @@ ledger of the model strings the stages together.</p>
 <span><span class="va">pd</span><span class="op">$</span><span class="va">repairs</span></span>
 <span><span class="co">#&gt;          step merged   into                              reason</span></span>
 <span><span class="co">#&gt;        &lt;char&gt; &lt;char&gt; &lt;char&gt;                              &lt;char&gt;</span></span>
-<span><span class="co">#&gt; 1: min_counts      1      2  n 45, defaults 2 (minimum 30 / 10)</span></span>
-<span><span class="co">#&gt; 2: min_counts    1+2      3 n 157, defaults 5 (minimum 30 / 10)</span></span>
+<span><span class="co">#&gt; 1: min_counts      1      2  n 36, defaults 1 (minimum 30 / 10)</span></span>
+<span><span class="co">#&gt; 2: min_counts    1+2      3 n 136, defaults 4 (minimum 30 / 10)</span></span>
 <span><span class="va">pd</span><span class="op">$</span><span class="va">ledger</span><span class="op">[</span>, <span class="fu">.</span><span class="op">(</span><span class="va">action</span>, <span class="va">detail</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;             action</span></span>
 <span><span class="co">#&gt;             &lt;char&gt;</span></span>
@@ -797,11 +797,11 @@ ledger of the model strings the stages together.</p>
 <span><span class="co">#&gt;                                                                                                                            detail</span></span>
 <span><span class="co">#&gt;                                                                                                                            &lt;char&gt;</span></span>
 <span><span class="co">#&gt; 1:                                                                      grade PD from the long-run average of 8 cohorts (quarter)</span></span>
-<span><span class="co">#&gt; 2: 5 grades (geometric, from 7) on sample holdout | min obligors 30, min defaults 10 | 2 merge(s) | HHI 0.237, CV 0.431, HI 0.106</span></span>
-<span><span class="co">#&gt; 3:                                               ci_timeseries | mean 248.1 bp | estimation error, ci_timeseries at 95% one-sided</span></span>
+<span><span class="co">#&gt; 2: 5 grades (geometric, from 7) on sample holdout | min obligors 30, min defaults 10 | 2 merge(s) | HHI 0.234, CV 0.413, HI 0.098</span></span>
+<span><span class="co">#&gt; 3:                                               ci_timeseries | mean 222.6 bp | estimation error, ci_timeseries at 95% one-sided</span></span>
 <span><span class="co">#&gt; 4:                                                  manual | mean 10.0 bp | unlikeliness-to-pay trigger not available before 2024</span></span>
 <span><span class="co">#&gt; 5:                                                                                             PD floor 0.05% (retail_other, bcb)</span></span>
-<span><span class="co">#&gt; 6:                                       5 grades | portfolio PD 14.928% -&gt; 17.241% (MoC 231.2 bp) -&gt; 17.241% | 0.0% at the floor</span></span></code></pre></div>
+<span><span class="co">#&gt; 6:                                       5 grades | portfolio PD 14.559% -&gt; 16.600% (MoC 204.1 bp) -&gt; 16.600% | 0.0% at the floor</span></span></code></pre></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

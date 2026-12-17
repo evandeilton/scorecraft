@@ -1,5 +1,15 @@
 # Changelog
 
+## scorecraft 0.3.4
+
+- The tests of
+  [`scr_calibrate()`](https://evandeilton.github.io/scorecraft/reference/scr_calibrate.md)
+  and
+  [`scr_score_gains()`](https://evandeilton.github.io/scorecraft/reference/scr_score_gains.md)
+  check properties that hold for any bins fitted by ‘OptimalBinningWoE’,
+  and two tests tied to the output of the binning engine are skipped. No
+  change to the functions of the package.
+
 ## scorecraft 0.3.3
 
 CRAN release: 2026-12-05

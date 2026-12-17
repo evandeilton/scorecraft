@@ -115,22 +115,22 @@ res
 #>   candidates        37 ############################
 #>   1. triage         37 ############################
 #>   2. binning        37 ############################
-#>   3. screening      19 ##############
-#>   4. hold-out       16 ############
-#>   5. correlation    12 #########
-#>   6. consensus      12 #########
+#>   3. screening      22 #################
+#>   4. hold-out       19 ##############
+#>   5. correlation    15 ###########
+#>   6. consensus      15 ###########
 #> 
-#> Approved: 12
+#> Approved: 15
 #>    1. vl_score_01                                  IV  0.385  KS 0.267
 #>    2. vl_redundant                                 IV  0.179  KS 0.160
-#>    3. vl_score_04                                  IV  0.125  KS 0.131
-#>    4. ds_band                                      IV  0.080  KS 0.110
-#>    5. vl_late                                      IV  0.070  KS 0.120
-#>   ... (+7) - scr_selected() for the list
+#>    3. vl_score_03                                  IV  0.128  KS 0.133
+#>    4. vl_score_04                                  IV  0.125  KS 0.131
+#>    5. ds_band                                      IV  0.080  KS 0.110
+#>   ... (+10) - scr_selected() for the list
 #> 
 #> Models (hold-out)
-#>   glmnet    AUC 0.7267 [0.6889, 0.7663]  KS 0.3357
-#>   xgboost   AUC 0.7298 [0.6889, 0.7712]  KS 0.3535
+#>   glmnet    AUC 0.7462 [0.7099, 0.7819]  KS 0.3773
+#>   xgboost   AUC 0.7362 [0.7054, 0.7757]  KS 0.3506
 #> 
 #> Warnings
 #>   - 3 derived flag(s) outside the deliverable by policy (allow_derived_final)
@@ -161,19 +161,19 @@ and why. No candidate is dropped from the report.
 table(scr_funnel(res, cols = "all")$exit_stage)
 #> 
 #>            00.config            01.triage         03.screening 
-#>                    3                    7                   18 
+#>                    3                    7                   15 
 #>           04.holdout       05.correlation 05b.derived_excluded 
 #>                    3                    1                    3 
 #>          07.approved 
-#>                   12
+#>                   15
 head(scr_funnel(res, only_selected = TRUE)[, .(feature, total_iv, iv_holdout, ks, psi, psi_flag_adjusted)])
 #>         feature   total_iv iv_holdout        ks         psi psi_flag_adjusted
 #>          <char>      <num>      <num>     <num>       <num>            <char>
 #> 1:  vl_score_01 0.38498373 0.28622340 0.2669136 0.002979283            stable
 #> 2: vl_redundant 0.17892419 0.11464995 0.1603279 0.006635318            stable
-#> 3:  vl_score_04 0.12534567 0.13524382 0.1314365 0.003063543            stable
-#> 4:      ds_band 0.07980052 0.07804157 0.1100565 0.001317467            stable
-#> 5:      vl_late 0.06973088 0.06407538 0.1201400 0.102676704             shift
+#> 3:  vl_score_03 0.12780482 0.09368258 0.1325325 0.007906538            stable
+#> 4:  vl_score_04 0.12534567 0.13524382 0.1314365 0.003063543            stable
+#> 5:      ds_band 0.07980052 0.07804157 0.1100565 0.001317467            stable
 #> 6:    ds_region 0.08497314 0.09714339 0.1141337 0.006365199            stable
 ```
 
@@ -193,30 +193,30 @@ vignette.
 
 sc <- scr_scorecard(res)
 sc
-#> <scr_scorecard> target "default" | 12 variables | higher_is_safer
+#> <scr_scorecard> target "default" | 15 variables | higher_is_safer
 #>   scale: 600 points at odds 50:1 (safe:event), PDO 20 | alignment regression
-#>   score = 489.0074 + -27.6025 * logit | base_points = 539
-#>   train    n 2,800   AUC 0.7935 [0.7805, 0.8150]  KS 0.4497  Gini 0.5870
-#>   holdout  n 1,400   AUC 0.7323 [0.6985, 0.7707]  KS 0.3555  Gini 0.4645
-#>   score PSI (hold-out): 0.0190 - fixed: stable | adjusted (0.0181): shift
+#>   score = 488.6450 + -27.7316 * logit | base_points = 539
+#>   train    n 2,800   AUC 0.8176 [0.7990, 0.8306]  KS 0.4958  Gini 0.6352
+#>   holdout  n 1,400   AUC 0.7510 [0.7154, 0.7866]  KS 0.3853  Gini 0.5021
+#>   score PSI (hold-out): 0.0078 - fixed: stable | adjusted (0.0181): stable
 #> 
 #> Points (first rows)
-#>   vl_score_01                  (-Inf;33.36]                 -1.919      61
-#>   vl_score_01                  (33.36;48.06]                -0.621      20
+#>   vl_score_01                  (-Inf;33.36]                 -1.919      64
+#>   vl_score_01                  (33.36;48.06]                -0.621      21
 #>   vl_score_01                  (48.06;53.88]                -0.429      14
 #>   vl_score_01                  (53.88;57.4]                  0.152      -5
-#>   vl_score_01                  (57.4;59.75]                  0.317     -10
+#>   vl_score_01                  (57.4;59.75]                  0.317     -11
 #>   vl_score_01                  (59.75;63.94]                 0.373     -12
-#>   vl_score_01                  (63.94;+Inf]                  0.791     -25
-#>   vl_redundant                 (-Inf;42.78]                 -0.819      23
-#>   ... (+56 rows)
+#>   vl_score_01                  (63.94;+Inf]                  0.791     -26
+#>   vl_redundant                 (-Inf;42.78]                 -0.819      24
+#>   ... (+80 rows)
 all(sc$sign_check$coef > 0)
 #> [1] TRUE
 scr_score_metrics(sc)[, .(sample, auc, auc_lo, auc_hi, ks, gini)]
 #>     sample       auc    auc_lo    auc_hi        ks      gini
 #>     <char>     <num>     <num>     <num>     <num>     <num>
-#> 1:   train 0.7934946 0.7804642 0.8149768 0.4497395 0.5869891
-#> 2: holdout 0.7322699 0.6984546 0.7706939 0.3554864 0.4645398
+#> 1:   train 0.8175823 0.7989855 0.8306014 0.4958387 0.6351645
+#> 2: holdout 0.7510278 0.7154129 0.7866212 0.3853023 0.5020556
 ```
 
 Every discrimination figure carries a bootstrap interval. The hold-out
@@ -237,19 +237,19 @@ ct <- scr_cutoff(sc, n_cuts = 8)
 ct
 #> <scr_cutoff> target "default" | 8 cuts frozen on train | safe side: high score
 #>        cut     %safe    ev.safe   ev.risky   ev.avoid       KS
-#>      509.6     89.2%     12.17%     33.77%      25.1%    0.168
-#>      524.7     79.0%      9.76%     32.31%      46.8%    0.302
-#>      536.4     67.9%      8.52%     27.17%      60.1%    0.328
-#>      546.7     56.4%      7.22%     23.90%      71.9%    0.331
-#>      556.9     42.9%      5.32%     21.40%      84.2%    0.318
-#>      567.1     32.8%      3.92%     19.66%      91.1%    0.280
-#>      578.1     22.9%      3.12%     17.89%      95.1%    0.211
-#>      593.0     13.2%      2.70%     16.30%      97.5%    0.126
+#>      507.0     88.4%     11.47%     37.65%      30.0%    0.216
+#>      524.1     78.6%      9.36%     33.44%      49.3%    0.326
+#>      537.9     67.9%      7.89%     28.51%      63.1%    0.362
+#>      549.6     55.4%      6.32%     24.64%      75.9%    0.365
+#>      561.3     43.4%      4.78%     21.94%      85.7%    0.340
+#>      572.8     33.0%      3.46%     19.94%      92.1%    0.294
+#>      585.4     22.7%      3.46%     17.74%      94.6%    0.202
+#>      602.7     12.0%      2.98%     16.07%      97.5%    0.112
 ct$table[cut == ct$cuts[4], .(sample, cut, pct_safe, event_rate_safe, events_avoided_pct, ks_at_cut)]
 #>     sample   cut  pct_safe event_rate_safe events_avoided_pct ks_at_cut
 #>     <char> <num>     <num>           <num>              <num>     <num>
-#> 1:   train 546.7 0.5557143      0.04627249          0.8195489 0.4376247
-#> 2: holdout 546.7 0.5635714      0.07224335          0.7192118 0.3307406
+#> 1:   train 549.6 0.5553571      0.04180064          0.8370927 0.4576675
+#> 2: holdout 549.6 0.5535714      0.06322581          0.7586207 0.3651370
 ```
 
 `%safe` is the approval rate, `ev.safe` and `ev.risky` the event rates
@@ -277,30 +277,30 @@ st
 #> <scr_strategy> target "default" | objective risk | rule breakeven | sample holdout
 #>   break-even event rate: 19.35% (revenue 1080, loss 4500)
 #>   band                       vol%    event log_odds decision     EP/acct       profit
-#>   (595, Inf]                12.3%    2.91%   -1.734 approve       917.79       157860
-#>   (580,595]                  8.7%    3.28%   -1.610 approve       897.05       109440
-#>   (571,580]                  8.3%    5.17%   -1.134 approve       791.38        91800
-#>   (561,571]                  9.4%    6.87%   -0.832 approve       696.64        91260
-#>   (552,561]                 11.6%   12.96%   -0.130 approve       356.67        57780
-#>   (543,552]                 11.0%   16.23%    0.133 approve       174.16        26820
-#>   (533,543]                  9.0%   15.08%    0.046 approve       238.57        30060
-#>   (522,533]                 11.5%   19.25%    0.341 approve         5.59          900
-#>   (507,522]                  8.5%   29.41%    0.899 decline      -561.18       -66780
-#>   [-Inf,507]                 9.8%   35.04%    1.157 decline      -875.04      -119880
-#>   event and non-event distributions cross at score 551.6 (KS 0.328)
+#>   (605, Inf]                10.4%    2.76%   -1.788 approve       926.07       134280
+#>   (588,605]                  9.7%    2.94%   -1.722 approve       915.88       124560
+#>   (577,588]                  9.6%    4.44%   -1.294 approve       832.00       112320
+#>   (566,577]                 10.1%    7.09%   -0.798 approve       684.26        96480
+#>   (555,566]                  9.8%   11.68%   -0.249 approve       428.32        58680
+#>   (545,555]                 10.2%   11.89%   -0.229 approve       416.64        59580
+#>   (534,545]                 12.1%   18.93%    0.320 approve        23.43         3960
+#>   (521,534]                  8.5%   15.13%    0.050 approve       235.97        28080
+#>   (505,521]                  9.1%   28.91%    0.874 decline      -532.97       -68220
+#>   [-Inf,505]                10.5%   40.14%    1.375 decline     -1159.59      -170460
+#>   event and non-event distributions cross at score 545.1 (KS 0.371)
 st$table[, .(band, event_rate = round(event_rate, 4), decision, cum_pct = round(cum_pct, 3), cum_profit)]
 #>           band event_rate decision cum_pct cum_profit
 #>         <char>      <num>   <char>   <num>      <num>
-#>  1: (595, Inf]     0.0291  approve   0.123     157860
-#>  2:  (580,595]     0.0328  approve   0.210     267300
-#>  3:  (571,580]     0.0517  approve   0.293     359100
-#>  4:  (561,571]     0.0687  approve   0.386     450360
-#>  5:  (552,561]     0.1296  approve   0.502     508140
-#>  6:  (543,552]     0.1623  approve   0.612     534960
-#>  7:  (533,543]     0.1508  approve   0.702     565020
-#>  8:  (522,533]     0.1925  approve   0.817     565920
-#>  9:  (507,522]     0.2941  decline   0.902     499140
-#> 10: [-Inf,507]     0.3504  decline   1.000     379260
+#>  1: (605, Inf]     0.0276  approve   0.104     134280
+#>  2:  (588,605]     0.0294  approve   0.201     258840
+#>  3:  (577,588]     0.0444  approve   0.297     371160
+#>  4:  (566,577]     0.0709  approve   0.398     467640
+#>  5:  (555,566]     0.1168  approve   0.496     526320
+#>  6:  (545,555]     0.1189  approve   0.598     585900
+#>  7:  (534,545]     0.1893  approve   0.719     589860
+#>  8:  (521,534]     0.1513  approve   0.804     617940
+#>  9:  (505,521]     0.2891  decline   0.895     549720
+#> 10: [-Inf,505]     0.4014  decline   1.000     379260
 ```
 
 The lowest approved band has an event rate of 17.4%, above the portfolio
@@ -327,10 +327,10 @@ revenue or loss figures.
 
 st$crossing[c("cut", "ks", "single_crossing")]
 #> $cut
-#> [1] 551.5785
+#> [1] 545.1158
 #> 
 #> $ks
-#> [1] 0.3280327
+#> [1] 0.3708409
 #> 
 #> $single_crossing
 #> [1] TRUE
@@ -338,16 +338,16 @@ scr_strategy(sc, rule = "crossing")$table[, .(band, event_rate = round(event_rat
                                               log_odds = round(log_odds, 3), decision)]
 #>           band event_rate log_odds decision
 #>         <char>      <num>    <num>   <char>
-#>  1: (595, Inf]     0.0291   -1.734  approve
-#>  2:  (580,595]     0.0328   -1.610  approve
-#>  3:  (571,580]     0.0517   -1.134  approve
-#>  4:  (561,571]     0.0687   -0.832  approve
-#>  5:  (552,561]     0.1296   -0.130  approve
-#>  6:  (543,552]     0.1623    0.133  decline
-#>  7:  (533,543]     0.1508    0.046  decline
-#>  8:  (522,533]     0.1925    0.341  decline
-#>  9:  (507,522]     0.2941    0.899  decline
-#> 10: [-Inf,507]     0.3504    1.157  decline
+#>  1: (605, Inf]     0.0276   -1.788  approve
+#>  2:  (588,605]     0.0294   -1.722  approve
+#>  3:  (577,588]     0.0444   -1.294  approve
+#>  4:  (566,577]     0.0709   -0.798  approve
+#>  5:  (555,566]     0.1168   -0.249  approve
+#>  6:  (545,555]     0.1189   -0.229  approve
+#>  7:  (534,545]     0.1893    0.320  decline
+#>  8:  (521,534]     0.1513    0.050  decline
+#>  9:  (505,521]     0.2891    0.874  decline
+#> 10: [-Inf,505]     0.4014    1.375  decline
 ```
 
 The crossing falls one band above break-even and declines the 17.4%
@@ -386,25 +386,25 @@ booked <- rep(c(TRUE, FALSE), c(length(res$split$holdout_idx), sum(declined)))
 rj <- scr_reject(sc, population = ttd, accepted = booked)
 rj
 #> <scr_reject> target "default" | multipliers 2x, 4x, 8x
-#>   The full population has 2,319 rows, of which 1,400 (60.4%) have an observed outcome. The rest enter only the sensitivity band, under declared multipliers.
+#>   The full population has 2,326 rows, of which 1,400 (60.2%) have an observed outcome. The rest enter only the sensitivity band, under declared multipliers.
 #>   observed event rate: 14.50%
-#>   implied rate if the population without outcome is 2x worse: 28.06%
-#>   implied rate if the population without outcome is 4x worse: 41.01%
-#>   implied rate if the population without outcome is 8x worse: 46.81%
-#>   bands with weak coverage: (595, Inf] (few_events), (580,595] (few_events), (571,580] (few_events), (561,571] (few_events), (552,561] (few_events), (543,552] (few_events), (533,543] (few_events)
+#>   implied rate if the population without outcome is 2x worse: 28.78%
+#>   implied rate if the population without outcome is 4x worse: 40.31%
+#>   implied rate if the population without outcome is 8x worse: 46.76%
+#>   bands with weak coverage: (605, Inf] (few_events), (588,605] (few_events), (577,588] (few_events), (566,577] (few_events), (555,566] (few_events), (545,555] (few_events), (521,534] (few_events)
 rj$coverage[, .(band, n_dev, n_unknown, coverage = round(coverage, 2), coverage_flag)]
 #>           band n_dev n_unknown coverage coverage_flag
 #>         <char> <int>     <int>    <num>        <char>
-#>  1: (595, Inf]   172        12     0.93    few_events
-#>  2:  (580,595]   122        10     0.92    few_events
-#>  3:  (571,580]   116        14     0.89    few_events
-#>  4:  (561,571]   131        26     0.83    few_events
-#>  5:  (552,561]   162        43     0.79    few_events
-#>  6:  (543,552]   154        67     0.70    few_events
-#>  7:  (533,543]   126       109     0.54    few_events
-#>  8:  (522,533]   161       149     0.52            ok
-#>  9:  (507,522]   119       217     0.35            ok
-#> 10: [-Inf,507]   137       272     0.33            ok
+#>  1: (605, Inf]   145        12     0.92    few_events
+#>  2:  (588,605]   136        12     0.92    few_events
+#>  3:  (577,588]   135        17     0.89    few_events
+#>  4:  (566,577]   141        15     0.90    few_events
+#>  5:  (555,566]   137        33     0.81    few_events
+#>  6:  (545,555]   143        68     0.68    few_events
+#>  7:  (534,545]   169       106     0.61            ok
+#>  8:  (521,534]   119       168     0.41    few_events
+#>  9:  (505,521]   128       226     0.36            ok
+#> 10: [-Inf,505]   147       269     0.35            ok
 ```
 
 Coverage falls from the safest band to the riskiest, which is where the
@@ -429,11 +429,11 @@ scr_apply(sc, new, what = "all")[, .(prob = round(prob, 4), score = round(score,
                                      vl_score_01_woe = round(vl_score_01_woe, 3), vl_score_01_points)]
 #>      prob  score score_points vl_score_01_woe vl_score_01_points
 #>     <num>  <num>        <num>           <num>              <num>
-#> 1: 0.1089 547.04          548           0.791                -25
-#> 2: 0.0619 564.02          564          -0.621                 20
-#> 3: 0.0719 559.63          560           0.152                 -5
-#> 4: 0.3682 503.92          503           0.152                 -5
-#> 5: 0.1954 528.07          528           0.152                 -5
+#> 1: 0.0429 574.78          575           0.791                -26
+#> 2: 0.0454 573.13          574          -0.621                 21
+#> 3: 0.2469 519.56          521           0.152                 -5
+#> 4: 0.3493 505.90          505           0.152                 -5
+#> 5: 0.2963 512.63          511           0.152                 -5
 ```
 
 `score` is exact (`a + b * logit`); `score_points` is the sum of the
@@ -448,11 +448,11 @@ below a reference, the mean points on the training population by default
 scr_reasons(sc, new, k = 2)
 #>        reason_1 shortfall_1     reason_2 shortfall_2
 #>          <char>       <num>       <char>       <num>
-#> 1:  vl_score_01    29.83250 vl_redundant   15.813571
-#> 2:  vl_score_04    10.52429      vl_late    5.731429
-#> 3:      vl_late    14.73143  vl_score_01    9.832500
-#> 4:    ds_region    14.61429      ds_band   13.170357
-#> 5: vl_redundant    23.81357  vl_score_05   10.277500
+#> 1:  vl_score_01    31.03821 vl_redundant   16.972143
+#> 2:  vl_score_04    10.53643      vl_late    5.779643
+#> 3:  vl_score_03    21.45464      vl_late   14.779643
+#> 4:    ds_region    16.02071      ds_band   14.900357
+#> 5: vl_redundant    24.97214  vl_score_08   12.234643
 ```
 
 ## 7. Production SQL
@@ -472,19 +472,19 @@ script.
 sql <- scr_sql(sc, table = "prd.customers", dialect = "databricks",
                what = "all", keep_columns = c("id", "ref_date"))
 length(sql)
-#> [1] 450
+#> [1] 576
 cat(grep("^-- (Scale|score =)", sql, value = TRUE), sep = "\n")
 #> -- Scale: 600 points at odds 50:1 (safe:event), PDO 20 | higher_is_safer
-#> -- score = 489.0074014596853 + -27.602522668701919 * logit | base_points = 539
+#> -- score = 488.6450084717751 + -27.731628030542179 * logit | base_points = 539
 i <- max(which(sql == "SELECT"))
 cat(sql[i:(i + 6)], sep = "\n")
 #> SELECT
 #>     id,
 #>     ref_date,
-#>     538.64525093345242
-#>       + -31.924528552629884 * vl_score_01_woe
-#>       + -28.355795626690707 * vl_redundant_woe
-#>       + -29.185346482556557 * vl_score_04_woe
+#>     538.71171457023877
+#>       + -33.171157784988424 * vl_score_01_woe
+#>       + -29.393716290733934 * vl_redundant_woe
+#>       + -33.644386091137221 * vl_score_03_woe
 ```
 
 The claim that R and SQL agree is tested in the package; here it is also
@@ -528,25 +528,25 @@ mo <- scr_monitor(sc, scr_demo, date_col = "ref_date", target = "default", n_boo
 mo
 #> <scr_monitor> target "default" | 6 period(s) | plan: PSI 0.1/0.25, CSI 0.1/0.25, alpha 0.05, min events 100
 #>   period              n      score      PSI fixed      critical adj.    
-#>   2026-01-01        700      550.9   0.0072 stable       0.0302 stable  
-#>   2026-02-01        700      552.2   0.0112 stable       0.0302 stable  
-#>   2026-03-01        700      551.6   0.0061 stable       0.0302 stable  
-#>   2026-04-01        700      552.5   0.0113 stable       0.0302 stable  
-#>   2026-05-01        700      551.9   0.0305 stable       0.0302 shift   
-#>   2026-06-01        700      553.3   0.0159 stable       0.0302 stable  
+#>   2026-01-01        700      553.7   0.0111 stable       0.0302 stable  
+#>   2026-02-01        700      556.8   0.0048 stable       0.0302 stable  
+#>   2026-03-01        700      554.1   0.0069 stable       0.0302 stable  
+#>   2026-04-01        700      555.9   0.0105 stable       0.0302 stable  
+#>   2026-05-01        700      554.5   0.0097 stable       0.0302 stable  
+#>   2026-06-01        700      556.5   0.0206 stable       0.0302 stable  
 #>   largest points shifts (variable @ period):
-#>     vl_late                      2026-06-01   CSI 0.4188  shift +1.86 pts
-#>     vl_score_01                  2026-06-01   CSI 0.0125  shift -1.25 pts
-#>     vl_score_04                  2026-02-01   CSI 0.0181  shift +0.90 pts
-#>     vl_score_01                  2026-04-01   CSI 0.0035  shift +0.86 pts
-#>     vl_score_01                  2026-02-01   CSI 0.0055  shift -0.83 pts
+#>     vl_late                      2026-06-01   CSI 0.4188  shift +1.84 pts
+#>     vl_score_01                  2026-06-01   CSI 0.0125  shift -1.28 pts
+#>     vl_score_04                  2026-02-01   CSI 0.0181  shift +0.97 pts
+#>     vl_score_01                  2026-04-01   CSI 0.0035  shift +0.88 pts
+#>     vl_score_01                  2026-02-01   CSI 0.0055  shift -0.88 pts
 #>   performance by vintage:
-#>     2026-01-01   n 700     event  14.14%  AUC 0.8159 [0.7890, 0.8584]  KS 0.4943  (insufficient events)
-#>     2026-02-01   n 700     event  14.57%  AUC 0.8042 [0.7678, 0.8417]  KS 0.4872
-#>     2026-03-01   n 700     event  13.71%  AUC 0.7695 [0.7182, 0.7995]  KS 0.4365  (insufficient events)
-#>     2026-04-01   n 700     event  14.57%  AUC 0.7845 [0.7362, 0.8244]  KS 0.4553
-#>     2026-05-01   n 700     event  14.00%  AUC 0.7388 [0.6995, 0.7829]  KS 0.3657  (insufficient events)
-#>     2026-06-01   n 700     event  15.00%  AUC 0.7266 [0.6856, 0.7513]  KS 0.3681
+#>     2026-01-01   n 700     event  14.14%  AUC 0.8355 [0.8073, 0.8719]  KS 0.5338  (insufficient events)
+#>     2026-02-01   n 700     event  14.57%  AUC 0.8328 [0.7969, 0.8641]  KS 0.5299
+#>     2026-03-01   n 700     event  13.71%  AUC 0.7850 [0.7356, 0.8183]  KS 0.4558  (insufficient events)
+#>     2026-04-01   n 700     event  14.57%  AUC 0.8167 [0.7692, 0.8528]  KS 0.4934
+#>     2026-05-01   n 700     event  14.00%  AUC 0.7659 [0.7173, 0.8084]  KS 0.4058  (insufficient events)
+#>     2026-06-01   n 700     event  15.00%  AUC 0.7376 [0.6967, 0.7745]  KS 0.3742
 ```
 
 Every PSI carries two thresholds. `fixed` is the rule of thumb of 0.10
@@ -573,10 +573,10 @@ mo$csi[variable == "vl_late", .(period, csi = round(csi, 4), flag_fixed, flag_ad
 #>        <char>  <num>     <char>        <char>        <num>
 #> 1: 2026-01-01 0.0068     stable        stable         0.52
 #> 2: 2026-02-01 0.0148     stable        stable        -0.21
-#> 3: 2026-03-01 0.0029     stable        stable        -0.01
+#> 3: 2026-03-01 0.0029     stable        stable        -0.02
 #> 4: 2026-04-01 0.0037     stable        stable        -0.30
 #> 5: 2026-05-01 0.0081     stable        stable        -0.36
-#> 6: 2026-06-01 0.4188      shift         shift         1.86
+#> 6: 2026-06-01 0.4188      shift         shift         1.84
 ```
 
 A vintage with fewer events than the plan’s minimum (100) is marked
@@ -609,14 +609,14 @@ plan[plan$item != "threshold_source", ]
 #> 5   csi_variable_fixed_action
 #> 6                 score_bands
 #> 7       min_events_per_period
-#>                                                                            value
-#> 1                                                                           0.10
-#> 2                                                                           0.25
-#> 3                                                                           0.05
-#> 4                                                                           0.10
-#> 5                                                                           0.25
-#> 6 507.26 | 522.35 | 533.48 | 542.54 | 551.58 | 560.86 | 571.06 | 580.15 | 594.83
-#> 7                                                                            100
+#>                                                                           value
+#> 1                                                                          0.10
+#> 2                                                                          0.25
+#> 3                                                                          0.05
+#> 4                                                                          0.10
+#> 5                                                                          0.25
+#> 6 504.74 | 521.3 | 533.75 | 545.12 | 555.23 | 566.09 | 576.78 | 588.39 | 605.41
+#> 7                                                                           100
 plan$value[plan$item == "min_events_per_period"] <- "90"
 mo2 <- scr_monitor(sc, scr_demo, date_col = "ref_date", target = "default", n_boot = 20, plan = plan)
 data.table(period = mo$vintage$period, events = mo$vintage$events,
@@ -707,11 +707,11 @@ d$ref_date <- as.character(d$ref_date)
 DBI::dbWriteTable(con, "dtm", d)
 nrow(scr_fetch(con, "dtm", sample_frac = 0.5, seed = 42))
 #> SQL: select * from dtm where ((abs(random()) % 1000000) / 1000000.0) <= 0.5
-#> [1] 2072
+#> [1] 2052
 nrow(scr_fetch(con, "dtm", max_rows = 1000))
 #>   cap of 1,000 rows: fraction reduced from 1.0000 to 0.2381 (table has 4,200)
 #> SQL: select * from dtm where ((abs(random()) % 1000000) / 1000000.0) <= 0.23809523809523808
-#> [1] 1007
+#> [1] 1011
 ```
 
 [`scr_fetch()`](https://evandeilton.github.io/scorecraft/reference/scr_fetch.md)
@@ -746,8 +746,8 @@ rs
 #> <scr_runset> 2 target(s): 2 succeeded, 0 failed
 #> 
 #>   target           rows approved      AUC       KS
-#>   default         4,200       12   0.7298   0.3535
-#>   churn           4,200        9   0.7296   0.3471
+#>   default         4,200       15   0.7462   0.3773
+#>   churn           4,200       11   0.7624   0.3973
 c(split = rs$default$split$method, cutoff = rs$default$split$cutoff,
   table = rs$default$config$sql_table)
 #>         split        cutoff         table 

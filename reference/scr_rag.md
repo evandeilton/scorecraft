@@ -315,17 +315,22 @@ rg
 #>   holdout    all          red             green        green      amber      RED     
 #> 
 #> Not green
-#>   amber  holdout    all          gini_ratio      score                  0.7914  upper bound 0.905 below 0.95, not below 0.9
-#>   red    holdout    all          auc_change_p    score                  0.0023  p = 0.00226 (red at or below 0.01, amber at or below 0.05)
+#>   red    holdout    all          gini_ratio      score                  0.7904  upper bound 0.898 < 0.9
+#>   red    holdout    all          auc_change_p    score                  0.0008  p = 0.00077 (red at or below 0.01, amber at or below 0.05)
 #>   amber  holdout    all          iv_ratio        vl_score_01            0.7532  value 0.753 below 0.8, not below 0.5
 #>   amber  holdout    all          woe_sign_flip   vl_score_01            2.0000  2 found (green at or below 0); bins (53.88;57.4], (57.4;59.75]
 #>   amber  holdout    all          iv_ratio        vl_redundant           0.6606  value 0.661 below 0.8, not below 0.5
+#>   amber  holdout    all          iv_ratio        vl_score_03            0.7642  value 0.764 below 0.8, not below 0.5
+#>   amber  holdout    all          woe_sign_flip   vl_score_03            1.0000  1 found (green at or below 0); bins (50.19;63.16]
 #>   amber  holdout    all          woe_sign_flip   vl_score_04            2.0000  2 found (green at or below 0); bins (47.66;50.75], (65.26;67.59]
 #>   amber  holdout    all          woe_sign_flip   ds_band                1.0000  1 found (green at or below 0); bins B
 #>   amber  holdout    all          csi             vl_late                0.1027  index 0.103 >= 0.1, above the n-adjusted critical value 0.0135
 #>   amber  holdout    all          iv_ratio        vl_score_05            0.7359  value 0.736 below 0.8, not below 0.5
 #>   amber  holdout    all          woe_sign_flip   vl_score_06            1.0000  1 found (green at or below 0); bins (70.49;77.56]
+#>   amber  holdout    all          woe_sign_flip   vl_score_10            2.0000  2 found (green at or below 0); bins (75.57;85.03], (85.03;88.54]
 #>   amber  holdout    all          woe_sign_flip   vl_score_07            1.0000  1 found (green at or below 0); bins (74.33;76.8]
+#>   amber  holdout    all          woe_sign_flip   vl_score_09            2.0000  2 found (green at or below 0); bins (71.98;75.53], (75.53;79.77]
+#>   amber  holdout    all          woe_sign_flip   vl_score_08            2.0000  2 found (green at or below 0); bins (69.69;74.38], (74.38;82.54]
 rg$summary
 #>     sample  group discrimination calibration stability variables overall reason
 #>     <char> <char>         <char>      <char>    <char>    <char>  <char> <char>

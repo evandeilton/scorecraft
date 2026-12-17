@@ -21,7 +21,7 @@ interval."><meta property="og:image" content="https://evandeilton.github.io/scor
 
     <a class="navbar-brand me-2" href="../index.html">scorecraft</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -390,49 +390,49 @@ production.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;scr_study_bands&gt; target "default" | objective risk | higher_is_safer</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   bands frozen on 'train', read on 'holdout' | 10 requested, 10 effective (uniform)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   sample             n    events     rate AUC [95% CI]           Gini     KS     IV     PSI  reversals</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   train          2,800       399   14.25% 0.7935 [0.771, 0.820]  0.587  0.450  1.276       -         0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   holdout        1,400       203   14.50% 0.7323 [0.705, 0.756]  0.465  0.355  0.743  0.0191         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   train          2,800       399   14.25% 0.8176 [0.797, 0.842]  0.635  0.496  1.549       -         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   holdout        1,400       203   14.50% 0.7510 [0.723, 0.776]  0.502  0.385  0.896  0.0078         0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Bands on 'holdout' (event-richest first; 95% Jeffreys interval of the rate)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   band score                        pct rate [lo, hi]                 lift  capture     KS p_rev_adj</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      1 [-Inf, 507.2209)            9.7% 35.29% [27.64%, 43.57%]       2.43    23.6%  0.163         -</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      2 [507.2209, 522.3392)        8.6% 29.17% [21.60%, 37.72%]       2.01    40.9%  0.264     1.000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      3 [522.3392, 533.4698)       11.5% 19.25% [13.74%, 25.86%]       1.33    56.2%  0.308     1.000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      4 [533.4698, 542.5379)        9.0% 15.08% [9.65%, 22.09%]        1.04    65.5%  0.313     1.000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      5 [542.5379, 551.5785)       11.0% 16.23% [11.06%, 22.66%]       1.12    77.8%  0.328     1.000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      6 [551.5785, 560.8667)       11.6% 12.88% [8.40%, 18.67%]        0.89    88.2%  0.313     1.000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      7 [560.8667, 571.0596)        9.3% 6.92% [3.48%, 12.25%]         0.48    92.6%  0.256     1.000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      8 [571.0596, 580.1514)        8.3% 5.17% [2.19%, 10.35%]         0.36    95.6%  0.194     1.000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      9 [580.1514, 594.8362)        8.7% 3.28% [1.12%, 7.61%]          0.23    97.5%  0.115     1.000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     10 [594.8362, Inf)            12.3% 2.91% [1.12%, 6.25%]          0.20   100.0%  0.000     1.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      1 [-Inf, 504.7274)           10.5% 40.14% [32.47%, 48.19%]       2.77    29.1%  0.217         -</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      2 [504.7274, 521.291)         9.1% 28.91% [21.59%, 37.17%]       1.99    47.3%  0.323     1.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      3 [521.291, 533.7367)         8.5% 15.13% [9.56%, 22.37%]        1.04    56.2%  0.328     1.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      4 [533.7367, 545.1158)       12.1% 18.93% [13.58%, 25.34%]       1.31    71.9%  0.371     1.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      5 [545.1158, 555.2283)       10.2% 11.89% [7.36%, 17.94%]        0.82    80.3%  0.349     1.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      6 [555.2283, 566.0878)        9.8% 11.68% [7.11%, 17.84%]        0.81    88.2%  0.327     1.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      7 [566.0878, 576.8057)       10.1% 7.09% [3.70%, 12.21%]         0.49    93.1%  0.267     1.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      8 [576.8057, 588.4253)        9.6% 4.44% [1.88%, 8.93%]          0.31    96.1%  0.189     1.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      9 [588.4253, 605.419)         9.7% 2.94% [1.00%, 6.84%]          0.20    98.0%  0.098     1.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     10 [605.419, Inf)             10.4% 2.76% [0.94%, 6.42%]          0.19   100.0%  0.000     1.000</span>
 <span class="r-in"><span><span class="va">b</span><span class="op">$</span><span class="va">table</span><span class="op">[</span><span class="va">sample</span> <span class="op">==</span> <span class="st">"holdout"</span>, <span class="fu">.</span><span class="op">(</span><span class="va">band</span>, <span class="va">label</span>, <span class="va">n</span>, <span class="va">rate</span>, <span class="va">lift</span>, <span class="va">capture</span>, <span class="va">ks</span><span class="op">)</span><span class="op">]</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      band                label     n       rate      lift   capture        ks</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;int&gt;               &lt;char&gt; &lt;num&gt;      &lt;num&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1:     1     [-Inf, 507.2209)   136 0.35294118 2.4340771 0.2364532 0.1629361</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2:     2 [507.2209, 522.3392)   120 0.29166667 2.0114943 0.4088670 0.2643390</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  3:     3 [522.3392, 533.4698)   161 0.19254658 1.3279075 0.5615764 0.3084435</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4:     4 [533.4698, 542.5379)   126 0.15079365 1.0399562 0.6551724 0.3126494</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  5:     5 [542.5379, 551.5785)   154 0.16233766 1.1195701 0.7783251 0.3280327</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  6:     6 [551.5785, 560.8667)   163 0.12883436 0.8885128 0.8817734 0.3128511</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  7:     7 [560.8667, 571.0596)   130 0.06923077 0.4774536 0.9261084 0.2561000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  8:     8 [571.0596, 580.1514)   116 0.05172414 0.3567182 0.9556650 0.1937603</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  9:     9 [580.1514, 594.8362)   122 0.03278689 0.2261164 0.9753695 0.1148849</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10:    10      [594.8362, Inf)   172 0.02906977 0.2004812 1.0000000 0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      band                label     n       rate      lift   capture         ks</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;int&gt;               &lt;char&gt; &lt;num&gt;      &lt;num&gt;     &lt;num&gt;     &lt;num&gt;      &lt;num&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1:     1     [-Inf, 504.7274)   147 0.40136054 2.7680038 0.2906404 0.21712327</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2:     2  [504.7274, 521.291)   128 0.28906250 1.9935345 0.4729064 0.32336589</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3:     3  [521.291, 533.7367)   119 0.15126050 1.0431759 0.5615764 0.32765823</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4:     4 [533.7367, 545.1158)   169 0.18934911 1.3058559 0.7192118 0.37084090</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  5:     5 [545.1158, 555.2283)   143 0.11888112 0.8198698 0.8029557 0.34932158</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  6:     6 [555.2283, 566.0878)   137 0.11678832 0.8054367 0.8817734 0.32705327</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  7:     7 [566.0878, 576.8057)   141 0.07092199 0.4891171 0.9310345 0.26687408</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  8:     8 [576.8057, 588.4253)   135 0.04444444 0.3065134 0.9605911 0.18866131</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  9:     9  [588.4253, 605.419)   136 0.02941176 0.2028398 0.9802956 0.09809005</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10:    10       [605.419, Inf)   145 0.02758621 0.1902497 1.0000000 0.00000000</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># tail percentiles, from a data.frame</span></span></span>
 <span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>score <span class="op">=</span> <span class="va">sc</span><span class="op">$</span><span class="va">samples</span><span class="op">$</span><span class="va">holdout</span><span class="op">$</span><span class="va">score</span>, y <span class="op">=</span> <span class="va">sc</span><span class="op">$</span><span class="va">samples</span><span class="op">$</span><span class="va">holdout</span><span class="op">$</span><span class="va">y</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">scr_bands</span><span class="op">(</span><span class="va">d</span>, spacing <span class="op">=</span> <span class="st">"tail"</span>, n_boot <span class="op">=</span> <span class="fl">0</span><span class="op">)</span><span class="op">$</span><span class="va">table</span><span class="op">[</span>, <span class="fu">.</span><span class="op">(</span><span class="va">band</span>, <span class="va">label</span>, <span class="va">pct</span>, <span class="va">rate</span>, <span class="va">capture</span><span class="op">)</span><span class="op">]</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     band                label          pct       rate    capture</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;int&gt;               &lt;char&gt;        &lt;num&gt;      &lt;num&gt;      &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:     1     [-Inf, 450.4516) 0.0007142857 0.00000000 0.00000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2:     2 [450.4516, 468.9489) 0.0042857143 0.50000000 0.01477833</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3:     3 [468.9489, 476.6399) 0.0050000000 0.28571429 0.02463054</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4:     4 [476.6399, 482.6442) 0.0100000000 0.50000000 0.05911330</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5:     5 [482.6442, 496.0667) 0.0300000000 0.30952381 0.12315271</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6:     6 [496.0667, 507.6315) 0.0500000000 0.34285714 0.24137931</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7:     7 [507.6315, 524.1371) 0.1000000000 0.30714286 0.45320197</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8:     8 [524.1371, 551.6452) 0.3000000000 0.16190476 0.78817734</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9:     9      [551.6452, Inf) 0.5000000000 0.06142857 1.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     band                label          pct       rate     capture</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;int&gt;               &lt;char&gt;        &lt;num&gt;      &lt;num&gt;       &lt;num&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:     1     [-Inf, 444.5398) 0.0007142857 1.00000000 0.004926108</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2:     2 [444.5398, 458.2745) 0.0042857143 0.33333333 0.014778325</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3:     3 [458.2745, 465.2982) 0.0050000000 0.42857143 0.029556650</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4:     4 [465.2982, 474.7545) 0.0100000000 0.57142857 0.068965517</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5:     5  [474.7545, 487.928) 0.0300000000 0.30952381 0.133004926</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6:     6  [487.928, 503.6838) 0.0500000000 0.42857143 0.280788177</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7:     7 [503.6838, 521.9971) 0.1000000000 0.29285714 0.482758621</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8:     8 [521.9971, 554.9278) 0.3000000000 0.15238095 0.798029557</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9:     9      [554.9278, Inf) 0.5000000000 0.05857143 1.000000000</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

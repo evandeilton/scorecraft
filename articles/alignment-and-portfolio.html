@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">scorecraft</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -357,13 +357,13 @@ therefore in the sign of the map from logit to points.</p>
 <code class="sourceCode R"><span><span class="va">sc_risk</span><span class="op">$</span><span class="va">alignment</span></span>
 <span><span class="co">#&gt; &lt;scr_align&gt; 600 points at odds 50:1 (safe:event), PDO 20 | higher_is_safer</span></span>
 <span><span class="co">#&gt;   factor = 28.853901 | offset = 487.122876</span></span>
-<span><span class="co">#&gt;   calibration: ln(odds) = 0.065313 + -0.956631 * raw  (adj. R2 = 0.9858, 10 bands)</span></span>
-<span><span class="co">#&gt;   score = 489.007401 + -27.602523 * raw</span></span>
+<span><span class="co">#&gt;   calibration: ln(odds) = 0.052753 + -0.961105 * raw  (adj. R2 = 0.9880, 10 bands)</span></span>
+<span><span class="co">#&gt;   score = 488.645008 + -27.731628 * raw</span></span>
 <span><span class="va">sc_prop</span><span class="op">$</span><span class="va">alignment</span></span>
 <span><span class="co">#&gt; &lt;scr_align&gt; 600 points at odds 50:1 (event:safe), PDO 20 | higher_is_riskier</span></span>
 <span><span class="co">#&gt;   factor = 28.853901 | offset = 487.122876</span></span>
-<span><span class="co">#&gt;   calibration: ln(odds) = 0.001163 + 1.001310 * raw  (adj. R2 = 0.9922, 10 bands)</span></span>
-<span><span class="co">#&gt;   score = 487.156423 + 28.891702 * raw</span></span>
+<span><span class="co">#&gt;   calibration: ln(odds) = -0.023633 + 0.973358 * raw  (adj. R2 = 0.9762, 10 bands)</span></span>
+<span><span class="co">#&gt;   score = 486.440967 + 28.085165 * raw</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>risk <span class="op">=</span> <span class="va">sc_risk</span><span class="op">$</span><span class="va">odds_orientation</span>, propensity <span class="op">=</span> <span class="va">sc_prop</span><span class="op">$</span><span class="va">odds_orientation</span><span class="op">)</span></span>
 <span><span class="co">#&gt;         risk   propensity </span></span>
 <span><span class="co">#&gt; "safe:event" "event:safe"</span></span></code></pre></div>
@@ -376,13 +376,13 @@ read.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/scr_score_metrics.html">scr_score_metrics</a></span><span class="op">(</span><span class="va">sc_risk</span><span class="op">)</span><span class="op">[</span>, <span class="fu">.</span><span class="op">(</span><span class="va">sample</span>, <span class="va">direction</span>, <span class="va">auc</span>, <span class="va">auc_lo</span>, <span class="va">auc_hi</span>, <span class="va">ks</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;     sample       direction       auc    auc_lo    auc_hi        ks</span></span>
 <span><span class="co">#&gt;     &lt;char&gt;          &lt;char&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:   train higher_is_safer 0.7934946 0.7804642 0.8149768 0.4497395</span></span>
-<span><span class="co">#&gt; 2: holdout higher_is_safer 0.7322699 0.6984546 0.7706939 0.3554864</span></span>
+<span><span class="co">#&gt; 1:   train higher_is_safer 0.8175823 0.7989855 0.8306014 0.4958387</span></span>
+<span><span class="co">#&gt; 2: holdout higher_is_safer 0.7510278 0.7154129 0.7866212 0.3853023</span></span>
 <span><span class="fu"><a href="../reference/scr_score_metrics.html">scr_score_metrics</a></span><span class="op">(</span><span class="va">sc_prop</span><span class="op">)</span><span class="op">[</span>, <span class="fu">.</span><span class="op">(</span><span class="va">sample</span>, <span class="va">direction</span>, <span class="va">auc</span>, <span class="va">auc_lo</span>, <span class="va">auc_hi</span>, <span class="va">ks</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;     sample         direction       auc    auc_lo    auc_hi        ks</span></span>
 <span><span class="co">#&gt;     &lt;char&gt;            &lt;char&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:   train higher_is_riskier 0.7416895 0.7221286 0.7572041 0.3667767</span></span>
-<span><span class="co">#&gt; 2: holdout higher_is_riskier 0.7323065 0.7097827 0.7646746 0.3415945</span></span></code></pre></div>
+<span><span class="co">#&gt; 1:   train higher_is_riskier 0.7657497 0.7476795 0.7792096 0.3969491</span></span>
+<span><span class="co">#&gt; 2: holdout higher_is_riskier 0.7652021 0.7375080 0.7927884 0.4137218</span></span></code></pre></div>
 <p>Compare the mean score by outcome on hold-out. Under risk, events
 score lower; under propensity, events score higher. The same points
 scale, read the other way round.</p>
@@ -393,10 +393,10 @@ scale, read the other way round.</p>
 <span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="va">scorecard</span>, <span class="va">y</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;        y          scorecard     n mean_score</span></span>
 <span><span class="co">#&gt;    &lt;int&gt;             &lt;char&gt; &lt;int&gt;      &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:     0 churn (propensity)   976      449.2</span></span>
-<span><span class="co">#&gt; 2:     1 churn (propensity)   424      472.7</span></span>
-<span><span class="co">#&gt; 3:     0     default (risk)  1197      556.6</span></span>
-<span><span class="co">#&gt; 4:     1     default (risk)   203      529.2</span></span></code></pre></div>
+<span><span class="co">#&gt; 1:     0 churn (propensity)   976      446.1</span></span>
+<span><span class="co">#&gt; 2:     1 churn (propensity)   424      475.4</span></span>
+<span><span class="co">#&gt; 3:     0     default (risk)  1197      560.5</span></span>
+<span><span class="co">#&gt; 4:     1     default (risk)   203      526.0</span></span></code></pre></div>
 <p>Reading a risk score as if it were a propensity score is the same
 error in reverse: <code><a href="../reference/scr_metrics.html">scr_metrics()</a></code> with the wrong
 <code>higher_is_event</code> returns one minus the AUC.</p>
@@ -405,7 +405,7 @@ error in reverse: <code><a href="../reference/scr_metrics.html">scr_metrics()</a
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>read_as_safer  <span class="op">=</span> <span class="fu"><a href="../reference/scr_metrics.html">scr_metrics</a></span><span class="op">(</span><span class="va">s</span><span class="op">$</span><span class="va">score</span>, <span class="va">s</span><span class="op">$</span><span class="va">y</span>, higher_is_event <span class="op">=</span> <span class="cn">FALSE</span>, ci <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">$</span><span class="va">auc</span>,</span>
 <span>  read_as_riskier <span class="op">=</span> <span class="fu"><a href="../reference/scr_metrics.html">scr_metrics</a></span><span class="op">(</span><span class="va">s</span><span class="op">$</span><span class="va">score</span>, <span class="va">s</span><span class="op">$</span><span class="va">y</span>, higher_is_event <span class="op">=</span> <span class="cn">TRUE</span>,  ci <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">$</span><span class="va">auc</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   read_as_safer read_as_riskier </span></span>
-<span><span class="co">#&gt;       0.7322699       0.2677301</span></span></code></pre></div>
+<span><span class="co">#&gt;       0.7510278       0.2489722</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="from-logit-to-points">4. From logit to points<a class="anchor" aria-label="anchor" href="#from-logit-to-points"></a>
@@ -429,17 +429,17 @@ points are rounded.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>a <span class="op">=</span> <span class="va">al</span><span class="op">$</span><span class="va">a</span>, b <span class="op">=</span> <span class="va">al</span><span class="op">$</span><span class="va">b</span>, alpha <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unname.html" class="external-link">unname</a></span><span class="op">(</span><span class="va">sc_risk</span><span class="op">$</span><span class="va">coef</span><span class="op">[</span><span class="st">"(Intercept)"</span><span class="op">]</span><span class="op">)</span>,</span>
 <span>  base_exact <span class="op">=</span> <span class="va">sc_risk</span><span class="op">$</span><span class="va">base_points_raw</span>, base_points <span class="op">=</span> <span class="va">sc_risk</span><span class="op">$</span><span class="va">base_points</span><span class="op">)</span></span>
 <span><span class="co">#&gt;           a           b       alpha  base_exact base_points </span></span>
-<span><span class="co">#&gt;  489.007401  -27.602523   -1.798308  538.645251  539.000000</span></span>
+<span><span class="co">#&gt;  488.645008  -27.731628   -1.805401  538.711715  539.000000</span></span>
 <span><span class="va">sc_risk</span><span class="op">$</span><span class="va">points</span><span class="op">[</span><span class="va">variable</span> <span class="op">==</span> <span class="st">"vl_score_01"</span>, <span class="fu">.</span><span class="op">(</span><span class="va">bin</span>, <span class="va">woe</span>, <span class="va">coef</span>, points_raw <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">points_raw</span>, <span class="fl">2</span><span class="op">)</span>, <span class="va">points</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;              bin        woe    coef points_raw points</span></span>
-<span><span class="co">#&gt;           &lt;char&gt;      &lt;num&gt;   &lt;num&gt;      &lt;num&gt;  &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:  (-Inf;33.36] -1.9191769 1.15658      61.27     61</span></span>
-<span><span class="co">#&gt; 2: (33.36;48.06] -0.6210543 1.15658      19.83     20</span></span>
-<span><span class="co">#&gt; 3: (48.06;53.88] -0.4290538 1.15658      13.70     14</span></span>
-<span><span class="co">#&gt; 4:  (53.88;57.4]  0.1521326 1.15658      -4.86     -5</span></span>
-<span><span class="co">#&gt; 5:  (57.4;59.75]  0.3170771 1.15658     -10.12    -10</span></span>
-<span><span class="co">#&gt; 6: (59.75;63.94]  0.3727526 1.15658     -11.90    -12</span></span>
-<span><span class="co">#&gt; 7:  (63.94;+Inf]  0.7908919 1.15658     -25.25    -25</span></span></code></pre></div>
+<span><span class="co">#&gt;              bin        woe     coef points_raw points</span></span>
+<span><span class="co">#&gt;           &lt;char&gt;      &lt;num&gt;    &lt;num&gt;      &lt;num&gt;  &lt;num&gt;</span></span>
+<span><span class="co">#&gt; 1:  (-Inf;33.36] -1.9191769 1.196149      63.66     64</span></span>
+<span><span class="co">#&gt; 2: (33.36;48.06] -0.6210543 1.196149      20.60     21</span></span>
+<span><span class="co">#&gt; 3: (48.06;53.88] -0.4290538 1.196149      14.23     14</span></span>
+<span><span class="co">#&gt; 4:  (53.88;57.4]  0.1521326 1.196149      -5.05     -5</span></span>
+<span><span class="co">#&gt; 5:  (57.4;59.75]  0.3170771 1.196149     -10.52    -11</span></span>
+<span><span class="co">#&gt; 6: (59.75;63.94]  0.3727526 1.196149     -12.36    -12</span></span>
+<span><span class="co">#&gt; 7:  (63.94;+Inf]  0.7908919 1.196149     -26.23    -26</span></span></code></pre></div>
 <p>A risky bin has a positive WOE, the coefficient is positive and
 <code>b</code> is negative under <code>higher_is_safer</code>, so the
 riskiest bin of <code>vl_score_01</code> loses 30 points and the safest
@@ -455,11 +455,11 @@ one constant and twelve bin points.</p>
 <span>           check <span class="op">=</span> <span class="va">sc_risk</span><span class="op">$</span><span class="va">base_points</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/colSums.html" class="external-link">rowSums</a></span><span class="op">(</span><span class="va">var_pts</span><span class="op">)</span>, diff <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">score</span> <span class="op">-</span> <span class="va">score_points</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;     score score_points check  diff</span></span>
 <span><span class="co">#&gt;     &lt;num&gt;        &lt;num&gt; &lt;num&gt; &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1: 547.04          548   548 -0.96</span></span>
-<span><span class="co">#&gt; 2: 564.02          564   564  0.02</span></span>
-<span><span class="co">#&gt; 3: 559.63          560   560 -0.37</span></span>
-<span><span class="co">#&gt; 4: 503.92          503   503  0.92</span></span>
-<span><span class="co">#&gt; 5: 528.07          528   528  0.07</span></span></code></pre></div>
+<span><span class="co">#&gt; 1: 574.78          575   575 -0.22</span></span>
+<span><span class="co">#&gt; 2: 573.13          574   574 -0.87</span></span>
+<span><span class="co">#&gt; 3: 519.56          521   521 -1.44</span></span>
+<span><span class="co">#&gt; 4: 505.90          505   505  0.90</span></span>
+<span><span class="co">#&gt; 5: 512.63          511   511  1.63</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="do-the-odds-double-every-pdo">5. Do the odds double every PDO?<a class="anchor" aria-label="anchor" href="#do-the-odds-double-every-pdo"></a>
@@ -477,21 +477,21 @@ them.</p>
 <span>                         odds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">odds</span>, <span class="fl">2</span><span class="op">)</span>, scale_odds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">scale_odds</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;           band     n events mean_score  odds scale_odds</span></span>
 <span><span class="co">#&gt;         &lt;char&gt; &lt;int&gt;  &lt;int&gt;      &lt;num&gt; &lt;num&gt;      &lt;num&gt;</span></span>
-<span><span class="co">#&gt;  1: [-Inf,507]   137     48      492.0  1.85       1.18</span></span>
-<span><span class="co">#&gt;  2:  (507,522]   119     35      515.8  2.38       2.70</span></span>
-<span><span class="co">#&gt;  3:  (522,533]   161     31      527.8  4.14       4.09</span></span>
-<span><span class="co">#&gt;  4:  (533,543]   126     19      538.5  5.51       5.92</span></span>
-<span><span class="co">#&gt;  5:  (543,552]   154     25      547.3  5.08       8.04</span></span>
-<span><span class="co">#&gt;  6:  (552,561]   162     21      555.8  6.58      10.82</span></span>
-<span><span class="co">#&gt;  7:  (561,571]   131      9      566.0 12.89      15.39</span></span>
-<span><span class="co">#&gt;  8:  (571,580]   116      6      575.7 17.00      21.52</span></span>
-<span><span class="co">#&gt;  9:  (580,595]   122      4      586.7 26.33      31.56</span></span>
-<span><span class="co">#&gt; 10: (595, Inf]   172      5      611.6 30.45      74.82</span></span>
+<span><span class="co">#&gt;  1: [-Inf,505]   147     59      486.7  1.49       0.99</span></span>
+<span><span class="co">#&gt;  2:  (505,521]   128     37      513.7  2.44       2.51</span></span>
+<span><span class="co">#&gt;  3:  (521,534]   119     18      527.7  5.49       4.08</span></span>
+<span><span class="co">#&gt;  4:  (534,545]   169     32      539.7  4.23       6.18</span></span>
+<span><span class="co">#&gt;  5:  (545,555]   143     17      550.3  7.23       8.93</span></span>
+<span><span class="co">#&gt;  6:  (555,566]   137     16      560.1  7.36      12.56</span></span>
+<span><span class="co">#&gt;  7:  (566,577]   141     10      571.2 12.52      18.45</span></span>
+<span><span class="co">#&gt;  8:  (577,588]   135      6      582.7 19.92      27.48</span></span>
+<span><span class="co">#&gt;  9:  (588,605]   136      4      597.0 29.44      45.07</span></span>
+<span><span class="co">#&gt; 10: (605, Inf]   145      4      624.3 31.44     116.26</span></span>
 <span><span class="va">g</span><span class="op">[</span>, <span class="fu">.</span><span class="op">(</span>pdo_implied <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">log_odds</span> <span class="op">~</span> <span class="va">mean_score</span>, weights <span class="op">=</span> <span class="va">n</span><span class="op">)</span><span class="op">)</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, by <span class="op">=</span> <span class="va">sample</span><span class="op">]</span></span>
 <span><span class="co">#&gt;     sample pdo_implied</span></span>
 <span><span class="co">#&gt;     &lt;char&gt;       &lt;num&gt;</span></span>
 <span><span class="co">#&gt; 1:   train    20.00000</span></span>
-<span><span class="co">#&gt; 2: holdout    26.48608</span></span></code></pre></div>
+<span><span class="co">#&gt; 2: holdout    28.37607</span></span></code></pre></div>
 <p>On train the implied PDO is 20 by construction: the same deciles fed
 the alignment regression. On hold-out the odds double every 24 points or
 so, and the safest band is well short of the scale (odds near 28 against
@@ -519,14 +519,14 @@ no points, no reason codes, <code>supports_scorecard = FALSE</code>.</p>
 <span><span class="va">sc_x</span><span class="op">$</span><span class="va">challenger</span><span class="op">$</span><span class="va">alignment</span></span>
 <span><span class="co">#&gt; &lt;scr_align&gt; 600 points at odds 50:1 (safe:event), PDO 20 | higher_is_safer</span></span>
 <span><span class="co">#&gt;   factor = 28.853901 | offset = 487.122876</span></span>
-<span><span class="co">#&gt;   calibration: ln(odds) = -1.236872 + -1.788202 * raw  (adj. R2 = 0.9791, 10 bands)</span></span>
-<span><span class="co">#&gt;   score = 451.434303 + -51.596591 * raw</span></span>
+<span><span class="co">#&gt;   calibration: ln(odds) = -2.069616 + -2.330471 * raw  (adj. R2 = 0.8870, 10 bands)</span></span>
+<span><span class="co">#&gt;   score = 427.406376 + -67.243186 * raw</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="va">sc_x</span><span class="op">$</span><span class="va">challenger</span><span class="op">$</span><span class="va">metrics</span><span class="op">[</span>, <span class="fu">.</span><span class="op">(</span>model <span class="op">=</span> <span class="st">"xgboost challenger"</span>, <span class="va">sample</span>, <span class="va">auc</span>, <span class="va">auc_lo</span>, <span class="va">auc_hi</span>, <span class="va">ks</span><span class="op">)</span><span class="op">]</span>,</span>
 <span>      <span class="fu"><a href="../reference/scr_score_metrics.html">scr_score_metrics</a></span><span class="op">(</span><span class="va">sc_x</span><span class="op">)</span><span class="op">[</span><span class="va">sample</span> <span class="op">==</span> <span class="st">"holdout"</span>, <span class="fu">.</span><span class="op">(</span>model <span class="op">=</span> <span class="st">"scorecard"</span>, <span class="va">sample</span>, <span class="va">auc</span>, <span class="va">auc_lo</span>, <span class="va">auc_hi</span>, <span class="va">ks</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                 model  sample       auc    auc_lo    auc_hi        ks</span></span>
 <span><span class="co">#&gt;                &lt;char&gt;  &lt;char&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1: xgboost challenger holdout 0.7228539 0.6801853 0.7625270 0.3385763</span></span>
-<span><span class="co">#&gt; 2:          scorecard holdout 0.7322699 0.6984546 0.7706939 0.3554864</span></span></code></pre></div>
+<span><span class="co">#&gt; 1: xgboost challenger holdout 0.7346445 0.7023856 0.7756983 0.3545934</span></span>
+<span><span class="co">#&gt; 2:          scorecard holdout 0.7510278 0.7154129 0.7866212 0.3853023</span></span></code></pre></div>
 <p>The challenger’s alignment has its own intercept and slope: two
 engines, two raw scores, one declared scale. Here the slope is well
 above 1 in magnitude, which says the boosted logit is compressed (a few
@@ -544,14 +544,14 @@ one model would approve and the other would not:</p>
 <code class="sourceCode R"><span><span class="va">sc_x</span><span class="op">$</span><span class="va">challenger</span><span class="op">$</span><span class="va">swapset</span></span>
 <span><span class="co">#&gt;    approval_rate n_swap_in n_swap_out event_rate_swap_in event_rate_swap_out</span></span>
 <span><span class="co">#&gt;            &lt;num&gt;     &lt;int&gt;      &lt;int&gt;              &lt;num&gt;               &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:           0.5        85         85          0.1529412           0.1058824</span></span>
-<span><span class="co">#&gt; 2:           0.7        70         70          0.2000000           0.2142857</span></span>
-<span><span class="co">#&gt; 3:           0.9        31         31          0.4516129           0.3870968</span></span>
+<span><span class="co">#&gt; 1:           0.5        78         78         0.08974359          0.06410256</span></span>
+<span><span class="co">#&gt; 2:           0.7        74         74         0.21621622          0.21621622</span></span>
+<span><span class="co">#&gt; 3:           0.9        32         32         0.40625000          0.28125000</span></span>
 <span><span class="co">#&gt;    event_rate_champion event_rate_challenger</span></span>
 <span><span class="co">#&gt;                  &lt;num&gt;                 &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:          0.06142857            0.06714286</span></span>
-<span><span class="co">#&gt; 2:          0.09081633            0.08979592</span></span>
-<span><span class="co">#&gt; 3:          0.12222222            0.12380952</span></span></code></pre></div>
+<span><span class="co">#&gt; 1:          0.05857143            0.06142857</span></span>
+<span><span class="co">#&gt; 2:          0.08367347            0.08367347</span></span>
+<span><span class="co">#&gt; 3:          0.11587302            0.11904762</span></span></code></pre></div>
 <p>How to read one row, say <code>approval_rate = 0.5</code>:</p>
 <ul>
 <li>both models approve the safest half of hold-out by their own
@@ -587,24 +587,23 @@ more than one target.</p>
 <div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">runs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>default <span class="op">=</span> <span class="va">res_risk</span>, churn <span class="op">=</span> <span class="va">res_prop</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/scr_compare.html">scr_compare</a></span><span class="op">(</span><span class="va">runs</span><span class="op">)</span><span class="op">[</span>, <span class="fu">.</span><span class="op">(</span><span class="va">target</span>, <span class="va">rows</span>, <span class="va">event_rate</span>, <span class="va">approved</span>, <span class="va">best_model</span>, <span class="va">auc</span>, <span class="va">ks</span>, <span class="va">relaxation</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;     target  rows event_rate approved best_model    auc     ks</span></span>
-<span><span class="co">#&gt;     &lt;char&gt; &lt;int&gt;      &lt;num&gt;    &lt;int&gt;     &lt;char&gt;  &lt;num&gt;  &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1: default  4200     0.1425       12    xgboost 0.7298 0.3535</span></span>
-<span><span class="co">#&gt; 2:   churn  4200     0.2846        9     glmnet 0.7296 0.3471</span></span>
-<span><span class="co">#&gt;                relaxation</span></span>
-<span><span class="co">#&gt;                    &lt;char&gt;</span></span>
-<span><span class="co">#&gt; 1:                   none</span></span>
-<span><span class="co">#&gt; 2: min_votes reduced to 1</span></span>
+<span><span class="co">#&gt;     target  rows event_rate approved best_model    auc     ks relaxation</span></span>
+<span><span class="co">#&gt;     &lt;char&gt; &lt;int&gt;      &lt;num&gt;    &lt;int&gt;     &lt;char&gt;  &lt;num&gt;  &lt;num&gt;     &lt;char&gt;</span></span>
+<span><span class="co">#&gt; 1: default  4200     0.1425       15     glmnet 0.7462 0.3773       none</span></span>
+<span><span class="co">#&gt; 2:   churn  4200     0.2846       11     glmnet 0.7624 0.3973       none</span></span>
 <span><span class="fu"><a href="../reference/scr_core.html">scr_core</a></span><span class="op">(</span><span class="va">runs</span>, min_targets <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
-<span><span class="co">#&gt;         feature n_targets mean_rank        targets</span></span>
-<span><span class="co">#&gt;          &lt;char&gt;     &lt;int&gt;     &lt;num&gt;         &lt;char&gt;</span></span>
-<span><span class="co">#&gt; 1: vl_redundant         2       2.0 churn, default</span></span>
-<span><span class="co">#&gt; 2:  vl_score_04         2       3.5 churn, default</span></span>
-<span><span class="co">#&gt; 3:  vl_score_05         2       5.5 churn, default</span></span>
-<span><span class="co">#&gt; 4:    ds_region         2       6.0 churn, default</span></span>
-<span><span class="co">#&gt; 5:  vl_score_06         2       6.0 churn, default</span></span>
-<span><span class="co">#&gt; 6:  vl_score_07         2       8.0 churn, default</span></span>
-<span><span class="co">#&gt; 7:   vl_hist_04         2      10.0 churn, default</span></span></code></pre></div>
+<span><span class="co">#&gt;          feature n_targets mean_rank        targets</span></span>
+<span><span class="co">#&gt;           &lt;char&gt;     &lt;int&gt;     &lt;num&gt;         &lt;char&gt;</span></span>
+<span><span class="co">#&gt;  1:  vl_score_01         2       2.0 churn, default</span></span>
+<span><span class="co">#&gt;  2: vl_redundant         2       2.0 churn, default</span></span>
+<span><span class="co">#&gt;  3:  vl_score_03         2       2.0 churn, default</span></span>
+<span><span class="co">#&gt;  4:  vl_score_04         2       4.0 churn, default</span></span>
+<span><span class="co">#&gt;  5:      vl_late         2       6.5 churn, default</span></span>
+<span><span class="co">#&gt;  6:  vl_score_05         2       6.5 churn, default</span></span>
+<span><span class="co">#&gt;  7:    ds_region         2       7.0 churn, default</span></span>
+<span><span class="co">#&gt;  8:  vl_score_06         2       8.0 churn, default</span></span>
+<span><span class="co">#&gt;  9:  vl_score_07         2      10.0 churn, default</span></span>
+<span><span class="co">#&gt; 10:   vl_hist_04         2      12.0 churn, default</span></span></code></pre></div>
 <p>A variable approved on both targets is not an artifact of one target
 definition. <code>relaxation</code> records whether the consensus
 loosened its vote threshold to reach the minimum number of variables, as
@@ -626,13 +625,13 @@ come out identical and only the PDO map moves.</p>
 <code class="sourceCode R"><span><span class="va">sc_700</span><span class="op">$</span><span class="va">alignment</span></span>
 <span><span class="co">#&gt; &lt;scr_align&gt; 700 points at odds 30:1 (safe:event), PDO 25 | higher_is_safer</span></span>
 <span><span class="co">#&gt;   factor = 36.067376 | offset = 577.327735</span></span>
-<span><span class="co">#&gt;   calibration: ln(odds) = 0.065313 + -0.956631 * raw  (adj. R2 = 0.9858, 10 bands)</span></span>
-<span><span class="co">#&gt;   score = 579.683392 + -34.503153 * raw</span></span>
+<span><span class="co">#&gt;   calibration: ln(odds) = 0.052753 + -0.961105 * raw  (adj. R2 = 0.9880, 10 bands)</span></span>
+<span><span class="co">#&gt;   score = 579.230400 + -34.664535 * raw</span></span>
 <span><span class="co"># the calibration is the same; only factor and offset change</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>intercept_600 <span class="op">=</span> <span class="va">sc_risk</span><span class="op">$</span><span class="va">alignment</span><span class="op">$</span><span class="va">calibration</span><span class="op">$</span><span class="va">intercept</span>, intercept_700 <span class="op">=</span> <span class="va">sc_700</span><span class="op">$</span><span class="va">alignment</span><span class="op">$</span><span class="va">calibration</span><span class="op">$</span><span class="va">intercept</span>,</span>
 <span>  slope_600 <span class="op">=</span> <span class="va">sc_risk</span><span class="op">$</span><span class="va">alignment</span><span class="op">$</span><span class="va">calibration</span><span class="op">$</span><span class="va">slope</span>, slope_700 <span class="op">=</span> <span class="va">sc_700</span><span class="op">$</span><span class="va">alignment</span><span class="op">$</span><span class="va">calibration</span><span class="op">$</span><span class="va">slope</span><span class="op">)</span></span>
 <span><span class="co">#&gt; intercept_600 intercept_700     slope_600     slope_700 </span></span>
-<span><span class="co">#&gt;    0.06531267    0.06531267   -0.95663054   -0.95663054</span></span></code></pre></div>
+<span><span class="co">#&gt;    0.05275308    0.05275308   -0.96110499   -0.96110499</span></span></code></pre></div>
 <p>Ranking metrics are invariant to a monotone transformation, so AUC,
 KS and Gini are identical to the last digit, while every point value
 moves.</p>
@@ -641,20 +640,20 @@ moves.</p>
 <span>      <span class="fu"><a href="../reference/scr_score_metrics.html">scr_score_metrics</a></span><span class="op">(</span><span class="va">sc_700</span><span class="op">)</span><span class="op">[</span>, <span class="fu">.</span><span class="op">(</span>scale <span class="op">=</span> <span class="st">"700/30/25"</span>, <span class="va">sample</span>, <span class="va">auc</span>, <span class="va">ks</span>, <span class="va">gini</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="co">#&gt;        scale  sample       auc        ks      gini</span></span>
 <span><span class="co">#&gt;       &lt;char&gt;  &lt;char&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1: 600/50/20   train 0.7934946 0.4497395 0.5869891</span></span>
-<span><span class="co">#&gt; 2: 600/50/20 holdout 0.7322699 0.3554864 0.4645398</span></span>
-<span><span class="co">#&gt; 3: 700/30/25   train 0.7934946 0.4497395 0.5869891</span></span>
-<span><span class="co">#&gt; 4: 700/30/25 holdout 0.7322699 0.3554864 0.4645398</span></span>
+<span><span class="co">#&gt; 1: 600/50/20   train 0.8175823 0.4958387 0.6351645</span></span>
+<span><span class="co">#&gt; 2: 600/50/20 holdout 0.7510278 0.3853023 0.5020556</span></span>
+<span><span class="co">#&gt; 3: 700/30/25   train 0.8175823 0.4958387 0.6351645</span></span>
+<span><span class="co">#&gt; 4: 700/30/25 holdout 0.7510278 0.3853023 0.5020556</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/merge.html" class="external-link">merge</a></span><span class="op">(</span><span class="va">sc_risk</span><span class="op">$</span><span class="va">points</span><span class="op">[</span>, <span class="fu">.</span><span class="op">(</span><span class="va">variable</span>, <span class="va">bin</span>, points_600 <span class="op">=</span> <span class="va">points</span><span class="op">)</span><span class="op">]</span>,</span>
 <span>      <span class="va">sc_700</span><span class="op">$</span><span class="va">points</span><span class="op">[</span>, <span class="fu">.</span><span class="op">(</span><span class="va">variable</span>, <span class="va">bin</span>, points_700 <span class="op">=</span> <span class="va">points</span><span class="op">)</span><span class="op">]</span>,</span>
 <span>      by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"variable"</span>, <span class="st">"bin"</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span></span>
 <span><span class="co">#&gt; Key: &lt;variable, bin&gt;</span></span>
 <span><span class="co">#&gt;      variable    bin points_600 points_700</span></span>
 <span><span class="co">#&gt;        &lt;char&gt; &lt;char&gt;      &lt;num&gt;      &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:    ds_band      A        -12        -15</span></span>
-<span><span class="co">#&gt; 2:    ds_band      B          0         -1</span></span>
-<span><span class="co">#&gt; 3:    ds_band      C          3          3</span></span>
-<span><span class="co">#&gt; 4:    ds_band      D         14         17</span></span>
+<span><span class="co">#&gt; 1:    ds_band      A        -14        -17</span></span>
+<span><span class="co">#&gt; 2:    ds_band      B         -1         -1</span></span>
+<span><span class="co">#&gt; 3:    ds_band      C          3          4</span></span>
+<span><span class="co">#&gt; 4:    ds_band      D         16         20</span></span>
 <span><span class="co">#&gt; 5: ds_channel    APP         -5         -7</span></span>
 <span><span class="co">#&gt; 6: ds_channel  STORE          9         11</span></span></code></pre></div>
 <p>The two scores are the same log-odds seen through two maps, so one
@@ -694,17 +693,17 @@ monitor the scale is on the model card. Record it verbatim.</p>
 <span><span class="co">#&gt;  8:                        factor         28.8539</span></span>
 <span><span class="co">#&gt;  9:                        offset         487.123</span></span>
 <span><span class="co">#&gt; 10:                  align_method      regression</span></span>
-<span><span class="co">#&gt; 11:               align_intercept       0.0653127</span></span>
-<span><span class="co">#&gt; 12:                   align_slope       -0.956631</span></span>
-<span><span class="co">#&gt; 13:                      align_r2        0.985783</span></span>
+<span><span class="co">#&gt; 11:               align_intercept       0.0527531</span></span>
+<span><span class="co">#&gt; 12:                   align_slope       -0.961105</span></span>
+<span><span class="co">#&gt; 13:                      align_r2        0.987988</span></span>
 <span><span class="co">#&gt; 14:                       n_train            2800</span></span>
 <span><span class="co">#&gt; 15:              event_rate_train          0.1425</span></span>
 <span><span class="co">#&gt; 16:                  split_method     out-of-time</span></span>
 <span><span class="co">#&gt; 17:                  split_cutoff      2026-05-01</span></span>
 <span><span class="co">#&gt; 18:                    challenger            none</span></span>
 <span><span class="co">#&gt; 19: challenger_supports_scorecard              NA</span></span>
-<span><span class="co">#&gt; 20:                   auc_holdout         0.73227</span></span>
-<span><span class="co">#&gt; 21:                    ks_holdout        0.355486</span></span>
+<span><span class="co">#&gt; 20:                   auc_holdout        0.751028</span></span>
+<span><span class="co">#&gt; 21:                    ks_holdout        0.385302</span></span>
 <span><span class="co">#&gt;                             field           value</span></span>
 <span><span class="co">#&gt;                            &lt;char&gt;          &lt;char&gt;</span></span></code></pre></div>
 <p>What to write down, and why:</p>

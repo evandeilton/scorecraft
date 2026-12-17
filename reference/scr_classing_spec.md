@@ -79,7 +79,7 @@ p <- scr_classing_propose(lab, "ds_region",
 lab <- scr_classing_accept(lab, p, reason = "edge/core is what pricing uses")
 sp <- scr_classing_spec(lab)
 sp
-#> <scr_classing_spec> 33 bins | 8 variables (1 manual)
+#> <scr_classing_spec> 38 bins | 8 variables (1 manual)
 #>     variable        type bin_id            bin_label lower upper
 #>    ds_region categorical      1        NORTH%;%SOUTH    NA    NA
 #>    ds_region categorical      2 EAST%;%WEST%;%CENTRE    NA    NA
@@ -106,7 +106,7 @@ sp
 #>                  <NA>    FALSE optimal                           <NA>
 #>                  <NA>    FALSE optimal                           <NA>
 #>                  <NA>    FALSE optimal                           <NA>
-#>   ... (+21 rows)
+#>   ... (+26 rows)
 # round trip through a file: a fresh lab receives the manual bins as proposals
 f <- tempfile(fileext = ".csv")
 scr_classing_spec(lab, file = f)

@@ -64,12 +64,12 @@ p <- scr_classing_propose(lab, "ds_region",
 lab <- scr_classing_accept(lab, p, reason = "edge/core is what pricing uses")
 res2 <- scr_classing_apply(lab)
 scr_selected(res2)
-#> [1] "vl_score_01" "vl_score_02" "ds_region"   "ds_band"     "vl_score_05"
-#> [6] "vl_score_10"
+#> [1] "vl_score_01" "vl_score_02" "ds_region"   "ds_band"     "vl_score_10"
+#> [6] "vl_score_05"
 scr_decisions(res2)
 #>      seq                  at author  variable action proposal_id
 #>    <int>              <POSc> <char>    <char> <char>      <char>
-#> 1:     1 2026-12-09 21:03:31 runner ds_region accept        P001
+#> 1:     1 2026-12-17 13:37:50 runner ds_region accept        P001
 #>                                                                      instruction
 #>                                                                           <char>
 #> 1: groups = list(edge = c("NORTH", "SOUTH"), core = c("EAST", "WEST", "CENTRE"))

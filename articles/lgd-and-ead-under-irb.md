@@ -245,12 +245,13 @@ m <- scr_lgd(wo, drivers = drv, config = cfg)
 m
 #> <scr_lgd> 885 defaults | train 620 / hold-out 265 (cohort split after 2024-01-01) | cure rate 37.5%
 #>   cure stage: prior_dpd_max, months_on_book, region | severity stage (fractional_logit): product, prior_dpd_max, months_on_book | LGD of a cure 4.5%
-#>   train    n 620   RMSE 0.2731  R2 0.241  Spearman 0.474  gAUC 0.672 [0.645, 0.694]  LCR 0.404
-#>   holdout  n 265   RMSE 0.2655  R2 0.276  Spearman 0.535  gAUC 0.692 [0.655, 0.728]  LCR 0.461
-#>   pools 2 | downturn type1 (provisional) | floor not applied
+#>   train    n 620   RMSE 0.2719  R2 0.248  Spearman 0.478  gAUC 0.674 [0.648, 0.697]  LCR 0.417
+#>   holdout  n 265   RMSE 0.2643  R2 0.282  Spearman 0.536  gAUC 0.694 [0.657, 0.730]  LCR 0.430
+#>   pools 3 | downturn type1 (provisional) | floor not applied
 #>   pool   n     pred        LRA     LRA ew   MoC C    LGD DT   floor    final
-#>   1    274    0.276     27.5%     23.1%   0.023     44.8%   0.000     44.8%
-#>   2    346    0.486     49.8%     39.8%   0.030     67.8%   0.000     67.8%
+#>   1    181    0.235     23.6%     21.2%   0.026     41.1%   0.000     41.1%
+#>   2    262    0.390     38.1%     35.0%   0.028     55.9%   0.000     55.9%
+#>   3    177    0.566     59.4%     43.1%   0.044     78.8%   0.000     78.8%
 ```
 
 Each stage keeps its own audit trail. In the cure stage, a driver enters
@@ -266,15 +267,15 @@ m$cure$bins[, .(iv = sum(iv), iv_holdout = iv_holdout[1], holdout_ok = holdout_o
 #> 1:        product 0.07223897 0.03531391      FALSE    FALSE
 #> 2:            ltv 0.02645851 0.01015355      FALSE    FALSE
 #> 3:  prior_dpd_max 0.12121940 0.68239837       TRUE     TRUE
-#> 4: months_on_book 0.06008635 0.09515877       TRUE     TRUE
+#> 4: months_on_book 0.11220710 0.13380910       TRUE     TRUE
 #> 5:         region 0.03644511 0.14064382       TRUE     TRUE
 m$cure$sign_check
 #> Index: <action>
 #>          variable     coef action reason
 #>            <char>    <num> <char> <char>
-#> 1: months_on_book 1.245370   kept     OK
-#> 2:  prior_dpd_max 1.160368   kept     OK
-#> 3:         region 1.258697   kept     OK
+#> 1: months_on_book 1.125448   kept     OK
+#> 2:  prior_dpd_max 1.146917   kept     OK
+#> 3:         region 1.251318   kept     OK
 ```
 
 In the severity stage, `ltv` is removed by the sign check. Its bin means
@@ -317,12 +318,12 @@ generalized AUC is `(D + 1) / 2`) and on the loss capture ratio.
 m$metrics[, .(sample, n, rmse, r2, spearman, gauc, gauc_lo, gauc_hi, lcr)]
 #>     sample     n      rmse        r2  spearman      gauc   gauc_lo   gauc_hi
 #>     <char> <int>     <num>     <num>     <num>     <num>     <num>     <num>
-#> 1:   train   620 0.2730991 0.2409744 0.4735509 0.6724373 0.6450298 0.6942251
-#> 2: holdout   265 0.2654505 0.2755250 0.5354532 0.6922813 0.6554018 0.7279748
+#> 1:   train   620 0.2718613 0.2478396 0.4781675 0.6743421 0.6475715 0.6967340
+#> 2: holdout   265 0.2643121 0.2817257 0.5363630 0.6943682 0.6570146 0.7301029
 #>          lcr
 #>        <num>
-#> 1: 0.4035700
-#> 2: 0.4614724
+#> 1: 0.4166215
+#> 2: 0.4299036
 ```
 
 The pools cut the training predictions into quantile bands, merge the
@@ -345,12 +346,14 @@ runs.
 m$pools[, .(pool, pred_lo, pred_hi, n, lra, lra_ew, se, moc_c, lgd_dt, floor, lgd_final)]
 #>     pool   pred_lo   pred_hi     n       lra    lra_ew         se      moc_c
 #>    <int>     <num>     <num> <int>     <num>     <num>      <num>      <num>
-#> 1:     1      -Inf 0.3767721   274 0.2749072 0.2306159 0.01382310 0.02281440
-#> 2:     2 0.3767721       Inf   346 0.4981165 0.3976181 0.01807779 0.02981538
+#> 1:     1      -Inf 0.2978129   181 0.2355183 0.2123429 0.01571045 0.02597508
+#> 2:     2 0.2978129 0.4722625   262 0.3810237 0.3500046 0.01692056 0.02793099
+#> 3:     3 0.4722625       Inf   177 0.5944400 0.4310525 0.02634417 0.04356159
 #>       lgd_dt floor lgd_final
 #>        <num> <num>     <num>
-#> 1: 0.4477216     0 0.4477216
-#> 2: 0.6779319     0 0.6779319
+#> 1: 0.4114934     0 0.4114934
+#> 2: 0.5589547     0 0.5589547
+#> 3: 0.7880016     0 0.7880016
 ```
 
 ### Downturn, floor and the in-default grid
@@ -376,12 +379,14 @@ m <- scr_lgd_downturn(m, periods = data.frame(start = as.Date("2022-01-01"), end
 m$downturn$table[, .(pool, n, lra, moc_c, n_downturn, dt_observed, reference_value, method_used, lgd_dt, impact, below_reference)]
 #>     pool     n       lra      moc_c n_downturn dt_observed reference_value
 #>    <int> <int>     <num>      <num>      <int>       <num>           <num>
-#> 1:     1   274 0.2749072 0.02281440        117   0.2923210       0.3071022
-#> 2:     2   346 0.4981165 0.02981538        152   0.5528957       0.5556009
-#>    method_used    lgd_dt     impact below_reference
-#>         <char>     <num>      <num>          <lgcl>
-#> 1:       type1 0.3151354 0.01741372           FALSE
-#> 2:       type1 0.5827111 0.05477914           FALSE
+#> 1:     1   181 0.2355183 0.02597508         78   0.2393483       0.2609082
+#> 2:     2   262 0.3810237 0.02793099        114   0.4331922       0.4331922
+#> 3:     3   177 0.5944400 0.04356159         77   0.6518002       0.6660478
+#>    method_used    lgd_dt      impact below_reference
+#>         <char>     <num>       <num>          <lgcl>
+#> 1:       type1 0.2653234 0.003830025           FALSE
+#> 2:       type1 0.4611232 0.052168469           FALSE
+#> 3:       type1 0.6953618 0.057360213           FALSE
 ```
 
 No pool sits below its reference value: in every pool the downturn LGD,
@@ -410,21 +415,24 @@ m <- scr_lgd_floor(m, params = p, asset_class = "retail_other", secured_share = 
 m$floors$table
 #>     pool     n    lgd_dt floor_unsecured floor_secured secured_share floor
 #>    <int> <int>     <num>           <num>         <num>         <num> <num>
-#> 1:     1   274 0.3151354             0.3           0.1           0.4  0.22
-#> 2:     2   346 0.5827111             0.3           0.1           0.4  0.22
+#> 1:     1   181 0.2653234             0.3           0.1           0.4  0.22
+#> 2:     2   262 0.4611232             0.3           0.1           0.4  0.22
+#> 3:     3   177 0.6953618             0.3           0.1           0.4  0.22
 #>    lgd_final binding
 #>        <num>  <lgcl>
-#> 1: 0.3151354   FALSE
-#> 2: 0.5827111   FALSE
+#> 1: 0.2653234   FALSE
+#> 2: 0.4611232   FALSE
+#> 3: 0.6953618   FALSE
 m
 #> <scr_lgd> 885 defaults | train 620 / hold-out 265 (cohort split after 2024-01-01) | cure rate 37.5%
 #>   cure stage: prior_dpd_max, months_on_book, region | severity stage (fractional_logit): product, prior_dpd_max, months_on_book | LGD of a cure 4.5%
-#>   train    n 620   RMSE 0.2731  R2 0.241  Spearman 0.474  gAUC 0.672 [0.645, 0.694]  LCR 0.404
-#>   holdout  n 265   RMSE 0.2655  R2 0.276  Spearman 0.535  gAUC 0.692 [0.655, 0.728]  LCR 0.461
-#>   pools 2 | downturn type1 (final) | floor retail_other, binding in 0.0% of the defaults
+#>   train    n 620   RMSE 0.2719  R2 0.248  Spearman 0.478  gAUC 0.674 [0.648, 0.697]  LCR 0.417
+#>   holdout  n 265   RMSE 0.2643  R2 0.282  Spearman 0.536  gAUC 0.694 [0.657, 0.730]  LCR 0.430
+#>   pools 3 | downturn type1 (final) | floor retail_other, binding in 0.0% of the defaults
 #>   pool   n     pred        LRA     LRA ew   MoC C    LGD DT   floor    final
-#>   1    274    0.276     27.5%     23.1%   0.023     31.5%   0.220     31.5%
-#>   2    346    0.486     49.8%     39.8%   0.030     58.3%   0.220     58.3%
+#>   1    181    0.235     23.6%     21.2%   0.026     26.5%   0.220     26.5%
+#>   2    262    0.390     38.1%     35.0%   0.028     46.1%   0.220     46.1%
+#>   3    177    0.566     59.4%     43.1%   0.044     69.5%   0.220     69.5%
 ```
 
 The floor binds in none of the three pools on this data, and that fact
@@ -443,17 +451,19 @@ is the cures leaving the set of open events.
 
 e <- scr_elbe(m)
 e
-#> <scr_elbe> 2 pools x 5 reference ages (months since default: 0, 6, 12, 24, 36) | t_max 60
+#> <scr_elbe> 3 pools x 5 reference ages (months since default: 0, 6, 12, 24, 36) | t_max 60
 #>   consistency at tau = 0: ELBE equals the LRA and the in-default LGD equals the downturn LGD
 #>   in-default LGD by pool and age
 #>   pool       m0      m6     m12     m24     m36
-#>   1       31.5%   50.9%   50.1%   51.5%   54.4%
-#>   2       58.3%   78.2%   78.4%   75.9%   77.4%
+#>   1       26.5%   46.6%   44.1%   43.8%   40.8%
+#>   2       46.1%   64.6%   65.1%   63.2%   64.6%
+#>   3       69.5%   87.4%   87.1%   82.6%   82.7%
 e$consistency
 #>     pool       lra    lgd_dt    elbe_0 lgd_in_default_0     ok
 #>    <int>     <num>     <num>     <num>            <num> <lgcl>
-#> 1:     1 0.2749072 0.3151354 0.2749072        0.3151354   TRUE
-#> 2:     2 0.4981165 0.5827111 0.4981165        0.5827111   TRUE
+#> 1:     1 0.2355183 0.2653234 0.2355183        0.2653234   TRUE
+#> 2:     2 0.3810237 0.4611232 0.3810237        0.4611232   TRUE
+#> 3:     3 0.5944400 0.6953618 0.5944400        0.6953618   TRUE
 ```
 
 ### Production: `scr_apply()` and `scr_sql()`
@@ -470,11 +480,11 @@ ap <- scr_apply(m, new, what = "all")
 ap
 #>       p_cure  severity  lgd_pred  pool   lgd_lra    lgd_dt lgd_final
 #>        <num>     <num>     <num> <int>     <num>     <num>     <num>
-#> 1: 0.3827140 0.7822633 0.4999710     2 0.4981165 0.5827111 0.5827111
-#> 2: 0.3145699 0.4370276 0.3135996     1 0.2749072 0.3151354 0.3151354
-#> 3: 0.1931347 0.5331106 0.4387732     2 0.4981165 0.5827111 0.5827111
-#> 4: 0.2275021 0.5331106 0.4219864     2 0.4981165 0.5827111 0.5827111
-#> 5: 0.4787602 0.7095159 0.3912078     2 0.4981165 0.5827111 0.5827111
+#> 1: 0.3956761 0.7822633 0.4904100     3 0.5944400 0.6953618 0.6953618
+#> 2: 0.2611655 0.4370276 0.3345539     2 0.3810237 0.4611232 0.4611232
+#> 3: 0.2034151 0.5331106 0.4337517     2 0.3810237 0.4611232 0.4611232
+#> 4: 0.2387927 0.5331106 0.4164714     2 0.3810237 0.4611232 0.4611232
+#> 5: 0.4128991 0.7095159 0.4349961     2 0.3810237 0.4611232 0.4611232
 ```
 
 [`scr_sql()`](https://evandeilton.github.io/scorecraft/reference/scr_sql.md)
@@ -489,9 +499,9 @@ pool parameters and the floored result.
 sql <- scr_sql(m, table = "prd.defaults", dialect = "duckdb")
 sql_lines <- unlist(strsplit(sql, "\n", fixed = TRUE))
 cat(grep("AS pool$|AS lgd_dt,$|AS lgd_floor$|AS lgd_final$", sql_lines, value = TRUE), sep = "\n")
-#>     CASE WHEN lgd_pred <= 0.37677212160724 THEN 1 ELSE 2 END AS pool
-#>     CASE pool WHEN 1 THEN 0.31513536760296268 WHEN 2 THEN 0.58271105285367486 ELSE 0.58271105285367486 END AS lgd_dt,
-#>     CASE pool WHEN 1 THEN 0.22 WHEN 2 THEN 0.22 ELSE 0.22 END AS lgd_floor
+#>     CASE WHEN lgd_pred <= 0.29781294050378582 THEN 1 WHEN lgd_pred <= 0.47226245668522965 THEN 2 ELSE 3 END AS pool
+#>     CASE pool WHEN 1 THEN 0.26532342110612267 WHEN 2 THEN 0.46112317931426627 WHEN 3 THEN 0.69536178877309784 ELSE 0.69536178877309784 END AS lgd_dt,
+#>     CASE pool WHEN 1 THEN 0.22 WHEN 2 THEN 0.22 WHEN 3 THEN 0.22 ELSE 0.22 END AS lgd_floor
 #>     GREATEST(lgd_dt, lgd_floor) AS lgd_final
 ```
 
@@ -506,11 +516,11 @@ got <- DBI::dbGetQuery(con, paste(scr_sql(m, table = "defaults_t", dialect = "du
 DBI::dbDisconnect(con, shutdown = TRUE)
 got[, c("lgd_pred", "pool", "lgd_dt", "lgd_floor", "lgd_final")]
 #>    lgd_pred pool    lgd_dt lgd_floor lgd_final
-#> 1 0.4999710    2 0.5827111      0.22 0.5827111
-#> 2 0.3135996    1 0.3151354      0.22 0.3151354
-#> 3 0.4387732    2 0.5827111      0.22 0.5827111
-#> 4 0.4219864    2 0.5827111      0.22 0.5827111
-#> 5 0.3912078    2 0.5827111      0.22 0.5827111
+#> 1 0.4904100    3 0.6953618      0.22 0.6953618
+#> 2 0.3345539    2 0.4611232      0.22 0.4611232
+#> 3 0.4337517    2 0.4611232      0.22 0.4611232
+#> 4 0.4164714    2 0.4611232      0.22 0.4611232
+#> 5 0.4349961    2 0.4611232      0.22 0.4611232
 identical(as.integer(got$pool), ap$pool)
 #> [1] TRUE
 all.equal(got$lgd_final, ap$lgd_final)
@@ -533,23 +543,24 @@ p-value thresholds of `pd_lights` and the fixed PSI thresholds.
 v <- scr_lgd_validate(m)
 v
 #> <scr_lgd_validation> sample holdout | n 265
-#>   calibration: realized 41.7% vs estimate 39.1% | t 1.32 p 0.093 [green] | loss shortfall 0.7% | downturn covers: TRUE
-#>   discrimination: gAUC 0.692 [0.655, 0.728] vs initial 0.672 (S -1.07, p 0.858) [green] | Spearman 0.535 | LCR 0.461
-#>   stability: pool PSI 0.0056 (stable; adjusted stable) | drivers: prior_dpd_max_cure 0.009, months_on_book_cure 0.001, region_cure 0.029, product_sev 0.001, prior_dpd_max_sev 0.001, months_on_book_sev 0.002
+#>   calibration: realized 41.7% vs estimate 39.9% | t 0.92 p 0.179 [green] | loss shortfall -3.4% | downturn covers: TRUE
+#>   discrimination: gAUC 0.694 [0.657, 0.730] vs initial 0.674 (S -1.07, p 0.859) [green] | Spearman 0.536 | LCR 0.430
+#>   stability: pool PSI 0.0003 (stable; adjusted stable) | drivers: prior_dpd_max_cure 0.009, months_on_book_cure 0.008, region_cure 0.029, product_sev 0.001, prior_dpd_max_sev 0.001, months_on_book_sev 0.002
 #>   calibration_portfolio_t        green  
-#>   calibration_pools_t            amber  
-#>   loss_shortfall                 green  
+#>   calibration_pools_t            green  
+#>   loss_shortfall                 amber  
 #>   downturn_coverage              green  
 #>   gauc_vs_initial                green  
 #>   psi_pools                      green  
 #>   psi_drivers                    green  
-#>   homogeneity_within_pools       red    
+#>   homogeneity_within_pools       amber  
 #>   heterogeneity_between_pools    green
 v$calibration[, .(pool, n, lgd_est, real_mean, real_ew, p, light, dt_covers)]
 #>     pool     n   lgd_est real_mean   real_ew          p  light dt_covers
 #>    <int> <int>     <num>     <num>     <num>      <num> <char>    <lgcl>
-#> 1:     1   127 0.2749072 0.2720949 0.2688960 0.55023471  green      TRUE
-#> 2:     2   138 0.4981165 0.5494353 0.5030227 0.02405657  amber      TRUE
+#> 1:     1    79 0.2355183 0.2431122 0.2577256 0.38930021  green      TRUE
+#> 2:     2   110 0.3810237 0.3822568 0.3875342 0.48191881  green      TRUE
+#> 3:     3    76 0.5944400 0.6463685 0.5757180 0.05311565  green      TRUE
 ```
 
 The red light on homogeneity is the price of three pools: a Welch test
@@ -966,9 +977,9 @@ m$ledger[, .(action, detail, reason)]
 #>  8:                                                                                                                 OK
 #>  9:                                                                                               fractional_logit: OK
 #> 10:                                                                                                                ltv
-#> 11:                                          5 band(s) below 100 defaults merged into the neighbor with the closer LRA
+#> 11:                                          4 band(s) below 100 defaults merged into the neighbor with the closer LRA
 #> 12:                                 provisional: type 3 add-on 15.0%; run scr_lgd_downturn() with the downturn periods
-#> 13:                                            type1; add-on 15.0%; periods 2022-01-01 to 2023-12-31; mean impact 3.6%
+#> 13:                                            type1; add-on 15.0%; periods 2022-01-01 to 2023-12-31; mean impact 3.8%
 #> 14:         bcb retail_other: unsecured 30.0%, real_estate 10.0%, secured share 40.0%; binding in 0.0% of the defaults
 #>                                    reason
 #>                                    <char>

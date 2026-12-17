@@ -9,7 +9,7 @@ model (with CI) and the warning signs."><meta property="og:image" content="https
 
     <a class="navbar-brand me-2" href="../index.html">scorecraft</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -92,26 +92,29 @@ model (with CI) and the warning signs.</p>
 <span class="r-in"><span><span class="fu">scr_compare</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>default <span class="op">=</span> <span class="va">r1</span>, churn <span class="op">=</span> <span class="va">r2</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     target  rows train holdout event_rate candidates triage screening</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;char&gt; &lt;int&gt; &lt;int&gt;   &lt;int&gt;      &lt;num&gt;      &lt;int&gt;  &lt;int&gt;     &lt;int&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1: default  4200  2800    1400     0.1425         37     37        19</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2:   churn  4200  2800    1400     0.2846         37     34        13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: default  4200  2800    1400     0.1425         37     37        22</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2:   churn  4200  2800    1400     0.2846         37     34        16</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    holdout_ok  pool approved max_iv_approved n_iv_suspect best_model    auc</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;int&gt; &lt;int&gt;    &lt;int&gt;           &lt;num&gt;        &lt;int&gt;     &lt;char&gt;  &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:         16    12       12           0.385            0    xgboost 0.7298</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2:         11     9        9           0.311            0     glmnet 0.7296</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    auc_lo auc_hi     ks seconds             relaxation</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;num&gt;  &lt;num&gt;  &lt;num&gt;   &lt;num&gt;                 &lt;char&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 0.6889 0.7712 0.3535       1                   none</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 0.7060 0.7635 0.3471       1 min_votes reduced to 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:         19    15       15           0.385            0     glmnet 0.7462</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2:         13    11       11           0.311            0     glmnet 0.7624</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    auc_lo auc_hi     ks seconds relaxation</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;num&gt;  &lt;num&gt;  &lt;num&gt;   &lt;num&gt;     &lt;char&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 0.7099 0.7819 0.3773       1       none</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 0.7368 0.7910 0.3973       1       none</span>
 <span class="r-in"><span><span class="fu"><a href="scr_core.html">scr_core</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>default <span class="op">=</span> <span class="va">r1</span>, churn <span class="op">=</span> <span class="va">r2</span><span class="op">)</span>, min_targets <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         feature n_targets mean_rank        targets</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          &lt;char&gt;     &lt;int&gt;     &lt;num&gt;         &lt;char&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1: vl_redundant         2       2.0 churn, default</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2:  vl_score_04         2       3.5 churn, default</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3:  vl_score_05         2       5.5 churn, default</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4:    ds_region         2       6.0 churn, default</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5:  vl_score_06         2       6.0 churn, default</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6:  vl_score_07         2       8.0 churn, default</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7:   vl_hist_04         2       9.5 churn, default</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          feature n_targets mean_rank        targets</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           &lt;char&gt;     &lt;int&gt;     &lt;num&gt;         &lt;char&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1:  vl_score_01         2       2.0 churn, default</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2: vl_redundant         2       2.0 churn, default</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3:  vl_score_03         2       2.0 churn, default</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4:  vl_score_04         2       4.5 churn, default</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  5:  vl_score_05         2       6.5 churn, default</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  6:    ds_region         2       7.0 churn, default</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  7:      vl_late         2       7.0 churn, default</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  8:  vl_score_06         2       7.0 churn, default</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  9:  vl_score_07         2       9.5 churn, default</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10:   vl_hist_04         2      12.5 churn, default</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

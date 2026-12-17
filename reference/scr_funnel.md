@@ -101,25 +101,25 @@ head(scr_funnel(res, only_selected = TRUE))
 #>          <char>       <char>      <char>   <lgcl>      <char>          <int>
 #> 1:  vl_score_01         <NA>     numeric     TRUE 07.approved              1
 #> 2: vl_redundant         <NA>     numeric     TRUE 07.approved              2
-#> 3:  vl_score_04         <NA>     numeric     TRUE 07.approved              3
-#> 4:      ds_band         <NA> categorical     TRUE 07.approved              4
-#> 5:      vl_late         <NA>     numeric     TRUE 07.approved              5
+#> 3:  vl_score_03         <NA>     numeric     TRUE 07.approved              3
+#> 4:  vl_score_04         <NA>     numeric     TRUE 07.approved              4
+#> 5:      ds_band         <NA> categorical     TRUE 07.approved              5
 #> 6:    ds_region         <NA> categorical     TRUE 07.approved              6
 #>    consensus_score votes n_bins   total_iv iv_holdout        ks         psi
 #>              <num> <int>  <int>      <num>      <num>     <num>       <num>
 #> 1:       1.0000000     3      7 0.38498373 0.28622340 0.2669136 0.002979283
-#> 2:       0.9090909     3      7 0.17892419 0.11464995 0.1603279 0.006635318
-#> 3:       0.8181818     3      7 0.12534567 0.13524382 0.1314365 0.003063543
-#> 4:       0.6965509     3      4 0.07980052 0.07804157 0.1100565 0.001317467
-#> 5:       0.6068982     3      7 0.06973088 0.06407538 0.1201400 0.102676704
-#> 6:       0.6056418     3      5 0.08497314 0.09714339 0.1141337 0.006365199
+#> 2:       0.9285714     3      7 0.17892419 0.11464995 0.1603279 0.006635318
+#> 3:       0.8571429     3      7 0.12780482 0.09368258 0.1325325 0.007906538
+#> 4:       0.7857143     3      7 0.12534567 0.13524382 0.1314365 0.003063543
+#> 5:       0.7142857     3      4 0.07980052 0.07804157 0.1100565 0.001317467
+#> 6:       0.6192870     3      5 0.08497314 0.09714339 0.1141337 0.006365199
 #>    psi_flag_adjusted iv_suspect triage_reason screen_reason holdout_reason
 #>               <char>     <lgcl>        <char>        <char>         <char>
 #> 1:            stable      FALSE            OK            OK             OK
 #> 2:            stable      FALSE            OK            OK             OK
 #> 3:            stable      FALSE            OK            OK             OK
 #> 4:            stable      FALSE            OK            OK             OK
-#> 5:             shift      FALSE            OK            OK             OK
+#> 5:            stable      FALSE            OK            OK             OK
 #> 6:            stable      FALSE            OK            OK             OK
 #>    prune_corr_with
 #>             <char>
@@ -132,9 +132,9 @@ head(scr_funnel(res, only_selected = TRUE))
 table(scr_funnel(res, cols = "all")$exit_stage)
 #> 
 #>            00.config            01.triage         03.screening 
-#>                    2                    8                   18 
+#>                    2                    8                   15 
 #>           04.holdout       05.correlation 05b.derived_excluded 
 #>                    3                    1                    3 
 #>          07.approved 
-#>                   12 
+#>                   15 
 ```

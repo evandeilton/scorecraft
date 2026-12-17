@@ -19,7 +19,7 @@ stability of the decision, not a sample difference."><meta property="og:image" c
 
     <a class="navbar-brand me-2" href="../index.html">scorecraft</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -126,32 +126,32 @@ and the low-score side under <code>higher_is_riskier</code> (fraud, propensity).
 <span class="r-in"><span><span class="va">ct</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;scr_cutoff&gt; target "default" | 10 cuts frozen on train | safe side: high score</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        cut     %safe    ev.safe   ev.risky   ev.avoid       KS</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      505.6     90.8%     12.27%     36.43%      23.2%    0.163</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      520.2     83.6%     10.76%     33.62%      37.9%    0.252</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      531.1     72.1%      9.12%     28.39%      54.7%    0.313</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      539.2     65.0%      8.24%     26.12%      63.1%    0.328</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      547.4     55.7%      7.18%     23.71%      72.4%    0.329</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      556.4     43.9%      5.20%     21.78%      84.2%    0.329</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      564.3     35.8%      4.39%     20.13%      89.2%    0.292</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      573.8     26.6%      2.95%     18.70%      94.6%    0.248</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      582.3     19.1%      2.61%     17.31%      96.6%    0.184</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      597.1     11.1%      3.21%     15.92%      97.5%    0.102</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      502.8     90.6%     11.75%     40.91%      26.6%    0.201</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      518.8     82.4%      9.62%     37.40%      45.3%    0.325</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      530.4     74.3%      8.94%     30.56%      54.2%    0.333</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      541.5     63.9%      7.15%     27.52%      68.5%    0.379</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      550.4     54.8%      6.13%     24.64%      76.8%    0.370</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      560.1     44.2%      4.68%     22.28%      85.7%    0.350</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      569.5     36.4%      3.93%     20.54%      90.1%    0.310</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      579.8     27.1%      3.16%     18.73%      94.1%    0.248</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      590.6     18.4%      2.71%     17.16%      96.6%    0.175</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      607.5      9.7%      2.94%     15.74%      98.0%    0.091</span>
 <span class="r-in"><span><span class="va">st</span> <span class="op">&lt;-</span> <span class="fu"><a href="scr_strategy.html">scr_strategy</a></span><span class="op">(</span><span class="va">sc</span>, revenue_good <span class="op">=</span> <span class="fl">1080</span>, loss_bad <span class="op">=</span> <span class="fl">4500</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">st</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;scr_strategy&gt; target "default" | objective risk | rule breakeven | sample holdout</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   break-even event rate: 19.35% (revenue 1080, loss 4500)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   band                       vol%    event log_odds decision     EP/acct       profit</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   (595, Inf]                12.3%    2.91%   -1.734 approve       917.79       157860</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   (580,595]                  8.7%    3.28%   -1.610 approve       897.05       109440</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   (571,580]                  8.3%    5.17%   -1.134 approve       791.38        91800</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   (561,571]                  9.4%    6.87%   -0.832 approve       696.64        91260</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   (552,561]                 11.6%   12.96%   -0.130 approve       356.67        57780</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   (543,552]                 11.0%   16.23%    0.133 approve       174.16        26820</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   (533,543]                  9.0%   15.08%    0.046 approve       238.57        30060</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   (522,533]                 11.5%   19.25%    0.341 approve         5.59          900</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   (507,522]                  8.5%   29.41%    0.899 decline      -561.18       -66780</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [-Inf,507]                 9.8%   35.04%    1.157 decline      -875.04      -119880</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   event and non-event distributions cross at score 551.6 (KS 0.328)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   (605, Inf]                10.4%    2.76%   -1.788 approve       926.07       134280</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   (588,605]                  9.7%    2.94%   -1.722 approve       915.88       124560</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   (577,588]                  9.6%    4.44%   -1.294 approve       832.00       112320</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   (566,577]                 10.1%    7.09%   -0.798 approve       684.26        96480</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   (555,566]                  9.8%   11.68%   -0.249 approve       428.32        58680</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   (545,555]                 10.2%   11.89%   -0.229 approve       416.64        59580</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   (534,545]                 12.1%   18.93%    0.320 approve        23.43         3960</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   (521,534]                  8.5%   15.13%    0.050 approve       235.97        28080</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   (505,521]                  9.1%   28.91%    0.874 decline      -532.97       -68220</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [-Inf,505]                10.5%   40.14%    1.375 decline     -1159.59      -170460</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   event and non-event distributions cross at score 545.1 (KS 0.371)</span>
 <span class="r-in"><span><span class="va">rj</span> <span class="op">&lt;-</span> <span class="fu"><a href="scr_reject.html">scr_reject</a></span><span class="op">(</span><span class="va">sc</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">rj</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;scr_reject&gt; target "default" | multipliers 2x, 4x, 8x</span>
@@ -160,7 +160,7 @@ and the low-score side under <code>higher_is_riskier</code> (fraud, propensity).
 <span class="r-out co"><span class="r-pr">#&gt;</span>   implied rate if the population without outcome is 2x worse: 14.50%</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   implied rate if the population without outcome is 4x worse: 14.50%</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   implied rate if the population without outcome is 8x worse: 14.50%</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   bands with weak coverage: (595, Inf] (few_events), (580,595] (few_events), (571,580] (few_events), (561,571] (few_events), (552,561] (few_events), (543,552] (few_events), (533,543] (few_events)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   bands with weak coverage: (605, Inf] (few_events), (588,605] (few_events), (577,588] (few_events), (566,577] (few_events), (555,566] (few_events), (545,555] (few_events), (521,534] (few_events)</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

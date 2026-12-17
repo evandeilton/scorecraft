@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">scorecraft</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -127,9 +127,9 @@ itself is described in
 <span><span class="co">#&gt; vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp,</span></span>
 <span><span class="co">#&gt; vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.</span></span>
 <span><span class="fu"><a href="../reference/scr_selected.html">scr_selected</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  [1] "vl_score_01"  "vl_redundant" "vl_score_04"  "ds_band"      "vl_late"     </span></span>
-<span><span class="co">#&gt;  [6] "ds_region"    "vl_score_06"  "vl_score_05"  "vl_score_07"  "ds_channel"  </span></span>
-<span><span class="co">#&gt; [11] "vl_hist_04"   "vl_score_10"</span></span></code></pre></div>
+<span><span class="co">#&gt;  [1] "vl_score_01"  "vl_redundant" "vl_score_03"  "vl_score_04"  "ds_band"     </span></span>
+<span><span class="co">#&gt;  [6] "ds_region"    "vl_late"      "vl_score_05"  "vl_score_06"  "vl_score_10" </span></span>
+<span><span class="co">#&gt; [11] "vl_score_07"  "vl_score_09"  "vl_score_08"  "vl_hist_04"   "ds_channel"</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="opening-the-lab">Opening the lab<a class="anchor" aria-label="anchor" href="#opening-the-lab"></a>
@@ -142,8 +142,8 @@ the system user.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">lab</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scr_coarse_classing.html">scr_coarse_classing</a></span><span class="op">(</span><span class="va">res</span>, author <span class="op">=</span> <span class="st">"analyst"</span><span class="op">)</span></span>
 <span><span class="va">lab</span></span>
-<span><span class="co">#&gt; &lt;scr_classing&gt; target "default" | opened 2026-12-09 21:04 by analyst | 37 variables | 0 proposals: 0 accepted, 0 discarded</span></span>
-<span><span class="co">#&gt;   final choice: 12 variables | consensus 12 | force: (none) | drop: (none)</span></span></code></pre></div>
+<span><span class="co">#&gt; &lt;scr_classing&gt; target "default" | opened 2026-12-17 13:38 by analyst | 37 variables | 0 proposals: 0 accepted, 0 discarded</span></span>
+<span><span class="co">#&gt;   final choice: 15 variables | consensus 15 | force: (none) | drop: (none)</span></span></code></pre></div>
 <p>Without a variable, <code><a href="../reference/scr_classing_view.html">scr_classing_view()</a></code> prints one line
 per variable: its current source (optimal or manual), the number of
 bins, the train and hold-out IV, the PSI and a verdict computed with the
@@ -156,17 +156,17 @@ variable is currently in the final shortlist (<code>yes</code>, or
 <span><span class="co">#&gt;   variable                     source    bins  IV train   IV hold     PSI verdict     shortlist</span></span>
 <span><span class="co">#&gt;   vl_score_01                  optimal      7    0.3850    0.2862  0.0030 ACCEPTABLE  yes</span></span>
 <span><span class="co">#&gt;   vl_score_02                  optimal      7    0.1722    0.1111  0.0079 ACCEPTABLE  -</span></span>
-<span><span class="co">#&gt;   vl_score_03                  optimal      3    0.0593    0.0517  0.0003 REVIEW      -</span></span>
+<span><span class="co">#&gt;   vl_score_03                  optimal      7    0.1278    0.0937  0.0079 ACCEPTABLE  yes</span></span>
 <span><span class="co">#&gt;   vl_score_04                  optimal      7    0.1253    0.1352  0.0031 ACCEPTABLE  yes</span></span>
 <span><span class="co">#&gt;   vl_score_05                  optimal      5    0.0376    0.0289  0.0024 ACCEPTABLE  yes</span></span>
 <span><span class="co">#&gt;   vl_score_06                  optimal      7    0.0487    0.0754  0.0028 ACCEPTABLE  yes</span></span>
 <span><span class="co">#&gt;   vl_score_07                  optimal      6    0.0486    0.0705  0.0071 ACCEPTABLE  yes</span></span>
-<span><span class="co">#&gt;   vl_score_08                  optimal      3    0.0159    0.0055  0.0026 REVIEW      -</span></span>
-<span><span class="co">#&gt;   vl_score_09                  optimal      3    0.0080    0.0001  0.0012 REVIEW      -</span></span>
-<span><span class="co">#&gt;   vl_score_10                  optimal      3    0.0294    0.0432  0.0024 ACCEPTABLE  yes</span></span>
+<span><span class="co">#&gt;   vl_score_08                  optimal      6    0.0331    0.0747  0.0046 ACCEPTABLE  yes</span></span>
+<span><span class="co">#&gt;   vl_score_09                  optimal      7    0.0387    0.0437  0.0038 ACCEPTABLE  yes</span></span>
+<span><span class="co">#&gt;   vl_score_10                  optimal      7    0.0461    0.0385  0.0063 ACCEPTABLE  yes</span></span>
 <span><span class="co">#&gt;   vl_score_11                  optimal      6    0.0744    0.0177  0.0064 REVIEW      -</span></span>
 <span><span class="co">#&gt;   vl_score_12                  optimal      6    0.0708    0.0321  0.0061 REVIEW      -</span></span>
-<span><span class="co">#&gt;   vl_hist_01                   optimal      3    0.0027    0.0158  0.0012 REVIEW      -</span></span>
+<span><span class="co">#&gt;   vl_hist_01                   optimal      4    0.0160    0.0179  0.0075 REVIEW      -</span></span>
 <span><span class="co">#&gt;   vl_hist_01__sp               optimal      2    0.0325    0.0069  0.0017 REVIEW      -</span></span>
 <span><span class="co">#&gt;   vl_hist_02                   optimal      5    0.0078    0.0730  0.0033 REVIEW      -</span></span>
 <span><span class="co">#&gt;   vl_hist_02__sp               optimal      2    0.0300    0.0464  0.0000 ACCEPTABLE  -</span></span>
@@ -182,8 +182,8 @@ variable is currently in the final shortlist (<code>yes</code>, or
 <span><span class="co">#&gt;   vl_noise_01                  optimal      3    0.0034    0.0079  0.0015 REVIEW      -</span></span>
 <span><span class="co">#&gt;   vl_noise_02                  optimal      6    0.0074    0.0231  0.0062 REVIEW      -</span></span>
 <span><span class="co">#&gt;   vl_noise_03                  optimal      5    0.0184    0.0173  0.0039 REVIEW      -</span></span>
-<span><span class="co">#&gt;   vl_noise_04                  optimal      3    0.0058    0.0192  0.0004 REVIEW      -</span></span>
-<span><span class="co">#&gt;   vl_noise_05                  optimal      3    0.0016    0.0020  0.0050 REVIEW      -</span></span>
+<span><span class="co">#&gt;   vl_noise_04                  optimal      3    0.0102    0.0006  0.0031 REVIEW      -</span></span>
+<span><span class="co">#&gt;   vl_noise_05                  optimal      6    0.0131    0.0431  0.0144 REVIEW      -</span></span>
 <span><span class="co">#&gt;   vl_noise_06                  optimal      6    0.0025    0.0501  0.0032 REVIEW      -</span></span>
 <span><span class="co">#&gt;   vl_redundant                 optimal      7    0.1789    0.1146  0.0066 ACCEPTABLE  yes</span></span>
 <span><span class="co">#&gt;   ds_region                    optimal      5    0.0850    0.0971  0.0064 ACCEPTABLE  yes</span></span>
@@ -252,7 +252,7 @@ below 40, 40 to 55, 55 to 70 and above 70.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p_breaks</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scr_classing_propose.html">scr_classing_propose</a></span><span class="op">(</span><span class="va">lab</span>, <span class="st">"vl_score_01"</span>, breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">40</span>, <span class="fl">55</span>, <span class="fl">70</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">p_breaks</span></span>
-<span><span class="co">#&gt; &lt;scr_classing_proposal&gt; P001 vl_score_01 | breaks = c(40, 55, 70) | 2026-12-09 21:04</span></span>
+<span><span class="co">#&gt; &lt;scr_classing_proposal&gt; P001 vl_score_01 | breaks = c(40, 55, 70) | 2026-12-17 13:38</span></span>
 <span><span class="co">#&gt;                         optimal     manual      delta</span></span>
 <span><span class="co">#&gt;   n_bins                      7          4         -3</span></span>
 <span><span class="co">#&gt;   iv_train               0.3850     0.2993    -0.0857</span></span>
@@ -288,7 +288,7 @@ points, which is what the header shows.</p>
 <span><span class="va">p_split</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scr_classing_propose.html">scr_classing_propose</a></span><span class="op">(</span><span class="va">lab</span>, <span class="st">"vl_score_01"</span>,</span>
 <span>                                split <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="va">res</span><span class="op">$</span><span class="va">fit</span><span class="op">$</span><span class="va">results</span><span class="op">$</span><span class="va">vl_score_01</span><span class="op">$</span><span class="va">cutpoints</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">-</span> <span class="fl">5</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">p_split</span></span>
-<span><span class="co">#&gt; &lt;scr_classing_proposal&gt; P003 vl_score_01 | split = c(1, 28.36) | 2026-12-09 21:04</span></span>
+<span><span class="co">#&gt; &lt;scr_classing_proposal&gt; P003 vl_score_01 | split = c(1, 28.36) | 2026-12-17 13:38</span></span>
 <span><span class="co">#&gt;                         optimal     manual      delta</span></span>
 <span><span class="co">#&gt;   n_bins                      7          8          1</span></span>
 <span><span class="co">#&gt;   iv_train               0.3850     0.4063     0.0213</span></span>
@@ -337,7 +337,7 @@ it.</p>
 <span>                                 groups <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>edge <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"NORTH"</span>, <span class="st">"SOUTH"</span><span class="op">)</span>,</span>
 <span>                                               core <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"EAST"</span>, <span class="st">"WEST"</span>, <span class="st">"CENTRE"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">p_groups</span></span>
-<span><span class="co">#&gt; &lt;scr_classing_proposal&gt; P004 ds_region | groups = list(edge = c("NORTH", "SOUTH"), core = c("EAST", "WEST", "CENTRE")) | 2026-12-09 21:04</span></span>
+<span><span class="co">#&gt; &lt;scr_classing_proposal&gt; P004 ds_region | groups = list(edge = c("NORTH", "SOUTH"), core = c("EAST", "WEST", "CENTRE")) | 2026-12-17 13:38</span></span>
 <span><span class="co">#&gt;                         optimal     manual      delta</span></span>
 <span><span class="co">#&gt;   n_bins                      5          2         -3</span></span>
 <span><span class="co">#&gt;   iv_train               0.0850     0.0739    -0.0110</span></span>
@@ -493,10 +493,10 @@ card.</p>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/scr_funnel.html">scr_funnel</a></span><span class="op">(</span><span class="va">res</span>, cols <span class="op">=</span> <span class="st">"all"</span><span class="op">)</span><span class="op">[</span><span class="va">feature</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"vl_score_10"</span>, <span class="st">"vl_score_03"</span><span class="op">)</span>,</span>
 <span>                              <span class="fu">.</span><span class="op">(</span><span class="va">feature</span>, <span class="va">exit_stage</span>, <span class="va">screen_reason</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;        feature   exit_stage screen_reason</span></span>
-<span><span class="co">#&gt;         &lt;char&gt;       &lt;char&gt;        &lt;char&gt;</span></span>
-<span><span class="co">#&gt; 1: vl_score_10  07.approved            OK</span></span>
-<span><span class="co">#&gt; 2: vl_score_03 03.screening NOT_MONOTONIC</span></span>
+<span><span class="co">#&gt;        feature  exit_stage screen_reason</span></span>
+<span><span class="co">#&gt;         &lt;char&gt;      &lt;char&gt;        &lt;char&gt;</span></span>
+<span><span class="co">#&gt; 1: vl_score_03 07.approved            OK</span></span>
+<span><span class="co">#&gt; 2: vl_score_10 07.approved            OK</span></span>
 <span><span class="va">lab</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scr_classing_choose.html">scr_classing_choose</a></span><span class="op">(</span><span class="va">lab</span>, drop <span class="op">=</span> <span class="st">"vl_score_10"</span>, force <span class="op">=</span> <span class="st">"vl_score_03"</span>,</span>
 <span>                           reason <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>vl_score_10 <span class="op">=</span> <span class="st">"not available at decision time"</span>,</span>
 <span>                                      vl_score_03 <span class="op">=</span> <span class="st">"policy: bureau band must be scored"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -509,12 +509,12 @@ bins and IV before and after, the verdicts, the reasons, the discards
 and the final choice.</p>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">lab</span></span>
-<span><span class="co">#&gt; &lt;scr_classing&gt; target "default" | opened 2026-12-09 21:04 by analyst | 37 variables | 7 proposals: 2 accepted, 1 discarded</span></span>
+<span><span class="co">#&gt; &lt;scr_classing&gt; target "default" | opened 2026-12-17 13:38 by analyst | 37 variables | 7 proposals: 2 accepted, 1 discarded</span></span>
 <span><span class="co">#&gt;   variable                   action      bins          IV train       IV hold-out verdict     reason</span></span>
 <span><span class="co">#&gt;   vl_score_01                accepted  7-&gt;4     0.3850-&gt;0.2993     0.2862-&gt;0.2740   ACCEPTABLE  policy bands 40/55/70 used by underwriti</span></span>
 <span><span class="co">#&gt;   ds_region                  accepted  5-&gt;2     0.0850-&gt;0.0739     0.0971-&gt;0.0786   REVIEW      edge/core is what pricing uses</span></span>
 <span><span class="co">#&gt;   ds_optin                   discard  P006: folding MISSING into YES erases the sign</span></span>
-<span><span class="co">#&gt;   final choice: 12 variables | consensus 12 | force: vl_score_03 | drop: vl_score_10</span></span></code></pre></div>
+<span><span class="co">#&gt;   final choice: 14 variables | consensus 15 | force: vl_score_03 | drop: vl_score_10</span></span></code></pre></div>
 <p><code><a href="../reference/scr_decisions.html">scr_decisions()</a></code> returns the ledger: one row per
 decision, append-only, with the author, the timestamp, the instruction,
 the metrics before and after, the verdict, the codes and the reason. The
@@ -552,7 +552,7 @@ is regenerated on read. Open ends are written as empty cells. A
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">spec</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scr_classing_spec.html">scr_classing_spec</a></span><span class="op">(</span><span class="va">lab</span><span class="op">)</span></span>
 <span><span class="va">spec</span></span>
-<span><span class="co">#&gt; &lt;scr_classing_spec&gt; 149 bins | 37 variables (2 manual)</span></span>
+<span><span class="co">#&gt; &lt;scr_classing_spec&gt; 168 bins | 37 variables (2 manual)</span></span>
 <span><span class="co">#&gt;     variable    type bin_id             bin_label lower upper categories</span></span>
 <span><span class="co">#&gt;  vl_score_01 numeric      1      (-Inf;40.000000]    NA 40.00       &lt;NA&gt;</span></span>
 <span><span class="co">#&gt;  vl_score_01 numeric      2 (40.000000;55.000000] 40.00 55.00       &lt;NA&gt;</span></span>
@@ -565,7 +565,7 @@ is regenerated on read. Open ends are written as empty cells. A
 <span><span class="co">#&gt;  vl_score_02 numeric      5         (58.03;64.44] 58.03 64.44       &lt;NA&gt;</span></span>
 <span><span class="co">#&gt;  vl_score_02 numeric      6         (64.44;70.58] 64.44 70.58       &lt;NA&gt;</span></span>
 <span><span class="co">#&gt;  vl_score_02 numeric      7          (70.58;+Inf] 70.58    NA       &lt;NA&gt;</span></span>
-<span><span class="co">#&gt;  vl_score_03 numeric      1          (-Inf;73.31]    NA 73.31       &lt;NA&gt;</span></span>
+<span><span class="co">#&gt;  vl_score_03 numeric      1          (-Inf;47.39]    NA 47.39       &lt;NA&gt;</span></span>
 <span><span class="co">#&gt;  is_other  source                                     reason</span></span>
 <span><span class="co">#&gt;     FALSE  manual policy bands 40/55/70 used by underwriting</span></span>
 <span><span class="co">#&gt;     FALSE  manual policy bands 40/55/70 used by underwriting</span></span>
@@ -579,7 +579,7 @@ is regenerated on read. Open ends are written as empty cells. A
 <span><span class="co">#&gt;     FALSE optimal                                       &lt;NA&gt;</span></span>
 <span><span class="co">#&gt;     FALSE optimal                                       &lt;NA&gt;</span></span>
 <span><span class="co">#&gt;     FALSE optimal                                       &lt;NA&gt;</span></span>
-<span><span class="co">#&gt;   ... (+137 rows)</span></span>
+<span><span class="co">#&gt;   ... (+156 rows)</span></span>
 <span><span class="va">spec_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"classing_default.csv"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/scr_classing_spec.html">scr_classing_spec</a></span><span class="op">(</span><span class="va">lab</span>, file <span class="op">=</span> <span class="va">spec_file</span><span class="op">)</span></span></code></pre></div>
 <p>A reviewer opens the file, moves the first cut of
@@ -621,7 +621,7 @@ accepted on the analyst’s behalf.</p>
 <span><span class="va">imported</span><span class="op">$</span><span class="va">vl_score_01</span><span class="op">$</span><span class="va">imported_reason</span></span>
 <span><span class="co">#&gt; [1] "reviewer: first cut moved to 42 to match the bureau band"</span></span>
 <span><span class="va">imported</span><span class="op">$</span><span class="va">vl_score_01</span></span>
-<span><span class="co">#&gt; &lt;scr_classing_proposal&gt; P008 vl_score_01 | breaks = c(42, 55, 70) | 2026-12-09 21:04</span></span>
+<span><span class="co">#&gt; &lt;scr_classing_proposal&gt; P008 vl_score_01 | breaks = c(42, 55, 70) | 2026-12-17 13:38</span></span>
 <span><span class="co">#&gt;                         optimal    current     manual      delta</span></span>
 <span><span class="co">#&gt;   n_bins                      7          4          4         -3</span></span>
 <span><span class="co">#&gt;   iv_train               0.3850     0.2993     0.2990    -0.0860</span></span>
@@ -666,49 +666,49 @@ rebuilt.</p>
 <span><span class="va">res2</span></span>
 <span><span class="co">#&gt; &lt;scr_result&gt; target "default"</span></span>
 <span><span class="co">#&gt;   4,200 rows (train 2,800 / hold-out 1,400) | split out-of-time at 2026-05-01</span></span>
-<span><span class="co">#&gt;   event: 14.25% on train, 14.50% on hold-out | 0.7s</span></span>
+<span><span class="co">#&gt;   event: 14.25% on train, 14.50% on hold-out | 0.6s</span></span>
 <span><span class="co">#&gt;   convention: risk (target=1 is the bad case)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Funnel</span></span>
 <span><span class="co">#&gt;   candidates        37 ############################</span></span>
 <span><span class="co">#&gt;   1. triage         37 ############################</span></span>
 <span><span class="co">#&gt;   2. binning        37 ############################</span></span>
-<span><span class="co">#&gt;   3. screening      19 ##############</span></span>
-<span><span class="co">#&gt;   4. hold-out       16 ############</span></span>
-<span><span class="co">#&gt;   5. correlation    12 #########</span></span>
-<span><span class="co">#&gt;   6. consensus      12 #########</span></span>
-<span><span class="co">#&gt;   7. manual         12 #########</span></span>
+<span><span class="co">#&gt;   3. screening      22 #################</span></span>
+<span><span class="co">#&gt;   4. hold-out       19 ##############</span></span>
+<span><span class="co">#&gt;   5. correlation    15 ###########</span></span>
+<span><span class="co">#&gt;   6. consensus      15 ###########</span></span>
+<span><span class="co">#&gt;   7. manual         14 ###########</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Approved: 12</span></span>
+<span><span class="co">#&gt; Approved: 14</span></span>
 <span><span class="co">#&gt;    1. vl_score_01                                  IV  0.299  KS 0.247</span></span>
 <span><span class="co">#&gt;    2. vl_redundant                                 IV  0.179  KS 0.160</span></span>
-<span><span class="co">#&gt;    3. vl_score_04                                  IV  0.125  KS 0.131</span></span>
-<span><span class="co">#&gt;    4. ds_band                                      IV  0.080  KS 0.110</span></span>
-<span><span class="co">#&gt;    5. vl_late                                      IV  0.070  KS 0.120</span></span>
-<span><span class="co">#&gt;   ... (+7) - scr_selected() for the list</span></span>
+<span><span class="co">#&gt;    3. vl_score_03                                  IV  0.128  KS 0.133</span></span>
+<span><span class="co">#&gt;    4. vl_score_04                                  IV  0.125  KS 0.131</span></span>
+<span><span class="co">#&gt;    5. ds_band                                      IV  0.080  KS 0.110</span></span>
+<span><span class="co">#&gt;   ... (+9) - scr_selected() for the list</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Models (hold-out)</span></span>
-<span><span class="co">#&gt;   glmnet    AUC 0.7267 [0.6889, 0.7663]  KS 0.3357</span></span>
-<span><span class="co">#&gt;   xgboost   AUC 0.7298 [0.6889, 0.7712]  KS 0.3535</span></span>
+<span><span class="co">#&gt;   glmnet    AUC 0.7462 [0.7099, 0.7819]  KS 0.3773</span></span>
+<span><span class="co">#&gt;   xgboost   AUC 0.7362 [0.7054, 0.7757]  KS 0.3506</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Warnings</span></span>
 <span><span class="co">#&gt;   - 3 derived flag(s) outside the deliverable by policy (allow_derived_final)</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Coarse classing: 2 manual bin(s), 1 forced in, 1 dropped, 7 decision(s) by analyst - scr_decisions()</span></span></code></pre></div>
+<span><span class="co">#&gt; Coarse classing: 2 manual bin(s), 0 forced in, 1 dropped, 7 decision(s) by analyst - scr_decisions()</span></span></code></pre></div>
 <p><code><a href="../reference/scr_selected.html">scr_selected()</a></code> on the new result returns the final list;
 the automatic one is still there under
 <code>which = "consensus"</code>.</p>
 <div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/scr_selected.html">scr_selected</a></span><span class="op">(</span><span class="va">res2</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  [1] "vl_score_01"  "vl_redundant" "vl_score_04"  "ds_band"      "vl_late"     </span></span>
-<span><span class="co">#&gt;  [6] "ds_region"    "vl_score_06"  "vl_score_05"  "vl_score_07"  "ds_channel"  </span></span>
-<span><span class="co">#&gt; [11] "vl_hist_04"   "vl_score_03"</span></span>
+<span><span class="co">#&gt;  [1] "vl_score_01"  "vl_redundant" "vl_score_03"  "vl_score_04"  "ds_band"     </span></span>
+<span><span class="co">#&gt;  [6] "ds_region"    "vl_late"      "vl_score_05"  "vl_score_06"  "vl_score_07" </span></span>
+<span><span class="co">#&gt; [11] "vl_score_09"  "vl_score_08"  "vl_hist_04"   "ds_channel"</span></span>
 <span><span class="fu"><a href="../reference/scr_selected.html">scr_selected</a></span><span class="op">(</span><span class="va">res2</span>, <span class="st">"consensus"</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  [1] "vl_score_01"  "vl_redundant" "vl_score_04"  "ds_band"      "vl_late"     </span></span>
-<span><span class="co">#&gt;  [6] "ds_region"    "vl_score_06"  "vl_score_05"  "vl_score_07"  "ds_channel"  </span></span>
-<span><span class="co">#&gt; [11] "vl_hist_04"   "vl_score_10"</span></span>
+<span><span class="co">#&gt;  [1] "vl_score_01"  "vl_redundant" "vl_score_03"  "vl_score_04"  "ds_band"     </span></span>
+<span><span class="co">#&gt;  [6] "ds_region"    "vl_late"      "vl_score_05"  "vl_score_06"  "vl_score_10" </span></span>
+<span><span class="co">#&gt; [11] "vl_score_07"  "vl_score_09"  "vl_score_08"  "vl_hist_04"   "ds_channel"</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/sets.html" class="external-link">setdiff</a></span><span class="op">(</span><span class="fu"><a href="../reference/scr_selected.html">scr_selected</a></span><span class="op">(</span><span class="va">res2</span><span class="op">)</span>, <span class="fu"><a href="../reference/scr_selected.html">scr_selected</a></span><span class="op">(</span><span class="va">res2</span>, <span class="st">"consensus"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "vl_score_03"</span></span>
+<span><span class="co">#&gt; character(0)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/sets.html" class="external-link">setdiff</a></span><span class="op">(</span><span class="fu"><a href="../reference/scr_selected.html">scr_selected</a></span><span class="op">(</span><span class="va">res2</span>, <span class="st">"consensus"</span><span class="op">)</span>, <span class="fu"><a href="../reference/scr_selected.html">scr_selected</a></span><span class="op">(</span><span class="va">res2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "vl_score_10"</span></span></code></pre></div>
 <p>The funnel gains two columns. <code>provenance</code> says what the
@@ -726,14 +726,14 @@ it.</p>
 <span><span class="co">#&gt;        feature     exit_stage   provenance</span></span>
 <span><span class="co">#&gt;         &lt;char&gt;         &lt;char&gt;       &lt;char&gt;</span></span>
 <span><span class="co">#&gt; 1: vl_score_01    07.approved manual:rebin</span></span>
-<span><span class="co">#&gt; 2:   ds_region    07.approved manual:rebin</span></span>
-<span><span class="co">#&gt; 3: vl_score_03    07.approved   manual:add</span></span>
+<span><span class="co">#&gt; 2: vl_score_03    07.approved         auto</span></span>
+<span><span class="co">#&gt; 3:   ds_region    07.approved manual:rebin</span></span>
 <span><span class="co">#&gt; 4: vl_score_10 08.manual_drop  manual:drop</span></span>
 <span><span class="co">#&gt;                                               manual_reason</span></span>
 <span><span class="co">#&gt;                                                      &lt;char&gt;</span></span>
 <span><span class="co">#&gt; 1: reviewer: first cut moved to 42 to match the bureau band</span></span>
-<span><span class="co">#&gt; 2:                           edge/core is what pricing uses</span></span>
-<span><span class="co">#&gt; 3:                       policy: bureau band must be scored</span></span>
+<span><span class="co">#&gt; 2:                       policy: bureau band must be scored</span></span>
+<span><span class="co">#&gt; 3:                           edge/core is what pricing uses</span></span>
 <span><span class="co">#&gt; 4:                           not available at decision time</span></span></code></pre></div>
 <p>The automatic fit is frozen as <code>fit_auto</code>, so the optimal
 cut points remain available next to the manual ones for as long as the
@@ -759,15 +759,15 @@ manually binned variable are distributed over its four policy bands.</p>
 <div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sc</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scr_scorecard.html">scr_scorecard</a></span><span class="op">(</span><span class="va">res2</span><span class="op">)</span></span>
 <span><span class="va">sc</span></span>
-<span><span class="co">#&gt; &lt;scr_scorecard&gt; target "default" | 12 variables | higher_is_safer</span></span>
+<span><span class="co">#&gt; &lt;scr_scorecard&gt; target "default" | 14 variables | higher_is_safer</span></span>
 <span><span class="co">#&gt;   scale: 600 points at odds 50:1 (safe:event), PDO 20 | alignment regression</span></span>
-<span><span class="co">#&gt;   score = 489.5117 + -27.4168 * logit | base_points = 539</span></span>
-<span><span class="co">#&gt;   train    n 2,800   AUC 0.7859 [0.7701, 0.8040]  KS 0.4454  Gini 0.5718</span></span>
-<span><span class="co">#&gt;   holdout  n 1,400   AUC 0.7343 [0.6988, 0.7725]  KS 0.3463  Gini 0.4686</span></span>
-<span><span class="co">#&gt;   score PSI (hold-out): 0.0052 - fixed: stable | adjusted (0.0181): stable</span></span>
+<span><span class="co">#&gt;   score = 489.9232 + -26.9741 * logit | base_points = 538</span></span>
+<span><span class="co">#&gt;   train    n 2,800   AUC 0.8005 [0.7810, 0.8178]  KS 0.4471  Gini 0.6010</span></span>
+<span><span class="co">#&gt;   holdout  n 1,400   AUC 0.7467 [0.7110, 0.7830]  KS 0.3916  Gini 0.4934</span></span>
+<span><span class="co">#&gt;   score PSI (hold-out): 0.0125 - fixed: stable | adjusted (0.0181): stable</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Points (first rows)</span></span>
-<span><span class="co">#&gt;   vl_score_01                  (-Inf;42.000000]             -0.893      28</span></span>
+<span><span class="co">#&gt;   vl_score_01                  (-Inf;42.000000]             -0.893      29</span></span>
 <span><span class="co">#&gt;   vl_score_01                  (42.000000;55.000000]        -0.375      12</span></span>
 <span><span class="co">#&gt;   vl_score_01                  (55.000000;70.000000]         0.384     -12</span></span>
 <span><span class="co">#&gt;   vl_score_01                  (70.000000;+Inf]              0.904     -29</span></span>
@@ -775,11 +775,11 @@ manually binned variable are distributed over its four policy bands.</p>
 <span><span class="co">#&gt;   vl_redundant                 (42.78;48.42]                -0.227       6</span></span>
 <span><span class="co">#&gt;   vl_redundant                 (48.42;58.07]                -0.164       5</span></span>
 <span><span class="co">#&gt;   vl_redundant                 (58.07;64.48]                 0.029      -1</span></span>
-<span><span class="co">#&gt;   ... (+50 rows)</span></span>
+<span><span class="co">#&gt;   ... (+67 rows)</span></span>
 <span><span class="va">sc</span><span class="op">$</span><span class="va">points</span><span class="op">[</span><span class="va">variable</span> <span class="op">==</span> <span class="st">"vl_score_01"</span>, <span class="fu">.</span><span class="op">(</span><span class="va">variable</span>, <span class="va">bin</span>, <span class="va">woe</span>, <span class="va">points</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;       variable                   bin        woe points</span></span>
 <span><span class="co">#&gt;         &lt;char&gt;                &lt;char&gt;      &lt;num&gt;  &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1: vl_score_01      (-Inf;42.000000] -0.8929622     28</span></span>
+<span><span class="co">#&gt; 1: vl_score_01      (-Inf;42.000000] -0.8929622     29</span></span>
 <span><span class="co">#&gt; 2: vl_score_01 (42.000000;55.000000] -0.3753944     12</span></span>
 <span><span class="co">#&gt; 3: vl_score_01 (55.000000;70.000000]  0.3836922    -12</span></span>
 <span><span class="co">#&gt; 4: vl_score_01      (70.000000;+Inf]  0.9037063    -29</span></span>
@@ -797,10 +797,10 @@ the benchmark:</p>
 <span>      <span class="fu"><a href="../reference/scr_score_metrics.html">scr_score_metrics</a></span><span class="op">(</span><span class="va">sc</span><span class="op">)</span><span class="op">[</span>, <span class="fu">.</span><span class="op">(</span>card <span class="op">=</span> <span class="st">"manual"</span>, <span class="va">sample</span>, <span class="va">auc</span>, <span class="va">auc_lo</span>, <span class="va">auc_hi</span>, <span class="va">ks</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="co">#&gt;       card  sample       auc    auc_lo    auc_hi        ks</span></span>
 <span><span class="co">#&gt;     &lt;char&gt;  &lt;char&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1: optimal   train 0.7934946 0.7804642 0.8149768 0.4497395</span></span>
-<span><span class="co">#&gt; 2: optimal holdout 0.7322699 0.6984546 0.7706939 0.3554864</span></span>
-<span><span class="co">#&gt; 3:  manual   train 0.7858766 0.7700646 0.8040028 0.4454065</span></span>
-<span><span class="co">#&gt; 4:  manual holdout 0.7342844 0.6987505 0.7725122 0.3462968</span></span></code></pre></div>
+<span><span class="co">#&gt; 1: optimal   train 0.8175823 0.7989855 0.8306014 0.4958387</span></span>
+<span><span class="co">#&gt; 2: optimal holdout 0.7510278 0.7154129 0.7866212 0.3853023</span></span>
+<span><span class="co">#&gt; 3:  manual   train 0.8005071 0.7810142 0.8177509 0.4471163</span></span>
+<span><span class="co">#&gt; 4:  manual holdout 0.7467108 0.7110264 0.7830301 0.3915824</span></span></code></pre></div>
 <p>On hold-out the manual card gives up about 0.005 of AUC and 0.03 of
 KS, well inside the bootstrap interval of either card. Whether policy
 bands, a two-region grouping, a forced bureau variable and a dropped
@@ -819,7 +819,7 @@ well.</p>
 <span><span class="co">#&gt;  $ shortlist_source : chr "manual"</span></span>
 <span><span class="co">#&gt;  $ n_manual_bins    : int 2</span></span>
 <span><span class="co">#&gt;  $ manual_bins      : chr "vl_score_01, ds_region"</span></span>
-<span><span class="co">#&gt;  $ forced_in        : chr "vl_score_03"</span></span>
+<span><span class="co">#&gt;  $ forced_in        : chr ""</span></span>
 <span><span class="co">#&gt;  $ manual_dropped   : chr "vl_score_10"</span></span>
 <span><span class="co">#&gt;  $ n_decisions      : int 7</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="fu"><a href="../reference/scr_decisions.html">scr_decisions</a></span><span class="op">(</span><span class="va">sc</span><span class="op">)</span><span class="op">)</span></span>
@@ -845,11 +845,11 @@ points for <code>ds_region</code> in one of the two regions.</p>
 <span><span class="fu"><a href="../reference/scr_apply.html">scr_apply</a></span><span class="op">(</span><span class="va">sc</span>, <span class="va">new</span>, what <span class="op">=</span> <span class="st">"points"</span><span class="op">)</span><span class="op">[</span>, <span class="fu">.</span><span class="op">(</span><span class="va">score</span>, <span class="va">score_points</span>, <span class="va">vl_score_01_points</span>, <span class="va">ds_region_points</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;       score score_points vl_score_01_points ds_region_points</span></span>
 <span><span class="co">#&gt;       &lt;num&gt;        &lt;num&gt;              &lt;num&gt;            &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1: 546.8039          547                -29                5</span></span>
-<span><span class="co">#&gt; 2: 578.1685          577                 28                5</span></span>
-<span><span class="co">#&gt; 3: 521.6025          522                -12                5</span></span>
-<span><span class="co">#&gt; 4: 496.2929          495                -12              -15</span></span>
-<span><span class="co">#&gt; 5: 551.0257          551                 12                5</span></span></code></pre></div>
+<span><span class="co">#&gt; 1: 568.0247          569                -29                5</span></span>
+<span><span class="co">#&gt; 2: 577.9249          577                 29                5</span></span>
+<span><span class="co">#&gt; 3: 505.5422          506                -12                5</span></span>
+<span><span class="co">#&gt; 4: 490.8984          490                -12              -15</span></span>
+<span><span class="co">#&gt; 5: 534.0822          534                 12                5</span></span></code></pre></div>
 <p><code><a href="../reference/scr_sql.html">scr_sql()</a></code> emits the same thing for the database. The
 header carries the provenance line; for the two variables touched, the
 lines below show the frozen pre-processing, the WOE <code>CASE</code> on
@@ -860,7 +860,7 @@ whole points from that index.</p>
 <code class="sourceCode R"><span><span class="va">sql</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scr_sql.html">scr_sql</a></span><span class="op">(</span><span class="va">sc</span>, table <span class="op">=</span> <span class="st">"prd.customers"</span>, dialect <span class="op">=</span> <span class="st">"databricks"</span><span class="op">)</span></span>
 <span><span class="va">sql_lines</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/strsplit.html" class="external-link">strsplit</a></span><span class="op">(</span><span class="va">sql</span>, <span class="st">"\n"</span>, fixed <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grep</a></span><span class="op">(</span><span class="st">"^-- Provenance"</span>, <span class="va">sql_lines</span>, value <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; -- Provenance: 2 manually binned (vl_score_01, ds_region), 1 forced in (vl_score_03), 1 dropped (vl_score_10) - see the decision ledger</span></span>
+<span><span class="co">#&gt; -- Provenance: 2 manually binned (vl_score_01, ds_region), 0 forced in ((none)), 1 dropped (vl_score_10) - see the decision ledger</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grep</a></span><span class="op">(</span><span class="st">"WHEN (vl_score_01|ds_region) "</span>, <span class="va">sql_lines</span>, value <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     CASE WHEN vl_score_01 IS NULL OR vl_score_01 IN (-999) THEN 52.75 ELSE vl_score_01 END AS vl_score_01,</span></span>
 <span><span class="co">#&gt;     WHEN vl_score_01 IS NULL THEN 0</span></span>
@@ -880,12 +880,12 @@ whole points from that index.</p>
 <span><span class="co">#&gt;     WHEN ds_region IN ('NORTH', 'SOUTH') THEN 1</span></span>
 <span><span class="co">#&gt;     WHEN ds_region IN ('EAST', 'WEST', 'CENTRE') THEN 2</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="va">sql</span>, <span class="fl">8</span><span class="op">)</span>, sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt;       CASE vl_score_06_idx WHEN 1 THEN 9 WHEN 2 THEN 4 WHEN 3 THEN 0 WHEN 4 THEN -4 WHEN 5 THEN -4 WHEN 6 THEN -5 WHEN 7 THEN -13 ELSE 0 END AS vl_score_06_points,</span></span>
-<span><span class="co">#&gt;       CASE vl_score_05_idx WHEN 1 THEN 7 WHEN 2 THEN -3 WHEN 3 THEN -10 WHEN 4 THEN -9 WHEN 5 THEN -15 ELSE 0 END AS vl_score_05_points,</span></span>
-<span><span class="co">#&gt;       CASE vl_score_07_idx WHEN 1 THEN 15 WHEN 2 THEN 6 WHEN 3 THEN 6 WHEN 4 THEN 1 WHEN 5 THEN -2 WHEN 6 THEN -8 ELSE 0 END AS vl_score_07_points,</span></span>
-<span><span class="co">#&gt;       CASE ds_channel_idx WHEN 1 THEN 8 WHEN 2 THEN 4 WHEN 3 THEN -5 ELSE 0 END AS ds_channel_points,</span></span>
-<span><span class="co">#&gt;       CASE vl_hist_04_idx WHEN 1 THEN 18 WHEN 2 THEN 9 WHEN 3 THEN -3 ELSE 0 END AS vl_hist_04_points,</span></span>
-<span><span class="co">#&gt;       CASE vl_score_03_idx WHEN 1 THEN 3 WHEN 2 THEN -22 WHEN 3 THEN -19 ELSE 0 END AS vl_score_03_points</span></span>
+<span><span class="co">#&gt;       CASE vl_score_06_idx WHEN 1 THEN 9 WHEN 2 THEN 4 WHEN 3 THEN 0 WHEN 4 THEN -4 WHEN 5 THEN -5 WHEN 6 THEN -5 WHEN 7 THEN -14 ELSE 0 END AS vl_score_06_points,</span></span>
+<span><span class="co">#&gt;       CASE vl_score_07_idx WHEN 1 THEN 14 WHEN 2 THEN 6 WHEN 3 THEN 6 WHEN 4 THEN 1 WHEN 5 THEN -2 WHEN 6 THEN -7 ELSE 0 END AS vl_score_07_points,</span></span>
+<span><span class="co">#&gt;       CASE vl_score_09_idx WHEN 1 THEN 17 WHEN 2 THEN 6 WHEN 3 THEN 2 WHEN 4 THEN 0 WHEN 5 THEN -1 WHEN 6 THEN -4 WHEN 7 THEN -7 ELSE 0 END AS vl_score_09_points,</span></span>
+<span><span class="co">#&gt;       CASE vl_score_08_idx WHEN 1 THEN 6 WHEN 2 THEN 4 WHEN 3 THEN 2 WHEN 4 THEN 1 WHEN 5 THEN -4 WHEN 6 THEN -11 ELSE 0 END AS vl_score_08_points,</span></span>
+<span><span class="co">#&gt;       CASE vl_hist_04_idx WHEN 1 THEN 19 WHEN 2 THEN 10 WHEN 3 THEN -3 ELSE 0 END AS vl_hist_04_points,</span></span>
+<span><span class="co">#&gt;       CASE ds_channel_idx WHEN 1 THEN 8 WHEN 2 THEN 4 WHEN 3 THEN -5 ELSE 0 END AS ds_channel_points</span></span>
 <span><span class="co">#&gt;   FROM woe_scr</span></span>
 <span><span class="co">#&gt; ) pts;</span></span></code></pre></div>
 <p>That the two paths agree number for number, including a value sitting

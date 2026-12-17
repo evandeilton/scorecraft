@@ -397,31 +397,31 @@ tr <- scr_tiers(sc, n_tiers = 5)
 tr
 #> <scr_study_tiers> target "default" | measure risk | higher_is_safer
 #>   optimal (deviance) | 5 tiers requested, 5 achieved | fitted on 'train'
-#>   cuts: 507.2209, 529.6652, 547.8369, 567.4784
+#>   cuts: 499.4756, 515.3074, 541.1000, 567.2144
 #>   sample             n    events     rate     IV     PSI  tiers  monotone  distinct
-#>   train          2,800       399   14.25%  1.260       -      5       yes       yes
-#>   holdout        1,400       203   14.50%  0.684  0.0033      5       yes        no
+#>   train          2,800       399   14.25%  1.522       -      5       yes       yes
+#>   holdout        1,400       203   14.50%  0.848  0.0017      5       yes        no
 #> 
 #> Tiers on 'holdout' (event-richest first)
 #>   tier label              score                        pct     rate [95% CI]               p_adj
-#>      5 01.very high       [-Inf, 507.2209)            9.7%   35.29% [27.64%, 43.57%]       0.048
-#>      4 02.high            [507.2209, 529.6652)       16.6%   25.00% [19.76%, 30.86%]       0.024
-#>      3 03.medium          [529.6652, 547.8369)       18.5%   15.83% [11.77%, 20.64%]       0.102
-#>      2 04.low             [547.8369, 567.4784)       22.9%   11.84% [8.65%, 15.71%]        0.000
-#>      1 05.very low        [567.4784, Inf)            32.3%    3.98% [2.46%, 6.09%]             -
+#>      5 01.very high       [-Inf, 499.4756)            8.6%   41.32% [32.84%, 50.22%]       0.109
+#>      4 02.high            [499.4756, 515.3074)        7.1%   32.32% [23.72%, 41.94%]       0.017
+#>      3 03.medium          [515.3074, 541.1)          19.9%   19.71% [15.37%, 24.68%]       0.017
+#>      2 04.low             [541.1, 567.2144)          25.4%   12.08% [9.00%, 15.77%]        0.000
+#>      1 05.very low        [567.2144, Inf)            38.9%    4.22% [2.77%, 6.16%]             -
 tr$table[sample == "holdout", .(tier, label, score_lo, score_hi, pct, rate)]
 #>     tier     label score_lo score_hi        pct       rate
 #>    <int>    <char>    <num>    <num>      <num>      <num>
-#> 1:     5 very high     -Inf 507.2209 0.09714286 0.35294118
-#> 2:     4      high 507.2209 529.6652 0.16571429 0.25000000
-#> 3:     3    medium 529.6652 547.8369 0.18500000 0.15830116
-#> 4:     2       low 547.8369 567.4784 0.22928571 0.11838006
-#> 5:     1  very low 567.4784      Inf 0.32285714 0.03982301
+#> 1:     5 very high     -Inf 499.4756 0.08642857 0.41322314
+#> 2:     4      high 499.4756 515.3074 0.07071429 0.32323232
+#> 3:     3    medium 515.3074 541.1000 0.19928571 0.19713262
+#> 4:     2       low 541.1000 567.2144 0.25428571 0.12078652
+#> 5:     1  very low 567.2144      Inf 0.38928571 0.04220183
 
 # policy cuts on round numbers, and the tiers assigned to new scores
 tr10 <- scr_tiers(sc, n_tiers = 3, round_to = 10)
 tr10$cuts
-#> [1] 510 550
+#> [1] 520 560
 head(scr_apply(tr10, c(480, 530, 600)))
 #>    score  tier tier_label
 #>    <num> <int>     <char>
@@ -433,10 +433,10 @@ head(scr_apply(tr10, c(480, 530, 600)))
 scr_tiers(sc, method = "anchored", anchors = c(0.08, "overall", 0.25))$summary
 #>     sample     n events   rate n_tiers monotone all_distinct        iv
 #>     <char> <num>  <num>  <num>   <int>   <lgcl>       <lgcl>     <num>
-#> 1:   train  2800    399 0.1425       4     TRUE         TRUE 1.1327959
-#> 2: holdout  1400    203 0.1450       4     TRUE        FALSE 0.6768659
-#>            psi
-#>          <num>
-#> 1:          NA
-#> 2: 0.004264501
+#> 1:   train  2800    399 0.1425       4     TRUE         TRUE 1.4042585
+#> 2: holdout  1400    203 0.1450       4     TRUE        FALSE 0.7824733
+#>             psi
+#>           <num>
+#> 1:           NA
+#> 2: 0.0002742242
 ```

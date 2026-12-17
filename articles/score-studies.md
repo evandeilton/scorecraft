@@ -72,21 +72,21 @@ b
 #> <scr_study_bands> target "default" | objective risk | higher_is_safer
 #>   bands frozen on 'train', read on 'holdout' | 10 requested, 10 effective (uniform)
 #>   sample             n    events     rate AUC [95% CI]           Gini     KS     IV     PSI  reversals
-#>   train          2,800       399   14.25% 0.7935 [0.773, 0.810]  0.587  0.450  1.276       -         0
-#>   holdout        1,400       203   14.50% 0.7323 [0.698, 0.750]  0.465  0.355  0.743  0.0191         0
+#>   train          2,800       399   14.25% 0.8176 [0.798, 0.833]  0.635  0.496  1.549       -         0
+#>   holdout        1,400       203   14.50% 0.7510 [0.716, 0.769]  0.502  0.385  0.896  0.0078         0
 #> 
 #> Bands on 'holdout' (event-richest first; 95% Jeffreys interval of the rate)
 #>   band score                        pct rate [lo, hi]                 lift  capture     KS p_rev_adj
-#>      1 [-Inf, 507.2209)            9.7% 35.29% [27.64%, 43.57%]       2.43    23.6%  0.163         -
-#>      2 [507.2209, 522.3392)        8.6% 29.17% [21.60%, 37.72%]       2.01    40.9%  0.264     1.000
-#>      3 [522.3392, 533.4698)       11.5% 19.25% [13.74%, 25.86%]       1.33    56.2%  0.308     1.000
-#>      4 [533.4698, 542.5379)        9.0% 15.08% [9.65%, 22.09%]        1.04    65.5%  0.313     1.000
-#>      5 [542.5379, 551.5785)       11.0% 16.23% [11.06%, 22.66%]       1.12    77.8%  0.328     1.000
-#>      6 [551.5785, 560.8667)       11.6% 12.88% [8.40%, 18.67%]        0.89    88.2%  0.313     1.000
-#>      7 [560.8667, 571.0596)        9.3% 6.92% [3.48%, 12.25%]         0.48    92.6%  0.256     1.000
-#>      8 [571.0596, 580.1514)        8.3% 5.17% [2.19%, 10.35%]         0.36    95.6%  0.194     1.000
-#>      9 [580.1514, 594.8362)        8.7% 3.28% [1.12%, 7.61%]          0.23    97.5%  0.115     1.000
-#>     10 [594.8362, Inf)            12.3% 2.91% [1.12%, 6.25%]          0.20   100.0%  0.000     1.000
+#>      1 [-Inf, 504.7274)           10.5% 40.14% [32.47%, 48.19%]       2.77    29.1%  0.217         -
+#>      2 [504.7274, 521.291)         9.1% 28.91% [21.59%, 37.17%]       1.99    47.3%  0.323     1.000
+#>      3 [521.291, 533.7367)         8.5% 15.13% [9.56%, 22.37%]        1.04    56.2%  0.328     1.000
+#>      4 [533.7367, 545.1158)       12.1% 18.93% [13.58%, 25.34%]       1.31    71.9%  0.371     1.000
+#>      5 [545.1158, 555.2283)       10.2% 11.89% [7.36%, 17.94%]        0.82    80.3%  0.349     1.000
+#>      6 [555.2283, 566.0878)        9.8% 11.68% [7.11%, 17.84%]        0.81    88.2%  0.327     1.000
+#>      7 [566.0878, 576.8057)       10.1% 7.09% [3.70%, 12.21%]         0.49    93.1%  0.267     1.000
+#>      8 [576.8057, 588.4253)        9.6% 4.44% [1.88%, 8.93%]          0.31    96.1%  0.189     1.000
+#>      9 [588.4253, 605.419)         9.7% 2.94% [1.00%, 6.84%]          0.20    98.0%  0.098     1.000
+#>     10 [605.419, Inf)             10.4% 2.76% [0.94%, 6.42%]          0.19   100.0%  0.000     1.000
 ```
 
 The hold-out shows 0 significant reversal(s) of the rank order, and the
@@ -109,27 +109,27 @@ tr <- scr_tiers(credit, n_tiers = 5, round_to = 5, n_boot = 30, seed = 1)
 tr
 #> <scr_study_tiers> target "default" | measure risk | higher_is_safer
 #>   optimal (deviance) | 5 tiers requested, 5 achieved | fitted on 'train' | cuts rounded to 5
-#>   cuts: 505, 530, 550, 565
+#>   cuts: 500, 515, 540, 565
 #>   sample             n    events     rate     IV     PSI  tiers  monotone  distinct
-#>   train          2,800       399   14.25%  1.220       -      5       yes       yes
-#>   holdout        1,400       203   14.50%  0.705  0.0020      5       yes        no
+#>   train          2,800       399   14.25%  1.474       -      5       yes       yes
+#>   holdout        1,400       203   14.50%  0.846  0.0018      5       yes        no
 #> 
 #> Tiers on 'holdout' (event-richest first)
 #>   tier label              score                        pct     rate [95% CI]               p_adj
-#>      5 01.very high       [-Inf, 505)                 8.9%   36.80% [28.73%, 45.48%]       0.025
-#>      4 02.high            [505, 530)                 17.6%   24.39% [19.34%, 30.03%]       0.025
-#>      3 03.medium          [530, 550)                 20.9%   15.75% [11.92%, 20.26%]       0.185
-#>      2 04.low             [550, 565)                 17.5%   12.65% [8.93%, 17.25%]        0.000
-#>      1 05.very low        [565, Inf)                 35.1%    4.07% [2.58%, 6.09%]             -
+#>      5 01.very high       [-Inf, 500)                 8.6%   41.32% [32.84%, 50.22%]       0.110
+#>      4 02.high            [500, 515)                  6.9%   32.29% [23.57%, 42.06%]       0.033
+#>      3 03.medium          [515, 540)                 19.1%   20.60% [16.08%, 25.75%]       0.008
+#>      2 04.low             [540, 565)                 25.0%   12.00% [8.91%, 15.71%]        0.000
+#>      1 05.very low        [565, Inf)                 40.4%    4.42% [2.95%, 6.35%]             -
 #> 
-#> Stability (30 resamples): tier agreement 83.0%, same tier count 100.0%
+#> Stability (30 resamples): tier agreement 89.6%, same tier count 100.0%
 tr$stability$cuts
-#>      cut    score   median      q25      q75       iqr n_same
-#>    <int>    <num>    <num>    <num>    <num>     <num>  <num>
-#> 1:     1 507.2209 507.2209 503.2750 511.1037  7.828764     30
-#> 2:     2 529.6652 523.8812 521.0803 529.6652  8.584916     30
-#> 3:     3 547.8369 547.8369 535.2887 547.8369 12.548222     30
-#> 4:     4 567.4784 565.3864 560.4457 567.4784  7.032604     30
+#>      cut    score   median      q25      q75      iqr n_same
+#>    <int>    <num>    <num>    <num>    <num>    <num>  <num>
+#> 1:     1 499.4756 502.4280 499.4756 506.2669 6.791281     30
+#> 2:     2 515.3074 518.5146 515.3074 518.5146 3.207158     30
+#> 3:     3 541.1000 541.1000 539.8470 542.2368 2.389807     30
+#> 4:     4 567.2144 567.2144 561.5624 568.1807 6.618370     30
 ```
 
 The tiers are fitted on train, so the hold-out tells whether they hold.
@@ -163,14 +163,14 @@ cumulative shares counted from the event-rich end, here the high scores.
 
 bf <- scr_bands(fraud, spacing = "tail", tail_probs = c(0.02, 0.05, 0.10, 0.20, 0.50), n_boot = 0)
 bf$table[sample == "holdout", .(band, label, pct, rate, lift, capture)]
-#>     band                label        pct       rate      lift    capture
-#>    <int>               <char>      <num>      <num>     <num>      <num>
-#> 1:     1      [493.1556, Inf) 0.01642857 0.47826087 3.2983508 0.05418719
-#> 2:     2 [478.4164, 493.1556) 0.03214286 0.28888889 1.9923372 0.11822660
-#> 3:     3 [467.0249, 478.4164) 0.04857143 0.35294118 2.4340771 0.23645320
-#> 4:     4 [451.9065, 467.0249) 0.08571429 0.29166667 2.0114943 0.40886700
-#> 5:     5 [422.6673, 451.9065) 0.31500000 0.17006803 1.1728829 0.77832512
-#> 6:     6     [-Inf, 422.6673) 0.50214286 0.06401138 0.4414578 1.00000000
+#>     band                label        pct       rate      lift   capture
+#>    <int>               <char>      <num>      <num>     <num>     <num>
+#> 1:     1      [502.0733, Inf) 0.01642857 0.52173913 3.5982009 0.0591133
+#> 2:     2 [483.2725, 502.0733) 0.03928571 0.34545455 2.3824451 0.1527094
+#> 3:     3 [469.5183, 483.2725) 0.04928571 0.40579710 2.7986007 0.2906404
+#> 4:     4 [452.9548, 469.5183) 0.09142857 0.28906250 1.9935345 0.4729064
+#> 5:     5 [419.0175, 452.9548) 0.30785714 0.15545244 1.0720858 0.8029557
+#> 6:     6     [-Inf, 419.0175) 0.49571429 0.05763689 0.3974958 1.0000000
 ```
 
 Three actions (pass, review, block) are three tiers; the labels follow
@@ -182,9 +182,9 @@ tf <- scr_tiers(fraud, n_tiers = 3, labels = c("pass", "review", "block"))
 tf$table[sample == "holdout", .(tier, label, score_lo, score_hi, pct, rate)]
 #>     tier  label score_lo score_hi       pct       rate
 #>    <int> <char>    <num>    <num>     <num>      <num>
-#> 1:     3  block 463.1420      Inf 0.1150000 0.33540373
-#> 2:     2 review 426.4089 463.1420 0.3328571 0.19957082
-#> 3:     1   pass     -Inf 426.4089 0.5521429 0.07244502
+#> 1:     3  block 458.9383      Inf 0.1571429 0.37272727
+#> 2:     2 review 418.0468 458.9383 0.3542857 0.16532258
+#> 3:     1   pass     -Inf 418.0468 0.4885714 0.05701754
 ```
 
 How deep can the review queue go? A review team has a capacity per day.
@@ -208,24 +208,24 @@ op_f
 #>   sample 'all' | 4200 score values | 6 dates | economics: none
 #>   constraints: max_per_day 80
 #> 
-#> Optimum: cut 465.4567 | depth 10.7% (n 448) | rate 42.6% [38.1%, 47.2%] | capture 31.7% | value -
-#>   binding: max_per_day | shadow price - per additional case | next marginal rate 33.0%
+#> Optimum: cut 469.1223 | depth 10.4% (n 438) | rate 46.3% [41.7%, 51.0%] | capture 33.7% | value -
+#>   binding: max_per_day | shadow price - per additional case | next marginal rate 35.4%
 #> 
 #> Curve (selected rows)
 #>     depth          cut      n_sel rate [lo, hi]             capture   lift  marginal          value     day_q feasible
-#>      1.0%     502.4502         42 64.3% [49.2%, 77.4%]         4.5%   4.49     51.4%              -      10.0      yes
-#>      5.0%     478.3724        210 47.1% [40.5%, 53.9%]        16.4%   3.29     41.1%              -      39.0      yes
-#>     10.0%     466.7709        420 43.8% [39.1%, 48.6%]        30.6%   3.06     33.0%              -      75.5      yes
-#>     10.7%     465.4567        448 42.6% [38.1%, 47.2%]        31.7%   2.97     33.0%              -      80.0      yes  <- optimum
-#>     20.0%     451.4407        840 36.3% [33.1%, 39.6%]        50.7%   2.53     23.6%              -     154.5       no
-#>     50.0%     422.6142      2,100 23.6% [21.8%, 25.5%]        82.4%   1.65     12.2%              -     358.0       no
+#>      1.0%      510.748         42 69.0% [54.2%, 81.4%]         4.8%   4.82     63.6%              -       9.5      yes
+#>      5.0%     484.3881        210 52.4% [45.6%, 59.1%]        18.3%   3.65     42.1%              -      42.5      yes
+#>     10.0%     469.8739        420 47.9% [43.1%, 52.6%]        33.4%   3.34     35.4%              -      78.0      yes
+#>     10.4%     469.1223        438 46.3% [41.7%, 51.0%]        33.7%   3.23     35.4%              -      80.0      yes  <- optimum
+#>     20.0%     452.8749        840 38.9% [35.7%, 42.3%]        54.3%   2.72     18.3%              -     152.0       no
+#>     50.0%     419.1678      2,100 24.4% [22.6%, 26.3%]        85.2%   1.70     10.6%              -     360.0       no
 #>    100.0%         -Inf      4,200 14.3% [13.3%, 15.4%]       100.0%   1.00      0.0%              -     700.0       no
 ```
 
 Without economics the optimum is the deepest cut that fits the capacity,
 and `binding` names the constraint that stops it. The curve shows what
-the capacity costs: the optimum captures 31.7% of the defaults, and the
-next score value beyond it still has a smoothed default rate of 33.0%,
+the capacity costs: the optimum captures 33.7% of the defaults, and the
+next score value beyond it still has a smoothed default rate of 35.4%,
 against an overall rate of 14.3%.
 
 ## 4. Churn: anchored tiers, claims and a budget
@@ -240,17 +240,17 @@ ta <- scr_tiers(churn, method = "anchored", anchors = c(0.15, "overall", 0.5))
 ta
 #> <scr_study_tiers> target "churn" | measure propensity | higher_is_riskier
 #>   anchored | 4 tiers requested, 4 achieved | fitted on 'train'
-#>   cuts: 437.2515, 460.3349, 489.0526
+#>   cuts: 445.9210, 454.5610, 485.5923
 #>   sample             n    events     rate     IV     PSI  tiers  monotone  distinct
-#>   train          2,800       797   28.46%  0.779       -      4       yes       yes
-#>   holdout        1,400       424   30.29%  0.757  0.0032      4       yes       yes
+#>   train          2,800       797   28.46%  0.932       -      4       yes       yes
+#>   holdout        1,400       424   30.29%  0.849  0.0001      4       yes        no
 #> 
 #> Tiers on 'holdout' (event-richest first)
 #>   tier label              score                        pct     rate [95% CI]               p_adj
-#>      4 01.high            [489.0526, Inf)            13.6%   68.06% [61.22%, 74.37%]       0.000
-#>      3 02.medium high     [460.3349, 489.0526)       29.0%   36.21% [31.64%, 40.97%]       0.000
-#>      2 03.medium low      [437.2515, 460.3349)       31.6%   24.83% [20.98%, 29.01%]       0.000
-#>      1 04.low             [-Inf, 437.2515)           25.7%   10.28% [7.46%, 13.73%]            -
+#>      4 01.high            [485.5923, Inf)            16.1%   64.89% [58.49%, 70.90%]       0.000
+#>      3 02.medium high     [454.561, 485.5923)        32.9%   39.26% [34.88%, 43.78%]       0.000
+#>      2 03.medium low      [445.921, 454.561)         10.7%   15.33% [10.25%, 21.74%]       0.280
+#>      1 04.low             [-Inf, 445.921)            40.3%   13.12% [10.52%, 16.09%]           -
 ```
 
 [`scr_claims()`](https://evandeilton.github.io/scorecraft/reference/scr_claims.md)
@@ -271,20 +271,20 @@ cl <- scr_claims(ta, claims)
 cl
 #> <scr_claims> target "churn" | objective propensity | sample 'holdout' | level 95% (one-sided) | adjustment holm | average
 #>   claim                    group                              n     rate    bound claimed       p_adj  verdict
-#>   high tier churns         high                             191    68.1%    62.3% >= 50.0%     0.0000  supported
-#>   top of the score         score >= 480                     282    59.6%    54.7% >= 60.0%     0.5833  not proven
-#>   low tier is quiet        low                              360    10.3%    13.1% <= 15.0%     0.0112  supported
+#>   high tier churns         high                             225    64.9%    59.5% >= 50.0%     0.0000  supported
+#>   top of the score         score >= 480                     297    60.3%    55.5% >= 60.0%     0.4874  not proven
+#>   low tier is quiet        low                              564    13.1%    15.6% <= 15.0%     0.2311  not proven
 #> 
-#> On 'holdout' (n = 191), rows in tier 'high' had an event rate of 68.1% (95% one-sided lower bound
-#>   62.3%); the claim 'high tier churns' (rate >= 50%) is supported.
-#> On 'holdout' (n = 282), rows with score >= 480 had an event rate of 59.6% (95% one-sided lower
-#>   bound 54.7%); the claim 'top of the score' (rate >= 60%) is not proven.
-#> On 'holdout' (n = 360), rows in tier 'low' had an event rate of 10.3% (95% one-sided upper bound
-#>   13.1%); the claim 'low tier is quiet' (rate <= 15%) is supported.
+#> On 'holdout' (n = 225), rows in tier 'high' had an event rate of 64.9% (95% one-sided lower bound
+#>   59.5%); the claim 'high tier churns' (rate >= 50%) is supported.
+#> On 'holdout' (n = 297), rows with score >= 480 had an event rate of 60.3% (95% one-sided lower
+#>   bound 55.5%); the claim 'top of the score' (rate >= 60%) is not proven.
+#> On 'holdout' (n = 564), rows in tier 'low' had an event rate of 13.1% (95% one-sided upper bound
+#>   15.6%); the claim 'low tier is quiet' (rate <= 15%) is not proven.
 ```
 
 The claim on the top of the score shows the difference between a point
-rate and a statement: the observed rate is 59.6% against a claim of 60%,
+rate and a statement: the observed rate is 60.3% against a claim of 60%,
 so the one-sided lower bound sits below the claim and the claim is not
 proven.
 
@@ -304,14 +304,14 @@ fl <- scr_claims(ta, claims, type = "floor")
 fl$table[, .(name, group, score_lo, score_hi, n, rate, bound, verdict)]
 #>                 name        group score_lo score_hi     n      rate     bound
 #>               <char>       <char>    <num>    <num> <num>     <num>     <num>
-#> 1:  high tier churns         high 489.0526 490.9360    19 0.6842105 0.4968271
-#> 2:  top of the score score >= 480 480.0000 481.7686    24 0.3750000 0.2288302
-#> 3: low tier is quiet          low 429.7253 437.2515   104 0.1153846 0.1746304
+#> 1:  high tier churns         high 485.5923 490.8050    42 0.4285714 0.3091762
+#> 2:  top of the score score >= 480 480.0000 482.2809    33 0.4545455 0.3186804
+#> 3: low tier is quiet          low 434.5589 445.9210   195 0.2256410 0.2776886
 #>       verdict
 #>        <char>
 #> 1: not proven
 #> 2: not proven
-#> 3: not proven
+#> 3:    refuted
 ```
 
 An average can be supported while its floor is not: on the tier “high”,
@@ -331,12 +331,12 @@ would be worth.
 
 op_c <- scr_operating(churn, gain_event = 100, cost_select = 20, budget = 3000)
 op_c$optimum[, .(cut, depth, n_sel, rate_sel, value, binding, shadow_price)]
-#>         cut     depth n_sel rate_sel value binding shadow_price
-#>       <num>     <num> <num>    <num> <num>  <char>        <num>
-#> 1: 493.5834 0.1071429   150     0.68  7200  budget     43.52941
+#>         cut     depth n_sel  rate_sel value binding shadow_price
+#>       <num>     <num> <num>     <num> <num>  <char>        <num>
+#> 1: 496.2872 0.1071429   150 0.7533333  8300  budget     37.14286
 ```
 
-The binding constraint is the budget, and the shadow price of 43.5 per
+The binding constraint is the budget, and the shadow price of 37.1 per
 contact is positive: the next contacts would still pay, so the budget,
 not the score, limits the campaign.
 
@@ -358,53 +358,53 @@ cx <- scr_score_cross(d_x, "credit", "churn", y_a = "default", y_b = "churned",
 cx
 #> <scr_score_cross> A "credit" (risk, higher_is_safer) | B "churn" (propensity, higher_is_riskier)
 #>   1,400 rows | outcomes: default, churned | bands: A tiers, B tiers
-#>   association (raw scores): Spearman -0.457, Kendall tau-b -0.315 | oriented to the event-rich ends: 0.457, 0.315
+#>   association (raw scores): Spearman -0.756, Kendall tau-b -0.562 | oriented to the event-rich ends: 0.756, 0.562
 #> 
 #> Share of rows
 #>   A \ B                           B1        B2        B3        B4     total
-#>   A1 very low                  15.1%     12.2%      6.4%      1.5%     35.1%
-#>   A2 low                        4.8%      5.4%      5.9%      1.5%     17.5%
-#>   A3 medium                     3.2%      8.1%      7.0%      2.6%     20.9%
-#>   A4 high                       2.4%      5.0%      6.0%      4.2%     17.6%
-#>   A5 very high                  0.3%      1.0%      3.8%      3.9%      8.9%
-#>   total                        25.7%     31.6%     29.0%     13.6%    100.0%
+#>   A1 very low                  29.6%      4.1%      6.5%      0.3%     40.4%
+#>   A2 low                        7.9%      4.4%     11.1%      1.6%     25.0%
+#>   A3 medium                     2.5%      2.0%     10.3%      4.3%     19.1%
+#>   A4 high                       0.2%      0.2%      3.1%      3.3%      6.9%
+#>   A5 very high                  0.1%      0.0%      1.9%      6.6%      8.6%
+#>   total                        40.3%     10.7%     32.9%     16.1%    100.0%
 #> 
 #> Event rate of "default"
 #>   A \ B                           B1        B2        B3        B4     total
-#>   A1 very low                   1.4%      8.2%      2.2%      4.8%      4.1%
-#>   A2 low                        9.0%      9.3%     15.9%     23.8%     12.7%
-#>   A3 medium                     6.7%     15.0%     15.3%     30.6%     15.8%
-#>   A4 high                      21.2%     21.4%     25.0%     28.8%     24.4%
-#>   A5 very high                 25.0%     28.6%     39.6%     37.0%     36.8%
-#>   total                         5.6%     12.9%     17.7%     28.3%     14.5%
+#>   A1 very low                   3.1%     17.5%      2.2%      0.0%      4.4%
+#>   A2 low                        9.0%     17.7%     11.0%     18.2%     12.0%
+#>   A3 medium                    31.4%      7.1%     18.8%     25.0%     20.6%
+#>   A4 high                      33.3%      0.0%     36.4%     30.4%     32.3%
+#>   A5 very high                100.0%         -     37.0%     41.9%     41.3%
+#>   total                         6.4%     15.3%     15.6%     32.0%     14.5%
 #> 
 #> Event rate of "churned"
 #>   A \ B                           B1        B2        B3        B4     total
-#>   A1 very low                   8.5%     17.5%     21.3%     52.4%     15.9%
-#>   A2 low                        9.0%     28.0%     30.5%     52.4%     25.7%
-#>   A3 medium                    20.0%     28.3%     36.7%     72.2%     35.3%
-#>   A4 high                       9.1%     27.1%     42.9%     67.8%     39.8%
-#>   A5 very high                 25.0%     57.1%     58.5%     77.8%     65.6%
-#>   total                        10.3%     24.8%     36.2%     68.1%     30.3%
+#>   A1 very low                   9.7%     19.3%     20.9%     50.0%     12.7%
+#>   A2 low                       19.8%     11.3%     41.9%     40.9%     29.4%
+#>   A3 medium                    31.4%     14.3%     43.1%     55.0%     41.2%
+#>   A4 high                       0.0%     33.3%     47.7%     67.4%     55.2%
+#>   A5 very high                100.0%         -     51.9%     76.3%     71.1%
+#>   total                        13.1%     15.3%     39.3%     64.9%     30.3%
 #>   B bands: B1 low, B2 medium low, B3 medium high, B4 high
 #> 
 #> Overlap (each score selects from its event-rich end)
 #>    depth  share_a  share_b       n_a       n_b      both    A only    B only  Jaccard
-#>     5.0%     5.0%     5.0%        70        70        22        48        48    0.186
-#>    10.0%    10.0%    10.0%       140       140        46        94        94    0.197
-#>    20.0%    20.0%    20.0%       280       280       132       148       148    0.308
+#>     5.0%     5.0%     5.0%        70        70        36        34        34    0.346
+#>    10.0%    10.0%    10.0%       140       140        87        53        53    0.451
+#>    20.0%    20.0%    20.0%       280       280       191        89        89    0.518
 #> 
 #> Event rate of each set (B only = swap-in, A only = swap-out)
 #>    depth outcome              A         B      both    A only    B only
-#>     5.0% churned          68.6%     74.3%     68.2%     68.8%     77.1%
-#>    10.0% churned          62.9%     67.9%     73.9%     57.4%     64.9%
-#>    20.0% churned          55.0%     60.0%     71.2%     40.5%     50.0%
-#>     5.0% default          35.7%     30.0%     40.9%     33.3%     25.0%
-#>    10.0% default          35.0%     27.1%     34.8%     35.1%     23.4%
-#>    20.0% default          32.9%     25.7%     34.1%     31.8%     18.2%
+#>     5.0% churned          72.9%     77.1%     72.2%     73.5%     82.4%
+#>    10.0% churned          70.7%     77.1%     79.3%     56.6%     73.6%
+#>    20.0% churned          61.1%     61.8%     70.2%     41.6%     43.8%
+#>     5.0% default          38.6%     40.0%     38.9%     38.2%     41.2%
+#>    10.0% default          40.7%     34.3%     40.2%     41.5%     24.5%
+#>    20.0% default          35.0%     30.0%     37.7%     29.2%     13.5%
 ```
 
-The oriented association (Spearman 0.46) is positive: the customers the
+The oriented association (Spearman 0.76) is positive: the customers the
 credit score calls risky tend to be those the churn score calls likely
 to leave. The overlap table says how far that goes at the top of each
 score, and the rates of the “A only” and “B only” sets say what changes
@@ -425,19 +425,19 @@ ms <- scr_mix_shift(credit, n_bands = 5)
 ms
 #> <scr_mix_shift> target "default" | objective risk | higher_is_safer
 #>   base 'train' | 5 bands frozen on the base | 1 comparison
-#>   holdout      rate 14.2% -> 14.5% (+0.25 pp): mix -0.32 pp, rate +0.57 pp | PSI 0.0086 (critical 0.0102)
+#>   holdout      rate 14.2% -> 14.5% (+0.25 pp): mix -0.05 pp, rate +0.30 pp | PSI 0.0003 (critical 0.0102)
 #> 
 #> Largest band effects on 'holdout' (p_adj: Holm-adjusted test of the band rate)
 #>   band score                               share               rate        mix       rate      total   p_adj
-#>      1 [-Inf, 522.3392)           20.0% -> 18.3%     38.6% -> 32.4%   -0.61 pp   -1.18 pp   -1.79 pp   0.363
-#>      3 [542.5379, 560.8667)       20.0% -> 22.6%      9.3% -> 14.5%   +0.31 pp   +1.11 pp   +1.43 pp   0.091
-#>      2 [522.3392, 542.5379)       20.0% -> 20.5%     16.6% -> 17.4%   +0.09 pp   +0.16 pp   +0.25 pp   0.942
-#>      5 [580.1514, Inf)            20.0% -> 21.0%       2.0% -> 3.1%   +0.03 pp   +0.22 pp   +0.25 pp   0.942
-#>      4 [560.8667, 580.1514)       20.0% -> 17.6%       4.8% -> 6.1%   -0.13 pp   +0.24 pp   +0.11 pp   0.942
+#>      1 [-Inf, 521.291)            20.0% -> 19.6%     41.1% -> 34.9%   -0.14 pp   -1.22 pp   -1.36 pp   0.431
+#>      3 [545.1158, 566.0878)       20.0% -> 20.0%      8.9% -> 11.8%   +0.00 pp   +0.57 pp   +0.57 pp   0.622
+#>      4 [566.0878, 588.4253)       20.0% -> 19.7%       3.8% -> 5.8%   -0.01 pp   +0.41 pp   +0.39 pp   0.622
+#>      2 [521.291, 545.1158)        20.0% -> 20.6%     16.1% -> 17.4%   +0.10 pp   +0.26 pp   +0.36 pp   0.632
+#>      5 [588.4253, Inf)            20.0% -> 20.1%       1.4% -> 2.8%   +0.00 pp   +0.28 pp   +0.29 pp   0.622
 ```
 
-Of the change of +0.25 percentage points, -0.32 come from the mix and
-+0.57 from the band rates; 0 band(s) changed their rate significantly
+Of the change of +0.25 percentage points, -0.05 come from the mix and
++0.30 from the band rates; 0 band(s) changed their rate significantly
 after the Holm adjustment, and the PSI of the band shares sits below its
 critical value. With `by`, every period is compared with the base, here
 the first month of the scored rows:
@@ -446,20 +446,20 @@ the first month of the scored rows:
 
 scr_mix_shift(credit, by = "date", n_bands = 5)$summary[
   , .(group, rate_base, rate_cmp, delta, mix_total, rate_total, psi)]
-#>         group rate_base  rate_cmp        delta    mix_total    rate_total
-#>        <char>     <num>     <num>        <num>        <num>         <num>
-#> 1: 2026-02-01 0.1414286 0.1457143  0.004285714 -0.001510965  5.796679e-03
-#> 2: 2026-03-01 0.1414286 0.1371429 -0.004285714  0.004065317 -8.351032e-03
-#> 3: 2026-04-01 0.1414286 0.1457143  0.004285714 -0.007533641  1.181935e-02
-#> 4: 2026-05-01 0.1414286 0.1400000 -0.001428571 -0.001458805  3.023312e-05
-#> 5: 2026-06-01 0.1414286 0.1500000  0.008571429 -0.005402609  1.397404e-02
+#>         group rate_base  rate_cmp        delta     mix_total    rate_total
+#>        <char>     <num>     <num>        <num>         <num>         <num>
+#> 1: 2026-02-01 0.1414286 0.1457143  0.004285714 -0.0073449377  0.0116306520
+#> 2: 2026-03-01 0.1414286 0.1371429 -0.004285714  0.0030079030 -0.0072936173
+#> 3: 2026-04-01 0.1414286 0.1457143  0.004285714 -0.0118321846  0.0161178989
+#> 4: 2026-05-01 0.1414286 0.1400000 -0.001428571 -0.0008940541 -0.0005345174
+#> 5: 2026-06-01 0.1414286 0.1500000  0.008571429 -0.0056266374  0.0141980659
 #>            psi
 #>          <num>
-#> 1: 0.018596828
-#> 2: 0.006767683
-#> 3: 0.006359954
-#> 4: 0.018513555
-#> 5: 0.009912438
+#> 1: 0.007420463
+#> 2: 0.005806838
+#> 3: 0.014827695
+#> 4: 0.003582577
+#> 5: 0.009054106
 ```
 
 ## 7. One score, many segments
@@ -481,14 +481,14 @@ sg
 #> <scr_segments> target "default" | objective risk | higher_is_safer | segments of 'ds_channel'
 #>   tolerances: AUC 0.03, offset 0.25, slope 0.25 | fewest events 20 | level 95%
 #> 
-#> Pooled: n 1,400 | rate 14.5% | AUC 0.7323 | equal AUC across 3 segments: chi-square 1.16 (df 2), p 0.5603
+#> Pooled: n 1,400 | rate 14.5% | AUC 0.7510 | equal AUC across 3 segments: chi-square 0.72 (df 2), p 0.6975
 #>   segment                n     rate AUC [lo, hi]                 PSI O/E [lo, hi]          offset slope ratio  action
-#>   APP                  701    17.1% 0.7115 [0.663, 0.760]     0.0300 1.06 [0.89, 1.24]      +0.07        0.90  shared
-#>   STORE                267    12.0% 0.7316 [0.645, 0.818]     0.0863 1.00 [0.71, 1.36]      +0.00        1.02  shared
-#>   WEB                  432    11.8% 0.7573 [0.689, 0.826]     0.0253 0.88 [0.68, 1.13]      -0.14        1.15  shared
+#>   APP                  701    17.1% 0.7341 [0.686, 0.782]     0.0245 1.06 [0.90, 1.24]      +0.07        0.91  shared
+#>   STORE                267    12.0% 0.7680 [0.686, 0.850]     0.0968 1.02 [0.72, 1.39]      +0.02        1.15  shared
+#>   WEB                  432    11.8% 0.7625 [0.693, 0.832]     0.0358 0.87 [0.67, 1.11]      -0.16        1.07  shared
 ```
 
-The test of equal AUC has a p-value of 0.56, and the O/E intervals all
+The test of equal AUC has a p-value of 0.70, and the O/E intervals all
 cover 1: the hold-out gives no reason to treat a channel apart.
 
 ## 8. Time, treatment, rules and episodes
@@ -526,13 +526,13 @@ head(scr_apply(tr, c(495, 520, 560)))
 #>    score  tier   tier_label
 #>    <num> <int>       <char>
 #> 1:   495     5 01.very high
-#> 2:   520     4      02.high
+#> 2:   520     3    03.medium
 #> 3:   560     2       04.low
 sql <- scr_sql(tr, table = "scored", dialect = "postgres")
 substr(sql[9], 1, 80)
-#> [1] "    CASE WHEN s.score IS NULL THEN NULL WHEN s.score < 505 THEN 5 WHEN s.score <"
+#> [1] "    CASE WHEN s.score IS NULL THEN NULL WHEN s.score < 500 THEN 5 WHEN s.score <"
 substr(sql[10], 1, 80)
-#> [1] "    CASE WHEN s.score IS NULL THEN NULL WHEN s.score < 505 THEN '01.very high' W"
+#> [1] "    CASE WHEN s.score IS NULL THEN NULL WHEN s.score < 500 THEN '01.very high' W"
 ```
 
 [`scr_export()`](https://evandeilton.github.io/scorecraft/reference/scr_export.md)

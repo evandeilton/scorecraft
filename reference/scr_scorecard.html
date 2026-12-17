@@ -27,7 +27,7 @@ produces points or reason codes."><meta property="og:image" content="https://eva
 
     <a class="navbar-brand me-2" href="../index.html">scorecraft</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -205,47 +205,47 @@ never seen on train, a missing value without a missing bin) gets a WOE of
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>7 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.</span>
 <span class="r-in"><span><span class="va">sc</span> <span class="op">&lt;-</span> <span class="fu">scr_scorecard</span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">sc</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;scr_scorecard&gt; target "default" | 12 variables | higher_is_safer</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;scr_scorecard&gt; target "default" | 15 variables | higher_is_safer</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   scale: 600 points at odds 50:1 (safe:event), PDO 20 | alignment regression</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   score = 489.0074 + -27.6025 * logit | base_points = 539</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   train    n 2,800   AUC 0.7935 [0.7805, 0.8150]  KS 0.4497  Gini 0.5870</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   holdout  n 1,400   AUC 0.7323 [0.6985, 0.7707]  KS 0.3555  Gini 0.4645</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   score PSI (hold-out): 0.0190 - fixed: stable | adjusted (0.0181): shift</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   score = 488.6450 + -27.7316 * logit | base_points = 539</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   train    n 2,800   AUC 0.8176 [0.7990, 0.8306]  KS 0.4958  Gini 0.6352</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   holdout  n 1,400   AUC 0.7510 [0.7154, 0.7866]  KS 0.3853  Gini 0.5021</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   score PSI (hold-out): 0.0078 - fixed: stable | adjusted (0.0181): stable</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Points (first rows)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   vl_score_01                  (-Inf;33.36]                 -1.919      61</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   vl_score_01                  (33.36;48.06]                -0.621      20</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   vl_score_01                  (-Inf;33.36]                 -1.919      64</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   vl_score_01                  (33.36;48.06]                -0.621      21</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   vl_score_01                  (48.06;53.88]                -0.429      14</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   vl_score_01                  (53.88;57.4]                  0.152      -5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   vl_score_01                  (57.4;59.75]                  0.317     -10</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   vl_score_01                  (57.4;59.75]                  0.317     -11</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   vl_score_01                  (59.75;63.94]                 0.373     -12</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   vl_score_01                  (63.94;+Inf]                  0.791     -25</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   vl_redundant                 (-Inf;42.78]                 -0.819      23</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ... (+56 rows)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   vl_score_01                  (63.94;+Inf]                  0.791     -26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   vl_redundant                 (-Inf;42.78]                 -0.819      24</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ... (+80 rows)</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">sc</span><span class="op">$</span><span class="va">points</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"variable"</span>, <span class="st">"bin"</span>, <span class="st">"woe"</span>, <span class="st">"points"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       variable           bin        woe points</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;char&gt;        &lt;char&gt;      &lt;num&gt;  &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1: vl_score_01  (-Inf;33.36] -1.9191769     61</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2: vl_score_01 (33.36;48.06] -0.6210543     20</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: vl_score_01  (-Inf;33.36] -1.9191769     64</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: vl_score_01 (33.36;48.06] -0.6210543     21</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3: vl_score_01 (48.06;53.88] -0.4290538     14</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 4: vl_score_01  (53.88;57.4]  0.1521326     -5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5: vl_score_01  (57.4;59.75]  0.3170771    -10</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5: vl_score_01  (57.4;59.75]  0.3170771    -11</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 6: vl_score_01 (59.75;63.94]  0.3727526    -12</span>
 <span class="r-in"><span><span class="va">sc</span><span class="op">$</span><span class="va">metrics</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Index: &lt;sample&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     sample       direction     n events       auc    auc_lo    auc_hi        ks</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;char&gt;          &lt;char&gt; &lt;int&gt;  &lt;int&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:   train higher_is_safer  2800    399 0.7934946 0.7804642 0.8149768 0.4497395</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2: holdout higher_is_safer  1400    203 0.7322699 0.6984546 0.7706939 0.3554864</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:   train higher_is_safer  2800    399 0.8175823 0.7989855 0.8306014 0.4958387</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: holdout higher_is_safer  1400    203 0.7510278 0.7154129 0.7866212 0.3853023</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        ks_lo     ks_hi      gini   gini_lo   gini_hi n_boot level</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        &lt;num&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;  &lt;int&gt; &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 0.4304692 0.4985434 0.5869891 0.5609285 0.6299536     20  0.95</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 0.3326772 0.4394326 0.4645398 0.3969091 0.5413877     20  0.95</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 0.4620737 0.5179954 0.6351645 0.5979710 0.6612029     20  0.95</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 0.3490710 0.4740198 0.5020556 0.4308258 0.5732424     20  0.95</span>
 <span class="r-in"><span><span class="va">sc</span><span class="op">$</span><span class="va">alignment</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;scr_align&gt; 600 points at odds 50:1 (safe:event), PDO 20 | higher_is_safer</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   factor = 28.853901 | offset = 487.122876</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   calibration: ln(odds) = 0.065313 + -0.956631 * raw  (adj. R2 = 0.9858, 10 bands)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   score = 489.007401 + -27.602523 * raw</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   calibration: ln(odds) = 0.052753 + -0.961105 * raw  (adj. R2 = 0.9880, 10 bands)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   score = 488.645008 + -27.731628 * raw</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

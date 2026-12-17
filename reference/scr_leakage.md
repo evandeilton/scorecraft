@@ -52,5 +52,5 @@ scr_leakage(res)
 #> 
 #> Barred for IV above the ceiling: 0
 #> 
-#> Approved with IV >= 0.50: 0 of 12
+#> Approved with IV >= 0.50: 0 of 15
 ```

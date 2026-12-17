@@ -58,7 +58,7 @@ res <- scr_select(d, "default", config = cfg, date_col = "ref_date")
 sc <- scr_scorecard(res)
 gr <- scr_grades(sc, scr_calibrate(sc, target = 0.06), n_grades = 7, min_defaults = 10)
 predict(gr, score = c(480, 560, 640))
-#> [1] 4 2 1
+#> [1] 5 2 1
 predict(gr, score = c(480, 560, 640), type = "pd")
-#> [1] 0.300491082 0.026146407 0.001675214
+#> [1] 0.291952412 0.025123449 0.001608091
 ```

@@ -68,9 +68,9 @@ sc <- scr_scorecard(res)
 scr_reasons(sc, head(scr_demo, 5), k = 3)
 #>        reason_1 shortfall_1     reason_2 shortfall_2     reason_3 shortfall_3
 #>          <char>       <num>       <char>       <num>       <char>       <num>
-#> 1:  vl_score_01    29.83250 vl_redundant   15.813571  vl_score_05   10.277500
-#> 2:  vl_score_04    10.52429      vl_late    5.731429   ds_channel    5.387857
-#> 3:      vl_late    14.73143  vl_score_01    9.832500  vl_score_07    7.605357
-#> 4:    ds_region    14.61429      ds_band   13.170357 vl_redundant   11.813571
-#> 5: vl_redundant    23.81357  vl_score_05   10.277500  vl_score_01    9.832500
+#> 1:  vl_score_01    31.03821 vl_redundant   16.972143  vl_score_05   11.621071
+#> 2:  vl_score_04    10.53643      vl_late    5.779643   ds_channel    5.387857
+#> 3:  vl_score_03    21.45464      vl_late   14.779643  vl_score_08   12.234643
+#> 4:    ds_region    16.02071      ds_band   14.900357 vl_redundant   11.972143
+#> 5: vl_redundant    24.97214  vl_score_08   12.234643  vl_score_05   11.621071
 ```

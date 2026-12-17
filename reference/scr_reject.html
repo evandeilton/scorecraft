@@ -21,7 +21,7 @@ no single number is fabricated."><meta property="og:image" content="https://evan
 
     <a class="navbar-brand me-2" href="../index.html">scorecraft</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -145,17 +145,17 @@ the whole <code>population</code> as without an outcome beyond the development s
 <span class="r-out co"><span class="r-pr">#&gt;</span>   implied rate if the population without outcome is 2x worse: 14.50%</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   implied rate if the population without outcome is 4x worse: 14.50%</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   implied rate if the population without outcome is 8x worse: 14.50%</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   bands with weak coverage: (595, Inf] (few_events), (580,595] (few_events), (571,580] (few_events), (561,571] (few_events), (552,561] (few_events), (543,552] (few_events), (533,543] (few_events)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   bands with weak coverage: (605, Inf] (few_events), (588,605] (few_events), (577,588] (few_events), (566,577] (few_events), (555,566] (few_events), (545,555] (few_events), (521,534] (few_events)</span>
 <span class="r-in"><span><span class="co"># with a through-the-door population: rows with an outcome are the hold-out</span></span></span>
 <span class="r-in"><span><span class="va">acc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">scr_demo</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">res</span><span class="op">$</span><span class="va">split</span><span class="op">$</span><span class="va">holdout_idx</span></span></span>
 <span class="r-in"><span><span class="fu">scr_reject</span><span class="op">(</span><span class="va">sc</span>, population <span class="op">=</span> <span class="va">scr_demo</span>, accepted <span class="op">=</span> <span class="va">acc</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;scr_reject&gt; target "default" | multipliers 2x, 4x, 8x</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   The full population has 4,200 rows, of which 1,400 (33.3%) have an observed outcome. The rest enter only the sensitivity band, under declared multipliers.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   observed event rate: 14.50%</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   implied rate if the population without outcome is 2x worse: 24.33%</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   implied rate if the population without outcome is 4x worse: 39.97%</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   implied rate if the population without outcome is 8x worse: 54.56%</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   bands with weak coverage: (595, Inf] (few_events), (580,595] (few_events), (571,580] (few_events), (561,571] (few_events), (552,561] (few_events), (543,552] (few_events), (533,543] (few_events)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   implied rate if the population without outcome is 2x worse: 24.02%</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   implied rate if the population without outcome is 4x worse: 38.13%</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   implied rate if the population without outcome is 8x worse: 53.26%</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   bands with weak coverage: (605, Inf] (few_events), (588,605] (few_events), (577,588] (few_events), (566,577] (few_events), (555,566] (few_events), (545,555] (few_events), (521,534] (few_events)</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

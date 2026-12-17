@@ -17,7 +17,7 @@ that)."><meta property="og:image" content="https://evandeilton.github.io/scorecr
 
     <a class="navbar-brand me-2" href="../index.html">scorecraft</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -435,31 +435,31 @@ the tiers in production.</p>
 <span class="r-in"><span><span class="va">tr</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;scr_study_tiers&gt; target "default" | measure risk | higher_is_safer</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   optimal (deviance) | 5 tiers requested, 5 achieved | fitted on 'train'</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   cuts: 507.2209, 529.6652, 547.8369, 567.4784</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   cuts: 499.4756, 515.3074, 541.1000, 567.2144</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   sample             n    events     rate     IV     PSI  tiers  monotone  distinct</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   train          2,800       399   14.25%  1.260       -      5       yes       yes</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   holdout        1,400       203   14.50%  0.684  0.0033      5       yes        no</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   train          2,800       399   14.25%  1.522       -      5       yes       yes</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   holdout        1,400       203   14.50%  0.848  0.0017      5       yes        no</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Tiers on 'holdout' (event-richest first)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   tier label              score                        pct     rate [95% CI]               p_adj</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      5 01.very high       [-Inf, 507.2209)            9.7%   35.29% [27.64%, 43.57%]       0.048</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      4 02.high            [507.2209, 529.6652)       16.6%   25.00% [19.76%, 30.86%]       0.024</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      3 03.medium          [529.6652, 547.8369)       18.5%   15.83% [11.77%, 20.64%]       0.102</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      2 04.low             [547.8369, 567.4784)       22.9%   11.84% [8.65%, 15.71%]        0.000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      1 05.very low        [567.4784, Inf)            32.3%    3.98% [2.46%, 6.09%]             -</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      5 01.very high       [-Inf, 499.4756)            8.6%   41.32% [32.84%, 50.22%]       0.109</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      4 02.high            [499.4756, 515.3074)        7.1%   32.32% [23.72%, 41.94%]       0.017</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      3 03.medium          [515.3074, 541.1)          19.9%   19.71% [15.37%, 24.68%]       0.017</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      2 04.low             [541.1, 567.2144)          25.4%   12.08% [9.00%, 15.77%]        0.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      1 05.very low        [567.2144, Inf)            38.9%    4.22% [2.77%, 6.16%]             -</span>
 <span class="r-in"><span><span class="va">tr</span><span class="op">$</span><span class="va">table</span><span class="op">[</span><span class="va">sample</span> <span class="op">==</span> <span class="st">"holdout"</span>, <span class="fu">.</span><span class="op">(</span><span class="va">tier</span>, <span class="va">label</span>, <span class="va">score_lo</span>, <span class="va">score_hi</span>, <span class="va">pct</span>, <span class="va">rate</span><span class="op">)</span><span class="op">]</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     tier     label score_lo score_hi        pct       rate</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;int&gt;    &lt;char&gt;    &lt;num&gt;    &lt;num&gt;      &lt;num&gt;      &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:     5 very high     -Inf 507.2209 0.09714286 0.35294118</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2:     4      high 507.2209 529.6652 0.16571429 0.25000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3:     3    medium 529.6652 547.8369 0.18500000 0.15830116</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4:     2       low 547.8369 567.4784 0.22928571 0.11838006</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5:     1  very low 567.4784      Inf 0.32285714 0.03982301</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:     5 very high     -Inf 499.4756 0.08642857 0.41322314</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2:     4      high 499.4756 515.3074 0.07071429 0.32323232</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3:     3    medium 515.3074 541.1000 0.19928571 0.19713262</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4:     2       low 541.1000 567.2144 0.25428571 0.12078652</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5:     1  very low 567.2144      Inf 0.38928571 0.04220183</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># policy cuts on round numbers, and the tiers assigned to new scores</span></span></span>
 <span class="r-in"><span><span class="va">tr10</span> <span class="op">&lt;-</span> <span class="fu">scr_tiers</span><span class="op">(</span><span class="va">sc</span>, n_tiers <span class="op">=</span> <span class="fl">3</span>, round_to <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">tr10</span><span class="op">$</span><span class="va">cuts</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 510 550</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 520 560</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="scr_apply.html">scr_apply</a></span><span class="op">(</span><span class="va">tr10</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">480</span>, <span class="fl">530</span>, <span class="fl">600</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    score  tier tier_label</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;num&gt; &lt;int&gt;     &lt;char&gt;</span>
@@ -471,12 +471,12 @@ the tiers in production.</p>
 <span class="r-in"><span><span class="fu">scr_tiers</span><span class="op">(</span><span class="va">sc</span>, method <span class="op">=</span> <span class="st">"anchored"</span>, anchors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.08</span>, <span class="st">"overall"</span>, <span class="fl">0.25</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="va">summary</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     sample     n events   rate n_tiers monotone all_distinct        iv</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;char&gt; &lt;num&gt;  &lt;num&gt;  &lt;num&gt;   &lt;int&gt;   &lt;lgcl&gt;       &lt;lgcl&gt;     &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:   train  2800    399 0.1425       4     TRUE         TRUE 1.1327959</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2: holdout  1400    203 0.1450       4     TRUE        FALSE 0.6768659</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            psi</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:          NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 0.004264501</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:   train  2800    399 0.1425       4     TRUE         TRUE 1.4042585</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: holdout  1400    203 0.1450       4     TRUE        FALSE 0.7824733</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>             psi</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           &lt;num&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:           NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 0.0002742242</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

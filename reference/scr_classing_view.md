@@ -57,8 +57,8 @@ scr_classing_view(lab)
 #>   vl_score_01                  optimal      7    0.3850    0.2862  0.0030 ACCEPTABLE  yes
 #>   vl_score_02                  optimal      7    0.1722    0.1111  0.0079 ACCEPTABLE  yes
 #>   vl_score_05                  optimal      5    0.0376    0.0289  0.0024 ACCEPTABLE  yes
-#>   vl_score_10                  optimal      3    0.0294    0.0432  0.0024 ACCEPTABLE  yes
-#>   vl_hist_01                   optimal      3    0.0027    0.0158  0.0012 REVIEW      -
+#>   vl_score_10                  optimal      7    0.0461    0.0385  0.0063 ACCEPTABLE  yes
+#>   vl_hist_01                   optimal      4    0.0160    0.0179  0.0075 REVIEW      -
 #>   vl_hist_01__sp               optimal      2    0.0325    0.0069  0.0017 REVIEW      -
 scr_classing_view(lab, "ds_region")
 #> <scr_classing> ds_region (categorical) | current: optimal (jedi) | 5 bins | train IV 0.0850, hold-out IV 0.0971 (ratio 1.14)

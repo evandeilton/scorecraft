@@ -103,27 +103,29 @@ m <- scr_lgd(wo, drivers = c("product", "ltv", "prior_dpd_max", "months_on_book"
 m
 #> <scr_lgd> 885 defaults | train 620 / hold-out 265 (cohort split after 2024-01-01) | cure rate 37.5%
 #>   cure stage: prior_dpd_max, months_on_book, region | severity stage (fractional_logit): product, prior_dpd_max, months_on_book | LGD of a cure 4.5%
-#>   train    n 620   RMSE 0.2731  R2 0.241  Spearman 0.474  gAUC 0.672 [0.657, 0.686]  LCR 0.404
-#>   holdout  n 265   RMSE 0.2655  R2 0.276  Spearman 0.535  gAUC 0.692 [0.643, 0.725]  LCR 0.461
-#>   pools 2 | downturn type1 (provisional) | floor not applied
+#>   train    n 620   RMSE 0.2719  R2 0.248  Spearman 0.478  gAUC 0.674 [0.658, 0.689]  LCR 0.417
+#>   holdout  n 265   RMSE 0.2643  R2 0.282  Spearman 0.536  gAUC 0.694 [0.649, 0.723]  LCR 0.430
+#>   pools 3 | downturn type1 (provisional) | floor not applied
 #>   pool   n     pred        LRA     LRA ew   MoC C    LGD DT   floor    final
-#>   1    274    0.276     27.5%     23.1%   0.023     44.8%   0.000     44.8%
-#>   2    346    0.486     49.8%     39.8%   0.030     67.8%   0.000     67.8%
+#>   1    181    0.235     23.6%     21.2%   0.026     41.1%   0.000     41.1%
+#>   2    262    0.390     38.1%     35.0%   0.028     55.9%   0.000     55.9%
+#>   3    177    0.566     59.4%     43.1%   0.044     78.8%   0.000     78.8%
 m$pools[, c("pool", "n", "lra", "lra_ew", "moc_c", "lgd_dt")]
 #>     pool     n       lra    lra_ew      moc_c    lgd_dt
 #>    <int> <int>     <num>     <num>      <num>     <num>
-#> 1:     1   274 0.2749072 0.2306159 0.02281440 0.4477216
-#> 2:     2   346 0.4981165 0.3976181 0.02981538 0.6779319
+#> 1:     1   181 0.2355183 0.2123429 0.02597508 0.4114934
+#> 2:     2   262 0.3810237 0.3500046 0.02793099 0.5589547
+#> 3:     3   177 0.5944400 0.4310525 0.04356159 0.7880016
 m$metrics
 #> Index: <sample>
 #>     sample     n      rmse       mae        r2  spearman  somers_d      gauc
 #>     <char> <int>     <num>     <num>     <num>     <num>     <num>     <num>
-#> 1:   train   620 0.2730991 0.2445973 0.2409744 0.4735509 0.3448747 0.6724373
-#> 2: holdout   265 0.2654505 0.2349879 0.2755250 0.5354532 0.3845626 0.6922813
+#> 1:   train   620 0.2718613 0.2415869 0.2478396 0.4781675 0.3486841 0.6743421
+#> 2: holdout   265 0.2643121 0.2328817 0.2817257 0.5363630 0.3887364 0.6943682
 #>          lcr somers_lo somers_hi   gauc_lo   gauc_hi    lcr_lo    lcr_hi n_boot
 #>        <num>     <num>     <num>     <num>     <num>     <num>     <num>  <int>
-#> 1: 0.4035700 0.3135950 0.3718745 0.6567975 0.6859372 0.3179687 0.5082245     20
-#> 2: 0.4614724 0.2859867 0.4498315 0.6429934 0.7249157 0.3625864 0.5495005     20
+#> 1: 0.4166215 0.3158309 0.3779374 0.6579155 0.6889687 0.3339503 0.5176504     20
+#> 2: 0.4299036 0.2988095 0.4464613 0.6494048 0.7232306 0.2929078 0.5155600     20
 #>    level
 #>    <num>
 #> 1:  0.95

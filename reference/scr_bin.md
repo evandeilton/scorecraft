@@ -73,25 +73,23 @@ sp <- scr_split(scr_demo, "default", date_col = "ref_date", drop = "id")
 bn <- scr_bin(scr_triage(sp, cfg), cfg)
 #> Warning: 7 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.
 bn
-#> <scr_bins> 37 binned | screening 19 | hold-out 16 | pruning 12 | pool 12
-#>   screening: IV_BELOW_MIN               13
-#>   screening: IV_BELOW_MIN;NOT_MONOTONIC 4
-#>   screening: NOT_MONOTONIC              1
+#> <scr_bins> 37 binned | screening 22 | hold-out 19 | pruning 15 | pool 15
+#>   screening: IV_BELOW_MIN               15
 head(bn$holdout)
 #>         feature iv_train_bins iv_holdout  iv_ratio         psi psi_flag
 #>          <char>         <num>      <num>     <num>       <num>   <char>
 #> 1:  vl_score_01    0.38498373 0.28622340 0.7434688 0.002979283   stable
 #> 2: vl_redundant    0.17892419 0.11464995 0.6407739 0.006635318   stable
 #> 3:  vl_score_02    0.17217843 0.11109270 0.6452184 0.007853749   stable
-#> 4:  vl_score_04    0.12534567 0.13524382 1.0789669 0.003063543   stable
-#> 5:    ds_region    0.08497314 0.09714339 1.1432247 0.006365199   stable
-#> 6:      ds_band    0.07980052 0.07804157 0.9779582 0.001317467   stable
+#> 4:  vl_score_03    0.12780482 0.09368258 0.7330129 0.007906538   stable
+#> 5:  vl_score_04    0.12534567 0.13524382 1.0789669 0.003063543   stable
+#> 6:    ds_region    0.08497314 0.09714339 1.1432247 0.006365199   stable
 #>    psi_critical psi_flag_adjusted pct_unbinned holdout_ok holdout_reason
 #>           <num>            <char>        <num>     <lgcl>         <char>
-#> 1:  0.013490986            stable            0       TRUE             OK
-#> 2:  0.013490986            stable            0       TRUE             OK
-#> 3:  0.013490986            stable            0       TRUE             OK
-#> 4:  0.013490986            stable            0       TRUE             OK
-#> 5:  0.010165424            stable            0       TRUE             OK
-#> 6:  0.008372923            stable            0       TRUE             OK
+#> 1:   0.01349099            stable            0       TRUE             OK
+#> 2:   0.01349099            stable            0       TRUE             OK
+#> 3:   0.01349099            stable            0       TRUE             OK
+#> 4:   0.01349099            stable            0       TRUE             OK
+#> 5:   0.01349099            stable            0       TRUE             OK
+#> 6:   0.01016542            stable            0       TRUE             OK
 ```

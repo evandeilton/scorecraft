@@ -19,7 +19,7 @@ scr_pd_pit_ttc() before the floor (rho and z required)."><meta property="og:imag
 
     <a class="navbar-brand me-2" href="../index.html">scorecraft</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -151,38 +151,38 @@ Also <code>params_modified</code>, <code>repairs</code>, <code>dr</code>, <code>
 <span class="r-in"><span><span class="va">pd</span> <span class="op">&lt;-</span> <span class="fu">scr_pd</span><span class="op">(</span><span class="va">gr</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">pd</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;scr_pd&gt; target "default" | bcb | retail_other | floor 0.05% | 4 grades | ttc</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   calibration: scorecard alignment | grades: geometric, PD source lra | HHI 0.298</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   calibration: scorecard alignment | grades: geometric, PD source lra | HHI 0.292</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   grade  score_lo  score_hi      n    pd_be   moc_a   moc_b   moc_c   pd_moc pd_final floor</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   1        564.93       Inf    492    4.07%     0.0     0.0   146.4    5.53%    5.53%      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   2        536.24    564.93    464   13.36%     0.0     0.0   259.8   15.96%   15.96%      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   3        501.71    536.24    341   24.34%     0.0     0.0   382.2   28.16%   28.16%      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   4          -Inf    501.71    103   36.89%     0.0     0.0   782.0   44.71%   44.71%      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   portfolio: PD_BE 14.500% | MoC 288.2 bp (A/B/C in bp) | PD_final 17.382% | 0.0% of obligors at the floor</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   1        571.39       Inf    484    3.72%     0.0     0.0   141.5    5.13%    5.13%      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   2        538.84    571.39    455   11.87%     0.0     0.0   249.4   14.36%   14.36%      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   3        498.99    538.84    343   23.62%     0.0     0.0   377.2   27.39%   27.39%      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   4          -Inf    498.99    118   42.37%     0.0     0.0   748.2   49.86%   49.86%      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   portfolio: PD_BE 14.500% | MoC 285.4 bp (A/B/C in bp) | PD_final 17.354% | 0.0% of obligors at the floor</span>
 <span class="r-in"><span><span class="va">pd</span><span class="op">$</span><span class="va">table</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"grade"</span>, <span class="st">"pd_be"</span>, <span class="st">"moc_c"</span>, <span class="st">"pd_final"</span>, <span class="st">"floor_applied"</span><span class="op">)</span><span class="op">]</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    grade      pd_be      moc_c  pd_final floor_applied</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;int&gt;      &lt;num&gt;      &lt;num&gt;     &lt;num&gt;        &lt;lgcl&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:     1 0.04065041 0.01464420 0.0552946         FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2:     2 0.13362069 0.02598120 0.1596019         FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3:     3 0.24340176 0.03822474 0.2816265         FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4:     4 0.36893204 0.07820237 0.4471344         FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    grade      pd_be      moc_c   pd_final floor_applied</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;int&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt;        &lt;lgcl&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:     1 0.03719008 0.01414778 0.05133787         FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2:     2 0.11868132 0.02493901 0.14362033         FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3:     3 0.23615160 0.03772066 0.27387226         FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4:     4 0.42372881 0.07482448 0.49855329         FALSE</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">pd</span>, score <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">480</span>, <span class="fl">560</span>, <span class="fl">640</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"pd_final"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.4471344 0.1596019 0.0552946</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.49855329 0.14362033 0.05133787</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="scr_apply.html">scr_apply</a></span><span class="op">(</span><span class="va">pd</span>, <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">scr_demo</span>, <span class="fl">5</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       score score_points grade         pd     pd_be  pd_final</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;num&gt;        &lt;num&gt; &lt;int&gt;      &lt;num&gt;     &lt;num&gt;     &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 547.0411          548     2 0.11139143 0.1336207 0.1596019</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 564.0232          564     2 0.06506060 0.1336207 0.1596019</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3: 559.6272          560     2 0.07496504 0.1336207 0.1596019</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4: 503.9151          503     3 0.35847812 0.2434018 0.2816265</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5: 528.0718          528     3 0.19479017 0.2434018 0.2816265</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       score score_points grade         pd      pd_be   pd_final</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;num&gt;        &lt;num&gt; &lt;int&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 574.7757          575     1 0.04574650 0.03719008 0.05133787</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 573.1302          574     1 0.04830138 0.03719008 0.05133787</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3: 519.5645          521     3 0.24520671 0.23615160 0.27387226</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4: 505.8953          505     3 0.34285412 0.23615160 0.27387226</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5: 512.6283          511     3 0.29235968 0.23615160 0.27387226</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="fu"><a href="scr_sql.html">scr_sql</a></span><span class="op">(</span><span class="va">pd</span><span class="op">)</span>, <span class="fl">8</span><span class="op">)</span>, sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> )</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> -- Block 4: rating grade and final PD from the score cut points (4 grades, higher_is_safer)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> SELECT</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     s.*,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     CASE WHEN score &lt;= 501.71486703524516 THEN 4 WHEN score &lt;= 536.239821345177 THEN 3 WHEN score &lt;= 564.92726870519925 THEN 2 ELSE 1 END AS grade,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     CASE WHEN score &lt;= 501.71486703524516 THEN 0.44713440548265204 WHEN score &lt;= 536.239821345177 THEN 0.28162650370252373 WHEN score &lt;= 564.92726870519925 THEN 0.15960188673499809 ELSE 0.055294604759352231 END AS pd_final</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     CASE WHEN score &lt;= 498.99498737589823 THEN 4 WHEN score &lt;= 538.83806432969845 THEN 3 WHEN score &lt;= 571.38685357620523 THEN 2 ELSE 1 END AS grade,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     CASE WHEN score &lt;= 498.99498737589823 THEN 0.49855329304316892 WHEN score &lt;= 538.83806432969845 THEN 0.27387225905394147 WHEN score &lt;= 571.38685357620523 THEN 0.14362032975313455 ELSE 0.051337866793868737 END AS pd_final</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> FROM score_scr s;</span>
 </code></pre></div>
     </div>

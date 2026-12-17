@@ -9,7 +9,7 @@ target), in parallel by column, and applies in sequence:"><meta property="og:ima
 
     <a class="navbar-brand me-2" href="../index.html">scorecraft</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -124,27 +124,25 @@ worker and the fits are merged. The result is identical to the serial one
 <span class="r-in"><span><span class="va">bn</span> <span class="op">&lt;-</span> <span class="fu">scr_bin</span><span class="op">(</span><span class="fu"><a href="scr_triage.html">scr_triage</a></span><span class="op">(</span><span class="va">sp</span>, <span class="va">cfg</span><span class="op">)</span>, <span class="va">cfg</span><span class="op">)</span></span></span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>7 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.</span>
 <span class="r-in"><span><span class="va">bn</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;scr_bins&gt; 37 binned | screening 19 | hold-out 16 | pruning 12 | pool 12</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   screening: IV_BELOW_MIN               13</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   screening: IV_BELOW_MIN;NOT_MONOTONIC 4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   screening: NOT_MONOTONIC              1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;scr_bins&gt; 37 binned | screening 22 | hold-out 19 | pruning 15 | pool 15</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   screening: IV_BELOW_MIN               15</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">bn</span><span class="op">$</span><span class="va">holdout</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         feature iv_train_bins iv_holdout  iv_ratio         psi psi_flag</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>          &lt;char&gt;         &lt;num&gt;      &lt;num&gt;     &lt;num&gt;       &lt;num&gt;   &lt;char&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1:  vl_score_01    0.38498373 0.28622340 0.7434688 0.002979283   stable</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2: vl_redundant    0.17892419 0.11464995 0.6407739 0.006635318   stable</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3:  vl_score_02    0.17217843 0.11109270 0.6452184 0.007853749   stable</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4:  vl_score_04    0.12534567 0.13524382 1.0789669 0.003063543   stable</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5:    ds_region    0.08497314 0.09714339 1.1432247 0.006365199   stable</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6:      ds_band    0.07980052 0.07804157 0.9779582 0.001317467   stable</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4:  vl_score_03    0.12780482 0.09368258 0.7330129 0.007906538   stable</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5:  vl_score_04    0.12534567 0.13524382 1.0789669 0.003063543   stable</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6:    ds_region    0.08497314 0.09714339 1.1432247 0.006365199   stable</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    psi_critical psi_flag_adjusted pct_unbinned holdout_ok holdout_reason</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>           &lt;num&gt;            &lt;char&gt;        &lt;num&gt;     &lt;lgcl&gt;         &lt;char&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:  0.013490986            stable            0       TRUE             OK</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2:  0.013490986            stable            0       TRUE             OK</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3:  0.013490986            stable            0       TRUE             OK</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4:  0.013490986            stable            0       TRUE             OK</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5:  0.010165424            stable            0       TRUE             OK</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6:  0.008372923            stable            0       TRUE             OK</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:   0.01349099            stable            0       TRUE             OK</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2:   0.01349099            stable            0       TRUE             OK</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3:   0.01349099            stable            0       TRUE             OK</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4:   0.01349099            stable            0       TRUE             OK</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5:   0.01349099            stable            0       TRUE             OK</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6:   0.01016542            stable            0       TRUE             OK</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

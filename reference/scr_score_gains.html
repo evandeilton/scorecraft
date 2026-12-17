@@ -15,7 +15,7 @@ frozen to the other samples."><meta property="og:image" content="https://evandei
 
     <a class="navbar-brand me-2" href="../index.html">scorecraft</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -122,28 +122,28 @@ and its slope against <code>mean_score</code> can be read against <code>log(2) /
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>7 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.</span>
 <span class="r-in"><span><span class="va">sc</span> <span class="op">&lt;-</span> <span class="fu"><a href="scr_scorecard.html">scr_scorecard</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">scr_score_gains</span><span class="op">(</span><span class="va">sc</span>, <span class="st">"holdout"</span><span class="op">)</span><span class="op">[</span>, <span class="fu">.</span><span class="op">(</span><span class="va">band</span>, <span class="va">n</span>, <span class="va">event_rate</span>, <span class="va">min_score</span>, <span class="va">max_score</span>, <span class="va">ks</span><span class="op">)</span><span class="op">]</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           band     n event_rate min_score max_score        ks</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;char&gt; &lt;int&gt;      &lt;num&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1: [-Inf,507]   137 0.35036496  449.7502  507.2239 0.1621007</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2:  (507,522]   119 0.29411765  507.4651  522.1398 0.2643390</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  3:  (522,533]   161 0.19254658  522.4387  533.4276 0.3084435</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4:  (533,543]   126 0.15079365  533.6644  542.5301 0.3126494</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  5:  (543,552]   154 0.16233766  542.5402  551.5515 0.3280327</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  6:  (552,561]   162 0.12962963  551.6006  560.4056 0.3136865</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  7:  (561,571]   131 0.06870229  560.8635  570.9670 0.2561000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  8:  (571,580]   116 0.05172414  571.1211  580.1179 0.1937603</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  9:  (580,595]   122 0.03278689  580.2739  594.7186 0.1148849</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10: (595, Inf]   172 0.02906977  594.9200  659.7167 0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           band     n event_rate min_score max_score         ks</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;char&gt; &lt;int&gt;      &lt;num&gt;     &lt;num&gt;     &lt;num&gt;      &lt;num&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1: [-Inf,505]   147 0.40136054  437.0127  504.7228 0.21712327</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2:  (505,521]   128 0.28906250  504.7679  521.2649 0.32336589</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3:  (521,534]   119 0.15126050  521.3224  533.6770 0.32765823</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4:  (534,545]   169 0.18934911  533.7693  545.0278 0.37084090</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  5:  (545,555]   143 0.11888112  545.1364  555.1966 0.34932158</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  6:  (555,566]   137 0.11678832  555.2721  565.8833 0.32705327</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  7:  (566,577]   141 0.07092199  566.1192  576.6786 0.26687408</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  8:  (577,588]   135 0.04444444  577.0280  588.2823 0.18866131</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  9:  (588,605]   136 0.02941176  588.5187  605.4011 0.09809005</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10: (605, Inf]   145 0.02758621  605.6319  667.3789 0.00000000</span>
 <span class="r-in"><span><span class="fu"><a href="scr_score_metrics.html">scr_score_metrics</a></span><span class="op">(</span><span class="va">sc</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Index: &lt;sample&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     sample       direction     n events       auc    auc_lo    auc_hi        ks</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;char&gt;          &lt;char&gt; &lt;int&gt;  &lt;int&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:   train higher_is_safer  2800    399 0.7934946 0.7804642 0.8149768 0.4497395</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2: holdout higher_is_safer  1400    203 0.7322699 0.6984546 0.7706939 0.3554864</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:   train higher_is_safer  2800    399 0.8175823 0.7989855 0.8306014 0.4958387</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: holdout higher_is_safer  1400    203 0.7510278 0.7154129 0.7866212 0.3853023</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        ks_lo     ks_hi      gini   gini_lo   gini_hi n_boot level</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        &lt;num&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;  &lt;int&gt; &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 0.4304692 0.4985434 0.5869891 0.5609285 0.6299536     20  0.95</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 0.3326772 0.4394326 0.4645398 0.3969091 0.5413877     20  0.95</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 0.4620737 0.5179954 0.6351645 0.5979710 0.6612029     20  0.95</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 0.3490710 0.4740198 0.5020556 0.4308258 0.5732424     20  0.95</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

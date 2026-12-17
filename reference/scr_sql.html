@@ -9,7 +9,7 @@ variables (or those of the scorecard), in blocks in this order:"><meta property=
 
     <a class="navbar-brand me-2" href="../index.html">scorecraft</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -248,8 +248,8 @@ intervals and never get a prefix.</p>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>7 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu">scr_sql</span><span class="op">(</span><span class="va">res</span>, table <span class="op">=</span> <span class="st">"prd.customers"</span>, dialect <span class="op">=</span> <span class="st">"databricks"</span><span class="op">)</span>, <span class="fl">20</span><span class="op">)</span>, sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> -- =============================================================</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> -- scorecraft | target: default | 12 approved variables | dialect: databricks</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> -- Generated on 2026-12-09 21:04:13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> -- scorecraft | target: default | 15 approved variables | dialect: databricks</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> -- Generated on 2026-12-17 13:38:30</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> -- Block 1 (CTE base_scr): Stage 1 pre-processing - imputation of missing</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> --   and sentinel values by the TRAINING median, special-population flags.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> -- Block 2: WOE/BIN transformation emitted by OptimalBinningWoE::obwoe_sql().</span>
@@ -259,26 +259,26 @@ intervals and never get a prefix.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   SELECT</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     CASE WHEN vl_score_01 IS NULL OR vl_score_01 IN (-999) THEN 52.75 ELSE vl_score_01 END AS vl_score_01,</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     CASE WHEN vl_redundant IS NULL OR vl_redundant IN (-999) THEN 55.93 ELSE vl_redundant END AS vl_redundant,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     CASE WHEN vl_score_03 IS NULL OR vl_score_03 IN (-999) THEN 58.37 ELSE vl_score_03 END AS vl_score_03,</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     CASE WHEN vl_score_04 IS NULL OR vl_score_04 IN (-999) THEN 61.835 ELSE vl_score_04 END AS vl_score_04,</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     COALESCE(ds_band, 'MISSING') AS ds_band,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     CASE WHEN vl_late IS NULL OR vl_late IN (-999) THEN 0.0065000000000000006 ELSE vl_late END AS vl_late,</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     COALESCE(ds_region, 'MISSING') AS ds_region,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     CASE WHEN vl_late IS NULL OR vl_late IN (-999) THEN 0.0065000000000000006 ELSE vl_late END AS vl_late,</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     CASE WHEN vl_score_06 IS NULL OR vl_score_06 IN (-999) THEN 67.815 ELSE vl_score_06 END AS vl_score_06,</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     CASE WHEN vl_score_05 IS NULL OR vl_score_05 IN (-999) THEN 65.425000000000011 ELSE vl_score_05 END AS vl_score_05,</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     CASE WHEN vl_score_07 IS NULL OR vl_score_07 IN (-999) THEN 71.16 ELSE vl_score_07 END AS vl_score_07,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     COALESCE(ds_channel, 'MISSING') AS ds_channel,</span>
 <span class="r-in"><span><span class="va">sc</span> <span class="op">&lt;-</span> <span class="fu"><a href="scr_scorecard.html">scr_scorecard</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="fu">scr_sql</span><span class="op">(</span><span class="va">sc</span><span class="op">)</span>, <span class="fl">12</span><span class="op">)</span>, sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       CASE vl_score_04_idx WHEN 1 THEN 28 WHEN 2 THEN 10 WHEN 3 THEN 3 WHEN 4 THEN -4 WHEN 5 THEN -6 WHEN 6 THEN -9 WHEN 7 THEN -17 ELSE 0 END AS vl_score_04_points,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       CASE ds_band_idx WHEN 1 THEN 14 WHEN 2 THEN 3 WHEN 3 THEN 0 WHEN 4 THEN -12 ELSE 0 END AS ds_band_points,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       CASE vl_late_idx WHEN 1 THEN 16 WHEN 2 THEN 8 WHEN 3 THEN 6 WHEN 4 THEN 5 WHEN 5 THEN -5 WHEN 6 THEN -9 WHEN 7 THEN -14 ELSE 0 END AS vl_late_points,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       CASE ds_region_idx WHEN 1 THEN 10 WHEN 2 THEN 4 WHEN 3 THEN 0 WHEN 4 THEN -14 WHEN 5 THEN -17 ELSE 0 END AS ds_region_points,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       CASE vl_score_06_idx WHEN 1 THEN 9 WHEN 2 THEN 4 WHEN 3 THEN 0 WHEN 4 THEN -4 WHEN 5 THEN -5 WHEN 6 THEN -5 WHEN 7 THEN -14 ELSE 0 END AS vl_score_06_points,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       CASE vl_score_05_idx WHEN 1 THEN 7 WHEN 2 THEN -3 WHEN 3 THEN -11 WHEN 4 THEN -10 WHEN 5 THEN -16 ELSE 0 END AS vl_score_05_points,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       CASE vl_score_07_idx WHEN 1 THEN 14 WHEN 2 THEN 6 WHEN 3 THEN 6 WHEN 4 THEN 1 WHEN 5 THEN -2 WHEN 6 THEN -7 ELSE 0 END AS vl_score_07_points,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       CASE ds_region_idx WHEN 1 THEN 11 WHEN 2 THEN 5 WHEN 3 THEN 0 WHEN 4 THEN -15 WHEN 5 THEN -18 ELSE 0 END AS ds_region_points,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       CASE vl_late_idx WHEN 1 THEN 17 WHEN 2 THEN 8 WHEN 3 THEN 6 WHEN 4 THEN 5 WHEN 5 THEN -5 WHEN 6 THEN -9 WHEN 7 THEN -14 ELSE 0 END AS vl_late_points,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       CASE vl_score_06_idx WHEN 1 THEN 10 WHEN 2 THEN 5 WHEN 3 THEN 0 WHEN 4 THEN -4 WHEN 5 THEN -5 WHEN 6 THEN -6 WHEN 7 THEN -15 ELSE 0 END AS vl_score_06_points,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       CASE vl_score_05_idx WHEN 1 THEN 8 WHEN 2 THEN -3 WHEN 3 THEN -11 WHEN 4 THEN -11 WHEN 5 THEN -17 ELSE 0 END AS vl_score_05_points,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       CASE vl_score_07_idx WHEN 1 THEN 14 WHEN 2 THEN 6 WHEN 3 THEN 6 WHEN 4 THEN 1 WHEN 5 THEN -2 WHEN 6 THEN -8 ELSE 0 END AS vl_score_07_points,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       CASE vl_score_10_idx WHEN 1 THEN 7 WHEN 2 THEN 1 WHEN 3 THEN 0 WHEN 4 THEN -3 WHEN 5 THEN -5 WHEN 6 THEN -8 WHEN 7 THEN -21 ELSE 0 END AS vl_score_10_points,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       CASE vl_score_09_idx WHEN 1 THEN 18 WHEN 2 THEN 7 WHEN 3 THEN 2 WHEN 4 THEN 0 WHEN 5 THEN -1 WHEN 6 THEN -4 WHEN 7 THEN -8 ELSE 0 END AS vl_score_09_points,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       CASE vl_score_08_idx WHEN 1 THEN 6 WHEN 2 THEN 4 WHEN 3 THEN 2 WHEN 4 THEN 1 WHEN 5 THEN -4 WHEN 6 THEN -12 ELSE 0 END AS vl_score_08_points,</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       CASE ds_channel_idx WHEN 1 THEN 9 WHEN 2 THEN 4 WHEN 3 THEN -5 ELSE 0 END AS ds_channel_points,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       CASE vl_hist_04_idx WHEN 1 THEN 19 WHEN 2 THEN 10 WHEN 3 THEN -3 ELSE 0 END AS vl_hist_04_points,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       CASE vl_score_10_idx WHEN 1 THEN 2 WHEN 2 THEN -7 WHEN 3 THEN -22 ELSE 0 END AS vl_score_10_points</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       CASE vl_hist_04_idx WHEN 1 THEN 20 WHEN 2 THEN 10 WHEN 3 THEN -3 ELSE 0 END AS vl_hist_04_points</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   FROM woe_scr</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ) pts;</span>
 </code></pre></div>

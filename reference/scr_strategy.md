@@ -182,28 +182,28 @@ scr_strategy(sc, revenue_good = 1080, loss_bad = 4500)
 #> <scr_strategy> target "default" | objective risk | rule breakeven | sample holdout
 #>   break-even event rate: 19.35% (revenue 1080, loss 4500)
 #>   band                       vol%    event log_odds decision     EP/acct       profit
-#>   (595, Inf]                12.3%    2.91%   -1.734 approve       917.79       157860
-#>   (580,595]                  8.7%    3.28%   -1.610 approve       897.05       109440
-#>   (571,580]                  8.3%    5.17%   -1.134 approve       791.38        91800
-#>   (561,571]                  9.4%    6.87%   -0.832 approve       696.64        91260
-#>   (552,561]                 11.6%   12.96%   -0.130 approve       356.67        57780
-#>   (543,552]                 11.0%   16.23%    0.133 approve       174.16        26820
-#>   (533,543]                  9.0%   15.08%    0.046 approve       238.57        30060
-#>   (522,533]                 11.5%   19.25%    0.341 approve         5.59          900
-#>   (507,522]                  8.5%   29.41%    0.899 decline      -561.18       -66780
-#>   [-Inf,507]                 9.8%   35.04%    1.157 decline      -875.04      -119880
-#>   event and non-event distributions cross at score 551.6 (KS 0.328)
+#>   (605, Inf]                10.4%    2.76%   -1.788 approve       926.07       134280
+#>   (588,605]                  9.7%    2.94%   -1.722 approve       915.88       124560
+#>   (577,588]                  9.6%    4.44%   -1.294 approve       832.00       112320
+#>   (566,577]                 10.1%    7.09%   -0.798 approve       684.26        96480
+#>   (555,566]                  9.8%   11.68%   -0.249 approve       428.32        58680
+#>   (545,555]                 10.2%   11.89%   -0.229 approve       416.64        59580
+#>   (534,545]                 12.1%   18.93%    0.320 approve        23.43         3960
+#>   (521,534]                  8.5%   15.13%    0.050 approve       235.97        28080
+#>   (505,521]                  9.1%   28.91%    0.874 decline      -532.97       -68220
+#>   [-Inf,505]                10.5%   40.14%    1.375 decline     -1159.59      -170460
+#>   event and non-event distributions cross at score 545.1 (KS 0.371)
 # approve down to where the event and non-event distributions cross
 st <- scr_strategy(sc, rule = "crossing")
 st$crossing
 #> $cut
-#> [1] 551.5785
+#> [1] 545.1158
 #> 
 #> $ks
-#> [1] 0.3280327
+#> [1] 0.3708409
 #> 
 #> $after_band
-#> [1] "(552,561]"
+#> [1] "(545,555]"
 #> 
 #> $single_crossing
 #> [1] TRUE
@@ -211,14 +211,14 @@ st$crossing
 st$table[, .(band, event_rate, log_odds, decision)]
 #>           band event_rate    log_odds decision
 #>         <char>      <num>       <num>   <char>
-#>  1: (595, Inf] 0.02906977 -1.73418817  approve
-#>  2:  (580,595] 0.03278689 -1.61002254  approve
-#>  3:  (571,580] 0.05172414 -1.13435317  approve
-#>  4:  (561,571] 0.06870229 -0.83242874  approve
-#>  5:  (552,561] 0.12962963 -0.12986973  approve
-#>  6:  (543,552] 0.16233766  0.13343115  decline
-#>  7:  (533,543] 0.15079365  0.04597787  decline
-#>  8:  (522,533] 0.19254658  0.34082048  decline
-#>  9:  (507,522] 0.29411765  0.89889899  decline
-#> 10: [-Inf,507] 0.35036496  1.15693237  decline
+#>  1: (605, Inf] 0.02758621 -1.78809780  approve
+#>  2:  (588,605] 0.02941176 -1.72213983  approve
+#>  3:  (577,588] 0.04444444 -1.29368521  approve
+#>  4:  (566,577] 0.07092199 -0.79824450  approve
+#>  5:  (555,566] 0.11678832 -0.24883410  approve
+#>  6:  (545,555] 0.11888112 -0.22870084  approve
+#>  7:  (534,545] 0.18934911  0.32012270  decline
+#>  8:  (521,534] 0.15126050  0.04961897  decline
+#>  9:  (505,521] 0.28906250  0.87442613  decline
+#> 10: [-Inf,505] 0.40136054  1.37456836  decline
 ```

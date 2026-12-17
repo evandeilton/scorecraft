@@ -15,7 +15,7 @@ same count table."><meta property="og:image" content="https://evandeilton.github
 
     <a class="navbar-brand me-2" href="../index.html">scorecraft</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -360,17 +360,22 @@ population stability index. <em>Journal of Risk Model Validation</em>, 14(4),
 <span class="r-out co"><span class="r-pr">#&gt;</span>   holdout    all          red             green        green      amber      RED     </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Not green</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   amber  holdout    all          gini_ratio      score                  0.7914  upper bound 0.905 below 0.95, not below 0.9</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   red    holdout    all          auc_change_p    score                  0.0023  p = 0.00226 (red at or below 0.01, amber at or below 0.05)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   red    holdout    all          gini_ratio      score                  0.7904  upper bound 0.898 &lt; 0.9</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   red    holdout    all          auc_change_p    score                  0.0008  p = 0.00077 (red at or below 0.01, amber at or below 0.05)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   amber  holdout    all          iv_ratio        vl_score_01            0.7532  value 0.753 below 0.8, not below 0.5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   amber  holdout    all          woe_sign_flip   vl_score_01            2.0000  2 found (green at or below 0); bins (53.88;57.4], (57.4;59.75]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   amber  holdout    all          iv_ratio        vl_redundant           0.6606  value 0.661 below 0.8, not below 0.5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   amber  holdout    all          iv_ratio        vl_score_03            0.7642  value 0.764 below 0.8, not below 0.5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   amber  holdout    all          woe_sign_flip   vl_score_03            1.0000  1 found (green at or below 0); bins (50.19;63.16]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   amber  holdout    all          woe_sign_flip   vl_score_04            2.0000  2 found (green at or below 0); bins (47.66;50.75], (65.26;67.59]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   amber  holdout    all          woe_sign_flip   ds_band                1.0000  1 found (green at or below 0); bins B</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   amber  holdout    all          csi             vl_late                0.1027  index 0.103 &gt;= 0.1, above the n-adjusted critical value 0.0135</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   amber  holdout    all          iv_ratio        vl_score_05            0.7359  value 0.736 below 0.8, not below 0.5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   amber  holdout    all          woe_sign_flip   vl_score_06            1.0000  1 found (green at or below 0); bins (70.49;77.56]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   amber  holdout    all          woe_sign_flip   vl_score_10            2.0000  2 found (green at or below 0); bins (75.57;85.03], (85.03;88.54]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   amber  holdout    all          woe_sign_flip   vl_score_07            1.0000  1 found (green at or below 0); bins (74.33;76.8]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   amber  holdout    all          woe_sign_flip   vl_score_09            2.0000  2 found (green at or below 0); bins (71.98;75.53], (75.53;79.77]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   amber  holdout    all          woe_sign_flip   vl_score_08            2.0000  2 found (green at or below 0); bins (69.69;74.38], (74.38;82.54]</span>
 <span class="r-in"><span><span class="va">rg</span><span class="op">$</span><span class="va">summary</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     sample  group discrimination calibration stability variables overall reason</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;char&gt; &lt;char&gt;         &lt;char&gt;      &lt;char&gt;    &lt;char&gt;    &lt;char&gt;  &lt;char&gt; &lt;char&gt;</span>
