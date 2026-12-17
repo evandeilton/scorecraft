@@ -2,11 +2,11 @@
 
 0 errors | 0 warnings | 0 notes
 
-* This update changes one test only. The test of `scr_cutoff()` compared the
-  hold-out KS with a 10-point grid of cuts under a fixed tolerance, which
-  fails with the bins fitted by 'OptimalBinningWoE' 1.15.0 (in submission).
-  The test now uses a fine grid and passes with 'OptimalBinningWoE' 1.14.1
-  and 1.15.0.
+* This update changes tests only. Some expectations of version 0.3.3 depend on
+  the cut points and other output of 'OptimalBinningWoE' and fail with its
+  version 1.16.0 (to be submitted). They now check properties that hold for any
+  bins, and two tests tied to the engine's output are skipped. The tests pass
+  with 'OptimalBinningWoE' 1.15.0 and 1.16.0.
 
 ## Test environments
 
