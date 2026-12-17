@@ -111,7 +111,7 @@ res <- scr_select(scr_demo, "default", config = cfg, drop = "id",
 #> Warning: 7 feature(s) do not meet the binning constraints (see summary columns min_bin_pct, n_bins_below_cutoff, monotonic, constraints_met; control.obwoe(enforce_constraints = TRUE) merges bins below bin_cutoff): vl_hist_01__sp, vl_hist_02__sp, vl_hist_03__sp, vl_hist_04__sp, vl_partial_01__sp, vl_partial_02__sp, vl_hist_05__sp.
 lab <- scr_coarse_classing(res)
 lab
-#> <scr_classing> target "default" | opened 2026-12-17 13:37 by runner | 37 variables | 0 proposals: 0 accepted, 0 discarded
+#> <scr_classing> target "default" | opened 2026-12-17 14:15 by runner | 37 variables | 0 proposals: 0 accepted, 0 discarded
 #>   final choice: 15 variables | consensus 15 | force: (none) | drop: (none)
 scr_classing_view(lab, "ds_region")
 #> <scr_classing> ds_region (categorical) | current: optimal (jedi) | 5 bins | train IV 0.0850, hold-out IV 0.0971 (ratio 1.14)
@@ -132,7 +132,7 @@ p <- scr_classing_propose(lab, "ds_region",
                           groups = list(edge = c("NORTH", "SOUTH"),
                                         core = c("EAST", "WEST", "CENTRE")))
 p
-#> <scr_classing_proposal> P001 ds_region | groups = list(edge = c("NORTH", "SOUTH"), core = c("EAST", "WEST", "CENTRE")) | 2026-12-17 13:37
+#> <scr_classing_proposal> P001 ds_region | groups = list(edge = c("NORTH", "SOUTH"), core = c("EAST", "WEST", "CENTRE")) | 2026-12-17 14:15
 #>                         optimal     manual      delta
 #>   n_bins                      5          2         -3
 #>   iv_train               0.0850     0.0739    -0.0110
@@ -154,7 +154,7 @@ lab <- scr_classing_accept(lab, p, reason = "edge/core is what pricing uses")
 lab <- scr_classing_choose(lab, drop = "vl_score_10",
                            reason = "not available at decision time")
 lab
-#> <scr_classing> target "default" | opened 2026-12-17 13:37 by runner | 37 variables | 1 proposals: 1 accepted, 0 discarded
+#> <scr_classing> target "default" | opened 2026-12-17 14:15 by runner | 37 variables | 1 proposals: 1 accepted, 0 discarded
 #>   variable                   action      bins          IV train       IV hold-out verdict     reason
 #>   ds_region                  accepted  5->2     0.0850->0.0739     0.0971->0.0786   REVIEW      edge/core is what pricing uses
 #>   final choice: 14 variables | consensus 15 | force: (none) | drop: vl_score_10
